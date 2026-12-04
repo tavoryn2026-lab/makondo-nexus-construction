@@ -1,2 +1,62 @@
-# makondo-nexus-construction
-Premium, modern and responsive corporate website for Makondo Nexus Construction, a fictional South African construction company. Built to showcase construction services, engineering capabilities, project portfolios and professional company information.
+# Makondo Nexus Construction
+
+Premium, modern and responsive corporate website for Makondo Nexus Construction,
+a **fictional** South African construction company. Built to showcase
+construction services, engineering capabilities, project portfolios and
+professional company information.
+
+> All company information, projects and contact details on this site are
+> fictional demonstration content.
+
+## Stack
+
+- [Next.js 16.5](https://nextjs.org) (App Router, React Server Components, TypeScript strict)
+- [Tailwind CSS 4.3](https://tailwindcss.com) with design tokens in `src/app/globals.css`
+- `next/font` (Archivo, Inter, IBM Plex Mono), `next/image`, `lucide-react`
+- Zod for form validation
+- ESLint, Prettier, Playwright with axe-core accessibility checks
+
+No database, CMS, analytics or hosting is configured.
+
+## Getting started
+
+Requires Node.js 20.9 or later and pnpm 10.
+
+```bash
+pnpm install
+pnpm dev          # http://localhost:3000
+```
+
+## Scripts
+
+| Command                             | What it does                                                                                                                          |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                          | Development server                                                                                                                    |
+| `pnpm build` / `pnpm start`         | Production build and server                                                                                                           |
+| `pnpm lint`                         | ESLint                                                                                                                                |
+| `pnpm typecheck`                    | TypeScript check                                                                                                                      |
+| `pnpm format` / `pnpm format:check` | Prettier                                                                                                                              |
+| `pnpm test:e2e`                     | Playwright smoke and accessibility tests (run `pnpm build` first; install browsers once with `pnpm exec playwright install chromium`) |
+| `pnpm check`                        | Lint, type check, format check and build                                                                                              |
+
+## Project structure
+
+```
+public/brand        Logo files (placeholders until real assets arrive)
+public/images       Photography, credited in CREDITS.md
+src/app             Routes, layout, metadata files, global styles and tokens
+src/components      brand, layout, sections, projects, forms, ui
+src/content         All site copy and data as typed TypeScript
+src/config/brand.ts Logo mode and brand asset paths
+src/lib             Formatting (ZAR, dates), SEO helpers, utilities
+src/types           Content model
+tests/e2e           Playwright tests
+docs                Brand asset guide
+```
+
+`/styleguide` shows the colour and type tokens and is excluded from search engines.
+
+## Brand assets
+
+See [docs/BRAND-ASSETS.md](docs/BRAND-ASSETS.md) for how to swap in a real logo,
+colours and photographs.
