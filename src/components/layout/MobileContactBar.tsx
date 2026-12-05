@@ -1,4 +1,4 @@
-import { MessageCircle, Phone } from "lucide-react";
+import { MessageSquareText, Phone } from "lucide-react";
 import { site } from "@/content/site";
 
 /**
@@ -21,7 +21,7 @@ export function MobileContactBar() {
         rel="noopener noreferrer"
         className="flex min-h-14 items-center justify-center gap-2 bg-lime-400 font-semibold text-charcoal-950 hover:bg-lime-300 focus-visible:bg-lime-300"
       >
-        <MessageCircle aria-hidden="true" className="size-5" />
+        <MessageSquareText aria-hidden="true" className="size-5" />
         WhatsApp
         <span className="sr-only"> Makondo Nexus (opens in a new tab)</span>
       </a>

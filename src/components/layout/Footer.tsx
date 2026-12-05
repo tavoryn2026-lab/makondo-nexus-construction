@@ -1,4 +1,4 @@
-import { ArrowUp, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUp, Mail, MapPin, MessageSquareText, Phone } from "lucide-react";
 import Link from "next/link";
 import type { ComponentType, SVGProps } from "react";
 import { Logo } from "@/components/brand/Logo";
@@ -9,7 +9,7 @@ import type { ContactChannel } from "@/types/content";
 import { BreakableText } from "@/components/ui/BreakableText";
 
 const contactIcons: Record<keyof typeof site.contact, ComponentType<SVGProps<SVGSVGElement>>> = {
-  whatsapp: MessageCircle,
+  whatsapp: MessageSquareText,
   phone: Phone,
   email: Mail,
   address: MapPin,

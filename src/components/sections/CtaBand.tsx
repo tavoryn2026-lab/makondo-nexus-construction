@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MessageSquareText, Phone } from "lucide-react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -8,7 +8,7 @@ import type { CtaBandContent } from "@/types/content";
 import { BreakableText } from "@/components/ui/BreakableText";
 
 const channels = [
-  { key: "whatsapp", Icon: MessageCircle, item: site.contact.whatsapp },
+  { key: "whatsapp", Icon: MessageSquareText, item: site.contact.whatsapp },
   { key: "phone", Icon: Phone, item: site.contact.phone },
   { key: "email", Icon: Mail, item: site.contact.email },
 ] as const;

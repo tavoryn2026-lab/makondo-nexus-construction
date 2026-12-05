@@ -207,3 +207,56 @@ test.describe("page titles and descriptions", () => {
     });
   }
 });
+
+/** The moving parts of the hero scene: crane hoist, jib and the four site workers. */
+const SCENE_PARTS = [
+  ["cable", "d"],
+  ["jib", "d"],
+  ["d1", "transform"],
+  ["d2", "transform"],
+  ["g1", "transform"],
+  ["g2", "transform"],
+] as const;
+
+async function sceneState(page: Page) {
+  return page.evaluate(
+    (parts) =>
+      parts.map(
+        ([key, attribute]) =>
+          document.querySelector(`[data-k="${key}"]`)?.getAttribute(attribute) ?? null,
+      ),
+    SCENE_PARTS,
+  );
+}
+
+test.describe("hero scene", () => {
+  test("the crane and every site worker move continuously, with no pause control", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const first = await sceneState(page);
+    expect(first.every((value) => value !== null)).toBe(true);
+    // Workers stop now and then to signal or work, so check over a few seconds.
+    const moved = first.map(() => false);
+    for (let i = 0; i < 10; i++) {
+      await page.waitForTimeout(800);
+      const next = await sceneState(page);
+      next.forEach((value, index) => {
+        if (value !== first[index]) moved[index] = true;
+      });
+    }
+    expect(moved).toEqual(first.map(() => true));
+    await expect(page.locator(".tower button")).toHaveCount(0);
+  });
+
+  test.describe("with reduced motion", () => {
+    test.use({ reducedMotion: "reduce" });
+
+    test("the scene is still", async ({ page }) => {
+      await page.goto("/");
+      const first = await sceneState(page);
+      await page.waitForTimeout(1500);
+      expect(await sceneState(page)).toEqual(first);
+    });
+  });
+});

@@ -12,7 +12,7 @@ const sizes = {
   sm: { mark: "size-8", primary: "text-sm", secondary: "text-[0.5625rem]", gap: "gap-2.5" },
   md: {
     mark: "size-10",
-    primary: "text-base sm:text-lg",
+    primary: "text-sm min-[360px]:text-base sm:text-lg",
     secondary: "text-[0.625rem]",
     gap: "gap-3",
   },
@@ -33,6 +33,8 @@ export function Wordmark({ tone = "dark", size = "md", className }: WordmarkProp
         <span
           className={cn(
             "font-display font-extrabold tracking-tight uppercase font-stretch-expanded",
+            // The header sizes never wrap; the large styleguide sample may.
+            size !== "lg" && "whitespace-nowrap",
             s.primary,
             "text-white",
           )}
@@ -41,7 +43,8 @@ export function Wordmark({ tone = "dark", size = "md", className }: WordmarkProp
         </span>{" "}
         <span
           className={cn(
-            "mt-1.5 font-mono font-medium tracking-[0.42em] uppercase",
+            "mt-1.5 font-mono font-medium tracking-[0.3em] uppercase min-[360px]:tracking-[0.42em]",
+            size !== "lg" && "whitespace-nowrap",
             s.secondary,
             "text-steel-300",
           )}

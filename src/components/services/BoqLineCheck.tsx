@@ -150,19 +150,26 @@ export function BoqLineCheck({
         ))}
       </div>
 
-      {/* The written formula, with the visitor's own figures. */}
+      {/* The written formula, with the visitor's own figures. It wraps
+          between terms on narrow screens instead of scrolling. */}
       <p
         aria-hidden="true"
-        className="mx-4 overflow-x-auto rounded-md border border-white/10 bg-charcoal-950/80 px-4 py-3 font-mono text-xs whitespace-nowrap text-steel-300 sm:mx-6 sm:text-sm"
+        className="mx-4 flex flex-wrap gap-x-[0.6em] gap-y-1 rounded-md border border-white/10 bg-charcoal-950/80 px-4 py-3 font-mono text-xs text-steel-300 sm:mx-6 sm:text-sm [&>span]:whitespace-nowrap"
       >
-        <span className="text-steel-500">Q × R = </span>
+        <span className="text-steel-500">Q × R =</span>
         {valid ? (
           <>
-            {formatQuantity(q)} {unit} × {formatZARCents(r)} ={" "}
-            <span className="text-lime-300">{formatZARCents(correct)}</span>
-            <span className="text-steel-500"> · A = </span>
-            <span className={tone === "ok" ? "text-lime-300" : "text-amber-400"}>
-              {formatZARCents(e)}
+            <span>
+              {formatQuantity(q)} {unit} × {formatZARCents(r)}
+            </span>
+            <span>
+              = <span className="text-lime-300">{formatZARCents(correct)}</span>
+            </span>
+            <span>
+              <span className="text-steel-500">· A = </span>
+              <span className={tone === "ok" ? "text-lime-300" : "text-amber-400"}>
+                {formatZARCents(e)}
+              </span>
             </span>
           </>
         ) : (
@@ -170,12 +177,12 @@ export function BoqLineCheck({
         )}
       </p>
 
-      <dl className="mt-4 grid grid-cols-2 gap-px border-t border-white/10 bg-white/10 lg:grid-cols-4">
+      <dl className="mt-4 grid grid-cols-1 gap-px border-t border-white/10 bg-white/10 min-[360px]:grid-cols-2 lg:grid-cols-4">
         <div className="bg-charcoal-900/90 p-4 sm:px-6">
           <dt className="font-mono text-[0.6875rem] tracking-[0.14em] text-steel-400 uppercase">
             Quantity × rate
           </dt>
-          <dd className="mt-1 font-mono text-lg font-semibold">
+          <dd className="mt-1 font-mono text-base font-semibold sm:text-lg">
             {valid ? formatZARCents(correct) : "–"}
           </dd>
         </div>
@@ -183,7 +190,7 @@ export function BoqLineCheck({
           <dt className="font-mono text-[0.6875rem] tracking-[0.14em] text-steel-400 uppercase">
             Entered amount
           </dt>
-          <dd className="mt-1 font-mono text-lg">{valid ? formatZARCents(e) : "–"}</dd>
+          <dd className="mt-1 font-mono text-base sm:text-lg">{valid ? formatZARCents(e) : "–"}</dd>
         </div>
         <div className="bg-charcoal-900/90 p-4 sm:px-6">
           <dt className="font-mono text-[0.6875rem] tracking-[0.14em] text-steel-400 uppercase">
@@ -191,7 +198,7 @@ export function BoqLineCheck({
           </dt>
           <dd
             className={cn(
-              "mt-1 font-mono text-lg",
+              "mt-1 font-mono text-base sm:text-lg",
               tone === "ok" ? "text-lime-400" : tone === "warn" ? "text-amber-400" : "",
             )}
           >
@@ -202,7 +209,7 @@ export function BoqLineCheck({
           <dt className="font-mono text-[0.6875rem] tracking-[0.14em] text-steel-400 uppercase">
             Entered ÷ (Q × R)
           </dt>
-          <dd className="mt-1 font-mono text-lg">
+          <dd className="mt-1 font-mono text-base sm:text-lg">
             {Number.isFinite(ratio) ? ratio.toFixed(2).replace(".", ",") : "–"}
           </dd>
         </div>

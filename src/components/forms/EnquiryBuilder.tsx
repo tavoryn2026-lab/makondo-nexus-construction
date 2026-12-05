@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, CircleAlert, Mail, MessageCircle, ShieldCheck } from "lucide-react";
+import { ChevronDown, CircleAlert, Mail, MessageSquareText, ShieldCheck } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
@@ -160,7 +160,7 @@ export function EnquiryBuilder({
               rel="noopener noreferrer"
               className={sendLinkClasses}
             >
-              <MessageCircle aria-hidden="true" className="size-5" />
+              <MessageSquareText aria-hidden="true" className="size-5" />
               Open in WhatsApp
               <span className="sr-only">(opens in a new tab)</span>
             </a>
