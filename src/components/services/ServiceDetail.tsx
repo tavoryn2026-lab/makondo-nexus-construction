@@ -76,7 +76,7 @@ export function ServiceDetail({ service, index }: { service: Service; index: num
             ))}
           </ul>
         </div>
-        <ButtonLink href="/contact" arrow className="justify-self-start">
+        <ButtonLink href={`/contact?service=${service.slug}`} arrow className="justify-self-start">
           Discuss this service <span className="sr-only">({service.title})</span>
         </ButtonLink>
       </div>
