@@ -59,7 +59,7 @@ function ServiceArt({ kind }: { kind: "boq" | "records" }) {
       focusable="false"
       viewBox="0 0 220 180"
       fill="none"
-      className="pointer-events-none absolute -right-6 -bottom-6 w-56 opacity-30 transition-opacity duration-300 group-hover:opacity-60 sm:w-72"
+      className="pointer-events-none absolute -right-8 -bottom-10 w-44 opacity-20 transition-opacity duration-300 group-hover:opacity-45 sm:w-56"
       stroke="#6aa6f2"
       strokeWidth="1.2"
     >
