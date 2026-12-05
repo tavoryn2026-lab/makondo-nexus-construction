@@ -11,6 +11,8 @@ interface PageHeroProps {
   intro: string;
   /** Omit for a compact, text-only hero (used where a form is the focus). */
   image?: ImageAsset;
+  /** A coded illustration for the right column, used instead of `image`. */
+  visual?: ReactNode;
   /** Extra content under the intro: buttons, badges or notices. */
   children?: ReactNode;
   /** Larger type for the home page. */
@@ -31,13 +33,15 @@ export function PageHero({
   title,
   intro,
   image,
+  visual,
   children,
   size = "default",
 }: PageHeroProps) {
+  const hasMedia = Boolean(image ?? visual);
   return (
     <section className="relative overflow-hidden bg-charcoal-950 blueprint-grid text-white">
       <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
-        <div className={image ? "lg:col-span-6" : "lg:col-span-9"}>
+        <div className={hasMedia ? "lg:col-span-6" : "lg:col-span-9"}>
           <Eyebrow tone="dark" data-enter="">
             {eyebrow}
           </Eyebrow>
@@ -62,23 +66,27 @@ export function PageHero({
               are visible and usable from the first frame. */}
           {children ? <div className="mt-10">{children}</div> : null}
         </div>
-        {image ? (
+        {hasMedia ? (
           <div className="relative lg:col-span-6">
             <div
               aria-hidden="true"
               data-enter="corner"
               className="absolute -top-3 -right-3 h-24 w-24 border-t-4 border-r-4 border-green-500 sm:-top-4 sm:-right-4"
             />
-            <Image
-              src={image.src}
-              alt={image.alt}
-              width={image.width}
-              height={image.height}
-              preload
-              fetchPriority="high"
-              sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
-              className="relative h-auto w-full border border-white/10"
-            />
+            {image ? (
+              <Image
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                preload
+                fetchPriority="high"
+                sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
+                className="relative h-auto w-full border border-white/10"
+              />
+            ) : (
+              <div className="relative">{visual}</div>
+            )}
           </div>
         ) : null}
       </Container>

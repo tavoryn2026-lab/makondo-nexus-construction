@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { site } from "@/content/site";
 
 /**
- * The generated share image (src/app/opengraph-image.tsx). Listed explicitly
+ * The site-wide share image (src/app/opengraph-image.tsx). Listed explicitly
  * because a page's own `openGraph` object replaces the inherited one,
- * including file-based images.
+ * including file-based images. Pages with their own opengraph-image.tsx pass
+ * `shareImage` so their per-page card is used instead.
  */
 export const socialImage = {
   url: "/opengraph-image",
@@ -19,6 +20,13 @@ interface PageMetadataInput {
   /** Route path starting with "/", used for the canonical URL. */
   path: string;
   noIndex?: boolean;
+  /** Set when the route has its own opengraph-image.tsx: the card's label and title. */
+  shareImage?: { label: string; title: string };
+}
+
+/** Alt text for a per-page share card. Shared with each opengraph-image.tsx. */
+export function pageShareAlt(label: string, title: string) {
+  return `${label} | ${site.name}: ${title} (redesign preview)`;
 }
 
 /**
@@ -31,7 +39,15 @@ export function buildMetadata({
   description = site.description,
   path,
   noIndex = site.noIndex,
+  shareImage,
 }: PageMetadataInput): Metadata {
+  const image = shareImage
+    ? {
+        ...socialImage,
+        url: `${path}/opengraph-image`,
+        alt: pageShareAlt(shareImage.label, shareImage.title),
+      }
+    : socialImage;
   return {
     // Omit `title` when not given, so the root layout's default title applies.
     ...(title ? { title } : {}),
@@ -44,13 +60,13 @@ export function buildMetadata({
       siteName: site.name,
       locale: "en_ZA",
       type: "website",
-      images: [socialImage],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: title ? `${title} | ${site.name}` : site.name,
       description,
-      images: [socialImage],
+      images: [image],
     },
     robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };

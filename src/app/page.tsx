@@ -2,6 +2,7 @@ import { ProcessSteps } from "@/components/process/ProcessSteps";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { FeatureGrid } from "@/components/sections/FeatureGrid";
 import { PageHero } from "@/components/sections/PageHero";
+import { BoqSheetVisual } from "@/components/services/BoqSheetVisual";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BoqLineCheck } from "@/components/services/BoqLineCheck";
 import { ServiceLineCards } from "@/components/services/ServiceLineCards";
@@ -55,7 +56,7 @@ export default function HomePage() {
         eyebrow={hero.eyebrow}
         title={hero.title}
         intro={hero.intro}
-        image={hero.image}
+        visual={<BoqSheetVisual />}
         size="large"
       >
         <div className="flex flex-wrap gap-4">

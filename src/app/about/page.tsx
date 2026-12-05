@@ -1,7 +1,7 @@
 import { CtaBand } from "@/components/sections/CtaBand";
 import { FeatureGrid } from "@/components/sections/FeatureGrid";
 import { PageHero } from "@/components/sections/PageHero";
-import { Badge } from "@/components/ui/Badge";
+import { DirectorCard } from "@/components/sections/DirectorCard";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -15,6 +15,7 @@ export const metadata = buildMetadata({
   description:
     "Meet Proud Makondo, director of Makondo Nexus: civil engineering site experience applied to construction tender pricing and business records.",
   path: "/about",
+  shareImage: { label: "About", title: about.hero.title },
 });
 
 export default function AboutPage() {
@@ -25,20 +26,30 @@ export default function AboutPage() {
 
       <Section tone="white" aria-labelledby="director-heading">
         <div className="grid gap-12 lg:grid-cols-12">
-          <figure className="lg:col-span-5">
-            <Image
-              src={director.photo.src}
-              alt={director.photo.alt}
-              width={director.photo.width}
-              height={director.photo.height}
-              sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 100vw"
-              className="h-auto w-full border border-concrete-200"
-            />
-            <figcaption className="mt-3 flex flex-wrap items-center gap-3 text-sm text-charcoal-600">
-              {director.name} · {director.role}
-              {director.photo.isPlaceholder ? <Badge variant="placeholder" /> : null}
-            </figcaption>
-          </figure>
+          <div className="lg:col-span-5">
+            {director.photo ? (
+              <figure>
+                <Image
+                  src={director.photo.src}
+                  alt={director.photo.alt}
+                  width={director.photo.width}
+                  height={director.photo.height}
+                  sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 100vw"
+                  className="h-auto w-full border border-concrete-200"
+                />
+                <figcaption className="mt-3 text-sm text-charcoal-600">
+                  {director.name} · {director.role}
+                </figcaption>
+              </figure>
+            ) : (
+              <DirectorCard
+                name={director.name}
+                role={director.role}
+                roles={director.siteRoles}
+                diploma={director.education[0]}
+              />
+            )}
+          </div>
           <div className="lg:col-span-7">
             <Eyebrow>{director.eyebrow}</Eyebrow>
             <h2 id="director-heading" className="mt-4 text-h1 font-bold">

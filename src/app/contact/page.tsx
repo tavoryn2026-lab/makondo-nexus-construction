@@ -13,6 +13,7 @@ export const metadata = buildMetadata({
   description:
     "Contact Makondo Nexus by WhatsApp, phone or email about tender pricing, BOQ reviews or business records.",
   path: "/contact",
+  shareImage: { label: "Contact", title: contact.hero.title },
 });
 
 export default function ContactPage() {

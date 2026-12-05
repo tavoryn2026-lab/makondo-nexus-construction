@@ -1,6 +1,5 @@
 import type { AboutContent } from "@/types/content";
 import { facts } from "./facts";
-import { images } from "./images";
 
 const { director } = facts;
 
@@ -15,6 +14,7 @@ export const about: AboutContent = {
     eyebrow: "Meet the director",
     name: director.name,
     role: director.role,
+    siteRoles: director.roles,
     title: "Civil engineering experience. Practical commercial judgement.",
     body: [
       `${director.name} has worked as a ${director.roles.join(", ").replace(/, ([^,]*)$/, " and $1")} on roads, municipal water and sewer infrastructure, power station civil works, landfill works and tailings storage facilities.`,
@@ -31,7 +31,6 @@ export const about: AboutContent = {
       },
     ],
     note: `This is ${director.name}'s personal career history. Makondo Nexus was registered in ${facts.registeredYear}. Legal services are not offered.`,
-    photo: images.directorPortrait,
   },
   company: {
     eyebrow: "Company information",

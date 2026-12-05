@@ -1,7 +1,6 @@
 import type { HomeContent } from "@/types/content";
 import { formatZAR } from "@/lib/format";
 import { facts } from "./facts";
-import { images } from "./images";
 
 export const home: HomeContent = {
   hero: {
@@ -9,7 +8,6 @@ export const home: HomeContent = {
     title: "Tender pricing and BOQ reviews for South African contractors",
     intro:
       "Written reviews, pricing workbooks and practical business records for construction SMMEs. Clear scope, published starting fees and written outputs you can act on.",
-    image: images.tenderDocuments,
     primaryCta: { label: "Request a pricing quote", href: "/contact" },
     secondaryCta: { label: "See services and starting fees", href: "/tender-pricing" },
   },
