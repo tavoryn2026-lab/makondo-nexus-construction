@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 
 /**
- * Read-only demo of a Business Records workbook, for external design review.
+ * Read-only demo of a business records workbook, for external design review.
  *
  * - Every record shown is FICTIONAL SAMPLE DATA from src/content/demo-records.ts.
  * - Static: no form, input, storage, request or script of its own.
@@ -63,7 +63,7 @@ export default function BusinessRecordsDemoPage() {
         <div className="flex flex-wrap items-center gap-4">
           <Badge variant="preview">{demoLabel}</Badge>
           <ButtonLink href="/business-records" variant="secondary" arrow>
-            About the Business Records service
+            About the business records service
           </ButtonLink>
         </div>
       </PageHero>

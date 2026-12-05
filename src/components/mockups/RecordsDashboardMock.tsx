@@ -1,6 +1,11 @@
 import { cn } from "@/lib/cn";
 import { formatZAR } from "@/lib/format";
-import { sampleMonths, sampleRecordRows, sampleTrackers } from "@/content/sample-visuals";
+import {
+  sampleMonths,
+  sampleOverview,
+  sampleRecordRows,
+  sampleTrackers,
+} from "@/content/sample-visuals";
 import { WindowFrame } from "./WindowFrame";
 
 const statusTone: Record<string, string> = {
@@ -19,7 +24,11 @@ export function RecordsDashboardMock({
 }) {
   const max = Math.max(...sampleMonths.map((m) => m.invoiced));
   return (
-    <WindowFrame title="Records workbook · Overview" status="Up to date" className={className}>
+    <WindowFrame
+      title="Records workbook · Overview"
+      status="Sample month"
+      className={className}
+    >
       <div className="flex gap-1 overflow-hidden border-b border-white/10 px-3 pt-2">
         {sampleTrackers.slice(0, 5).map((tab, i) => (
           <span
@@ -36,12 +45,24 @@ export function RecordsDashboardMock({
       </div>
       <div className="grid gap-px bg-white/10 sm:grid-cols-3">
         {[
-          { k: "Owed to you", v: formatZAR(17595), tone: "text-white" },
-          { k: "You owe", v: formatZAR(4150), tone: "text-white" },
-          { k: "Overdue", v: "1 invoice", tone: "text-red-400" },
+          {
+            k: "Customers still owe",
+            v: formatZAR(sampleOverview.customersOwe),
+            tone: "text-white",
+          },
+          {
+            k: "Owed to suppliers",
+            v: formatZAR(sampleOverview.owedToSuppliers),
+            tone: "text-white",
+          },
+          {
+            k: "Overdue",
+            v: `${sampleOverview.overdueInvoices} invoice${sampleOverview.overdueInvoices === 1 ? "" : "s"}`,
+            tone: "text-red-400",
+          },
         ].map((kpi) => (
           <div key={kpi.k} className="bg-charcoal-900/80 px-4 py-3">
-            <p className="font-mono text-[0.625rem] tracking-[0.14em] text-steel-400 uppercase">
+            <p className="min-h-8 font-mono text-[0.625rem] leading-4 tracking-[0.14em] text-steel-400 uppercase">
               {kpi.k}
             </p>
             <p className={cn("mt-1 font-mono text-base", kpi.tone)}>{kpi.v}</p>

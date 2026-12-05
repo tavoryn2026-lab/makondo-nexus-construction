@@ -42,7 +42,7 @@ export const site: SiteConfig = {
     { label: "Contact", href: "/contact" },
   ],
   footerNav: [
-    { label: "Career Support (preview)", href: "/career-support" },
+    { label: "Career support (preview)", href: "/career-support" },
     { label: "Privacy", href: "/privacy" },
   ],
   primaryCta: { label: "Talk to Nexus", href: "/contact" },

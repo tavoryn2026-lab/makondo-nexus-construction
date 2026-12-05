@@ -9,7 +9,7 @@ import { X } from "lucide-react";
 // Kept out of search results, like the live site's preview page, until the
 // owner confirms the service details.
 export const metadata = buildMetadata({
-  title: "Career Support (preview)",
+  title: "Career support (preview)",
   description:
     "Career Support is a proposed Makondo Nexus service in development. Orders, payments and CV uploads are not open.",
   path: "/career-support",

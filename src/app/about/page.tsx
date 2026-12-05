@@ -98,7 +98,7 @@ export default function AboutPage() {
           eyebrow={about.howWeWork.eyebrow}
           title={about.howWeWork.title}
         />
-        <FeatureGrid items={about.howWeWork.items} className="mt-12" />
+        <FeatureGrid items={about.howWeWork.items} numbered={false} className="mt-12" />
       </Section>
 
       <CtaBand content={about.cta} />

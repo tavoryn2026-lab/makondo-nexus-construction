@@ -5,14 +5,14 @@ export type ButtonSize = "md" | "lg";
 
 /**
  * Shared button styles so <Button> and <ButtonLink> look identical.
- * - primary: green with charcoal text (7.1:1). Never white text on green.
- * - secondary: white outline, for dark backgrounds.
- * - outline: charcoal outline, for light backgrounds.
+ * - primary: lime with charcoal text (15:1). Never white text on lime.
+ * - secondary: white outline, for the main call beside a primary button.
+ * - outline: quieter hairline outline, for actions inside panels.
  * - ghost: text only, for low-emphasis actions.
  * All variants share one timing (200 ms) and press down 1 px when activated.
  */
 const base =
-  "group/button relative inline-flex items-center justify-center gap-3 max-w-full text-center font-semibold tracking-tight sm:whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out-expo active:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50";
+  "group/button relative inline-flex rounded-md items-center justify-center gap-3 max-w-full text-center font-semibold tracking-tight sm:whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out-expo active:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50";
 
 const variants: Record<ButtonVariant, string> = {
   primary:

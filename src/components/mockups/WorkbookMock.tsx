@@ -24,11 +24,11 @@ export function WorkbookMock({
   return (
     <WindowFrame title="Pricing workbook · Bill 01" status="Checking" className={className}>
       <div className="overflow-hidden">
-        <div className="grid grid-cols-[1.75rem_minmax(0,1fr)_3.25rem_4.25rem_1.25rem] gap-x-2 border-b border-white/10 px-4 py-2 font-mono text-[0.625rem] tracking-[0.14em] text-steel-400 uppercase sm:grid-cols-[2.5rem_minmax(0,1fr)_3.5rem_4rem_5.5rem_2rem] sm:gap-x-3">
+        <div className="grid grid-cols-[1.75rem_minmax(0,1fr)_4.25rem_1.25rem] gap-x-2 border-b border-white/10 px-4 py-2 font-mono text-[0.625rem] tracking-[0.14em] text-steel-400 uppercase sm:grid-cols-[2.5rem_minmax(0,1fr)_3.5rem_4rem_5.5rem_2rem] sm:gap-x-3">
           <span>Item</span>
           <span>Description</span>
           <span className="hidden text-right sm:block">Qty</span>
-          <span className="text-right">Rate</span>
+          <span className="hidden text-right sm:block">Rate</span>
           <span className="text-right">Amount</span>
           <span className="text-right">Chk</span>
         </div>
@@ -47,7 +47,9 @@ export function WorkbookMock({
               <span className="hidden text-right text-steel-300 sm:block">
                 {formatNumber(line.quantity)}
               </span>
-              <span className="text-right text-steel-300">{formatNumber(line.rate)}</span>
+              <span className="hidden text-right text-steel-300 sm:block">
+                {formatNumber(line.rate)}
+              </span>
               <span className={cn("text-right", flag ? "text-amber-400" : "text-white")}>
                 {formatNumber(line.entered)}
               </span>

@@ -83,7 +83,7 @@ const visuals: Record<DeliverableKind, ReactNode> = {
   guide: (
     <div className="mx-auto flex h-full max-w-[11rem] flex-col gap-2 rounded-sm border border-white/15 bg-charcoal-800 p-3 shadow-[8px_8px_0_-1px_rgb(255_255_255/0.05)]">
       <span className="font-mono text-[0.625rem] tracking-widest text-lime-400 uppercase">
-        Operating guide
+        Written handover
       </span>
       <span className="h-1.5 w-3/4 rounded-full bg-white/25" />
       {[92, 80, 88, 64, 84, 70].map((w, i) => (

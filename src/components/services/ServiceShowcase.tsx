@@ -51,7 +51,10 @@ export function ServiceShowcase({ lines }: { lines: ServiceLine[] }) {
                   className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-lime-300 underline-offset-4 hover:underline"
                 >
                   Learn more
-                  <span className="sr-only"> about {line.title}</span>
+                  <span className="sr-only">
+                    {" "}
+                    about {line.title.charAt(0).toLowerCase() + line.title.slice(1)}
+                  </span>
                   <ArrowRight
                     aria-hidden="true"
                     className="size-4 transition-transform duration-300 group-hover:translate-x-1"

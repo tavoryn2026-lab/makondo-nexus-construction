@@ -155,11 +155,15 @@ export function BoqLineCheck({
         aria-hidden="true"
         className="mx-4 overflow-x-auto rounded-md border border-white/10 bg-charcoal-950/80 px-4 py-3 font-mono text-xs whitespace-nowrap text-steel-300 sm:mx-6 sm:text-sm"
       >
-        <span className="text-steel-500">A = Q × R → </span>
+        <span className="text-steel-500">Q × R = </span>
         {valid ? (
           <>
             {formatQuantity(q)} {unit} × {formatZARCents(r)} ={" "}
             <span className="text-lime-300">{formatZARCents(correct)}</span>
+            <span className="text-steel-500"> · A = </span>
+            <span className={tone === "ok" ? "text-lime-300" : "text-amber-400"}>
+              {formatZARCents(e)}
+            </span>
           </>
         ) : (
           <span className="text-red-400">waiting for valid figures</span>
@@ -196,7 +200,7 @@ export function BoqLineCheck({
         </div>
         <div className="bg-charcoal-900/90 p-4 sm:px-6">
           <dt className="font-mono text-[0.6875rem] tracking-[0.14em] text-steel-400 uppercase">
-            Entered ÷ calculated
+            Entered ÷ (Q × R)
           </dt>
           <dd className="mt-1 font-mono text-lg">
             {Number.isFinite(ratio) ? ratio.toFixed(2).replace(".", ",") : "–"}
@@ -207,8 +211,8 @@ export function BoqLineCheck({
       {/* Discrepancy meter: decorative; the figures above carry the meaning. */}
       <div aria-hidden="true" className="space-y-2 border-t border-white/10 px-4 py-4 sm:px-6">
         <div className="flex items-center gap-3">
-          <span className="w-20 shrink-0 font-mono text-[0.625rem] tracking-[0.14em] text-steel-400 uppercase">
-            Calculated
+          <span className="w-24 shrink-0 font-mono text-[0.625rem] tracking-[0.14em] text-steel-400 uppercase">
+            Q × R
           </span>
           <span className="relative h-2 flex-1 overflow-hidden rounded-full bg-white/5">
             <span
@@ -218,8 +222,8 @@ export function BoqLineCheck({
           </span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="w-20 shrink-0 font-mono text-[0.625rem] tracking-[0.14em] text-steel-400 uppercase">
-            Entered
+          <span className="w-24 shrink-0 font-mono text-[0.625rem] tracking-[0.14em] text-steel-400 uppercase">
+            Entered (A)
           </span>
           <span className="relative h-2 flex-1 overflow-hidden rounded-full bg-white/5">
             <span

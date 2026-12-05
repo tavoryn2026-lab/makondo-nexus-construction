@@ -76,31 +76,44 @@ export const sampleBoq: SampleBoqLine[] = [
   },
 ];
 
-/** Sample monthly totals for the records overview chart. */
+/**
+ * Sample monthly totals for the records overview chart, in R thousand. The
+ * last month matches the read-only demo workbook (/demo/business-records):
+ * R 38 135 invoiced and R 8 640 received in November.
+ */
 export const sampleMonths = [
-  { month: "Jun", invoiced: 42, paid: 36 },
-  { month: "Jul", invoiced: 51, paid: 44 },
-  { month: "Aug", invoiced: 47, paid: 45 },
-  { month: "Sep", invoiced: 58, paid: 49 },
-  { month: "Oct", invoiced: 55, paid: 53 },
-  { month: "Nov", invoiced: 63, paid: 51 },
+  { month: "Jun", invoiced: 31, paid: 27 },
+  { month: "Jul", invoiced: 36, paid: 30 },
+  { month: "Aug", invoiced: 29, paid: 28 },
+  { month: "Sep", invoiced: 42, paid: 35 },
+  { month: "Oct", invoiced: 34, paid: 31 },
+  { month: "Nov", invoiced: 38.1, paid: 8.6 },
 ];
 
-/** Sample tracker tabs and counts for the records mock-up. */
+/** The demo workbook's sheets, with its row counts, in the same order. */
 export const sampleTrackers = [
   { name: "Overview", count: null },
-  { name: "Customer invoices", count: 24 },
-  { name: "Supplier bills", count: 17 },
-  { name: "Purchases", count: 31 },
-  { name: "Stock", count: 58 },
-  { name: "Weekly actions", count: 6 },
+  { name: "Customer invoices", count: 4 },
+  { name: "Supplier bills", count: 3 },
+  { name: "Purchases", count: 2 },
+  { name: "Direct expenses", count: 2 },
+  { name: "Existing stock records", count: 2 },
+  { name: "Weekly actions", count: 2 },
 ];
 
+/** Overview figures, as in the demo workbook. */
+export const sampleOverview = {
+  customersOwe: 29495,
+  owedToSuppliers: 12750,
+  overdueInvoices: 1,
+};
+
+/** Recent rows, copied from the demo workbook so the two always agree. */
 export const sampleRecordRows = [
   { ref: "INV-S-0142", party: "Customer B (sample)", amount: 15320, status: "Due" },
   { ref: "INV-S-0143", party: "Customer C (sample)", amount: 2275, status: "Overdue" },
-  { ref: "BILL-S-077", party: "Supplier A (sample)", amount: 9480, status: "Paid" },
-  { ref: "BILL-S-078", party: "Supplier B (sample)", amount: 4150, status: "Due" },
+  { ref: "BILL-S-077", party: "Supplier X (sample)", amount: 6480, status: "Paid" },
+  { ref: "BILL-S-078", party: "Supplier Y (sample)", amount: 10950, status: "Due" },
 ] as const;
 
 /** Sample folder tree for the "what you receive" visual. */

@@ -36,9 +36,6 @@ export default function BusinessRecordsPage() {
               className="pointer-events-none absolute -top-16 -right-16 w-[130%] max-w-none opacity-25"
             />
             <RecordsDashboardMock rows={false} className="relative" />
-            <div className="absolute top-36 -left-10 hidden w-60 rounded-lg glass p-2 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.9)] xl:block">
-              <DeliverableVisual kind="folders" className="h-40" />
-            </div>
           </div>
         }
       >
