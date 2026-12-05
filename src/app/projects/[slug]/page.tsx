@@ -1,17 +1,22 @@
 import { Check } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { FictionalNotice } from "@/components/projects/FictionalNotice";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+import { Lightbox } from "@/components/projects/Lightbox";
+import { LightboxLink } from "@/components/projects/LightboxLink";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
+import { projectImageName } from "@/components/projects/transitions";
 import { ProjectSpecs } from "@/components/projects/ProjectSpecs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/Badge";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getProject, projects, projectsPage, sectorLabels } from "@/content/projects";
@@ -31,7 +36,7 @@ export async function generateMetadata({
   if (!project) return buildMetadata({ title: "Project not found", path: `/projects/${slug}` });
   return buildMetadata({
     title: `${project.title} (fictional project)`,
-    description: `Fictional demonstration project. ${project.summary}`,
+    description: `Fictional project: ${project.summary}`,
     path: `/projects/${project.slug}`,
   });
 }
@@ -88,20 +93,27 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <FictionalNotice>{projectsPage.notice}</FictionalNotice>
         <div className="mt-10 grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <Image
-              src={project.coverImage.src}
-              alt={project.coverImage.alt}
-              width={project.coverImage.width}
-              height={project.coverImage.height}
-              priority
-              sizes="(min-width: 1280px) 820px, (min-width: 1024px) 66vw, 100vw"
-              className="h-auto w-full border border-concrete-200"
-            />
-            <div className="mt-12">
+            {/* Same view-transition name as the project's card image, so
+                the card image morphs into this cover when the case study is
+                opened from a card. */}
+            <LightboxLink image={project.coverImage} index={0}>
+              <ViewTransition name={projectImageName(project.slug)} share="morph" default="none">
+                <Image
+                  src={project.coverImage.src}
+                  alt={project.coverImage.alt}
+                  width={project.coverImage.width}
+                  height={project.coverImage.height}
+                  priority
+                  sizes="(min-width: 1280px) 820px, (min-width: 1024px) 66vw, 100vw"
+                  className="h-auto w-full border border-concrete-200"
+                />
+              </ViewTransition>
+            </LightboxLink>
+            <Reveal className="mt-12">
               <h2 className="text-h2 font-bold">The brief</h2>
               <p className="mt-4 text-lead text-charcoal-600">{project.brief}</p>
-            </div>
-            <div className="mt-12">
+            </Reveal>
+            <Reveal className="mt-12">
               <h2 className="text-h2 font-bold">The approach</h2>
               <ul className="mt-6 space-y-4">
                 {project.solution.map((step) => (
@@ -111,12 +123,12 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
             {project.gallery.length > 0 ? (
               <div className="mt-12">
                 <h2 className="text-h2 font-bold">Gallery</h2>
                 <div className="mt-6">
-                  <ProjectGallery images={project.gallery} />
+                  <ProjectGallery images={project.gallery} startIndex={1} />
                 </div>
               </div>
             ) : null}
@@ -145,6 +157,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       </Section>
 
       <CtaBand content={projectsPage.cta} />
+      <Lightbox images={[project.coverImage, ...project.gallery]} />
     </main>
   );
 }

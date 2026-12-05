@@ -54,7 +54,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-10 items-center text-sm text-steel-300 transition-colors hover:text-orange-500"
+                    className="inline-flex min-h-10 items-center text-sm text-steel-300 transition-colors duration-200 hover:text-orange-500 focus-visible:text-orange-500"
                   >
                     {item.label}
                   </Link>
@@ -82,7 +82,7 @@ export function Footer() {
             <p>&copy; {site.name}. Demonstration website.</p>
             <a
               href="#top"
-              className="inline-flex min-h-10 items-center gap-2 self-start text-steel-300 transition-colors hover:text-orange-500 sm:self-auto"
+              className="inline-flex min-h-10 items-center gap-2 self-start text-steel-300 transition-colors duration-200 hover:text-orange-500 focus-visible:text-orange-500 sm:self-auto"
             >
               Back to top
               <ArrowUp aria-hidden="true" className="size-4" />

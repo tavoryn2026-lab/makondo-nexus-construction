@@ -19,7 +19,7 @@ export const home: HomeContent = {
       "The company is presented as a partner for home owners, businesses and developers who want their project planned properly, built safely and handed over without surprises.",
     ],
     image: images.aboutOverview,
-    cta: { label: "About the company", href: "/about" },
+    cta: { label: "More about the company", href: "/about" },
   },
   audiences: [
     {

@@ -3,8 +3,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import type { ProcessStep } from "@/types/content";
 
 /**
- * The full eight-stage process as an ordered list. A vertical orange rule
- * links the stage numbers; each stage lists what happens and what the client
+ * The full eight-stage process as an ordered list. A vertical rule links the
+ * stage numbers and fills with orange as the visitor scrolls; each stage lists what happens and what the client
  * provides.
  */
 export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
@@ -22,7 +22,11 @@ export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
             <span
               aria-hidden="true"
               className="absolute top-14 bottom-0 left-6 w-px bg-concrete-200 sm:left-8"
-            />
+            >
+              {/* Fills from top to bottom as the stage scrolls through view
+                  (CSS scroll-driven animation); rests at full length. */}
+              <span className="timeline-progress absolute inset-0 bg-orange-500" />
+            </span>
           ) : null}
           <span
             aria-hidden="true"

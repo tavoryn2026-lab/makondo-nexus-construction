@@ -32,7 +32,7 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Residential and commercial construction`,
+    default: `${site.name} | Construction in South Africa`,
     template: `%s | ${site.name}`,
   },
   description: site.description,

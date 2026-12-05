@@ -12,7 +12,9 @@ export function Header() {
   return (
     <HeaderShell>
       <Container className="flex h-full items-center justify-between gap-6">
-        <Logo tone="dark" />
+        <div className="origin-left transition-transform duration-300 ease-out-expo group-data-scrolled/header:scale-90">
+          <Logo tone="dark" />
+        </div>
         <div className="flex items-center gap-4 xl:gap-8">
           <DesktopNav items={site.nav} />
           <ButtonLink href={site.primaryCta.href} arrow className="hidden xl:inline-flex">

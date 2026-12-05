@@ -1,6 +1,7 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Reveal } from "@/components/ui/Reveal";
 import type { CtaBandContent } from "@/types/content";
 
 /** Closing call to action: orange rule, heading, short text and one or two buttons. */
@@ -8,7 +9,7 @@ export function CtaBand({ content }: { content: CtaBandContent }) {
   return (
     <section aria-labelledby="cta-heading" className="bg-charcoal-900 text-white">
       <Container className="py-16 sm:py-20">
-        <div className="grid gap-8 border-l-4 border-orange-500 pl-6 sm:pl-10 lg:grid-cols-12 lg:items-end">
+        <Reveal className="grid gap-8 border-l-4 border-orange-500 pl-6 sm:pl-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <Eyebrow tone="dark">{content.eyebrow}</Eyebrow>
             <h2 id="cta-heading" className="mt-4 text-h2 font-bold">
@@ -26,7 +27,7 @@ export function CtaBand({ content }: { content: CtaBandContent }) {
               </ButtonLink>
             ) : null}
           </div>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

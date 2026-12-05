@@ -18,12 +18,14 @@ interface AccordionProps {
 /**
  * Accessible disclosure list built on native <details>/<summary>: keyboard and
  * screen-reader support come from the browser, and it works without JavaScript.
+ * Where supported, answers open and close smoothly (see .accordion-item in
+ * globals.css); elsewhere, and under reduced motion, they open instantly.
  */
 export function Accordion({ items, name, className }: AccordionProps) {
   return (
     <div className={cn("divide-y divide-current/15 border-y border-current/15", className)}>
       {items.map((item) => (
-        <details key={item.id} name={name} className="group/accordion">
+        <details key={item.id} name={name} className="accordion-item group/accordion">
           <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-5 text-left font-display text-h3 font-semibold transition-colors hover:text-orange-700 [&::-webkit-details-marker]:hidden">
             {item.title}
             <ChevronDown

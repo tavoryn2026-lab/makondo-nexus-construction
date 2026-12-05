@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { addTransitionType, startTransition, useState, ViewTransition } from "react";
 import { sectorLabels } from "@/content/projects";
 import { cn } from "@/lib/cn";
 import type { Project, ProjectSector } from "@/types/content";
 import { ProjectCard } from "./ProjectCard";
+import { FILTER_TRANSITION } from "./transitions";
 
 type Filter = ProjectSector | "all";
 
@@ -12,6 +13,11 @@ type Filter = ProjectSector | "all";
  * Filterable project grid. Filter buttons use aria-pressed, and a polite live
  * region announces how many projects are shown. Without JavaScript every
  * project is listed and the buttons simply do nothing.
+ *
+ * Changing the filter is a React transition tagged "project-filter": where
+ * the View Transitions API is available, cards that leave fade out, the rest
+ * slide to their new places and new ones fade in. Elsewhere, and under
+ * reduced motion, the list simply updates.
  */
 export function ProjectBrowser({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<Filter>("all");
@@ -35,7 +41,12 @@ export function ProjectBrowser({ projects }: { projects: Project[] }) {
               key={option.value}
               type="button"
               aria-pressed={filter === option.value}
-              onClick={() => setFilter(option.value)}
+              onClick={() =>
+                startTransition(() => {
+                  addTransitionType(FILTER_TRANSITION);
+                  setFilter(option.value);
+                })
+              }
               className={cn(
                 "inline-flex min-h-11 items-center gap-2 border px-4 text-sm font-semibold transition-colors",
                 filter === option.value
@@ -64,9 +75,17 @@ export function ProjectBrowser({ projects }: { projects: Project[] }) {
       </div>
       <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((project) => (
-          <li key={project.slug}>
-            <ProjectCard project={project} headingLevel="h2" />
-          </li>
+          <ViewTransition
+            key={project.slug}
+            enter={{ [FILTER_TRANSITION]: "auto", default: "none" }}
+            exit={{ [FILTER_TRANSITION]: "auto", default: "none" }}
+            update={{ [FILTER_TRANSITION]: "auto", default: "none" }}
+            default="none"
+          >
+            <li>
+              <ProjectCard project={project} headingLevel="h2" />
+            </li>
+          </ViewTransition>
         ))}
       </ul>
     </div>

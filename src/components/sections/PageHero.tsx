@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { cn } from "@/lib/cn";
@@ -22,6 +22,9 @@ interface PageHeroProps {
  * small screens). The image sits beside the text rather than behind it, so
  * text contrast never depends on the photograph, and it keeps its natural
  * aspect ratio so nothing (including placeholder labels) is cropped.
+ *
+ * Motion: the eyebrow, intro and orange corner ease in once on load. The h1
+ * and image are never faded, so the largest contentful paint is not delayed.
  */
 export function PageHero({
   eyebrow,
@@ -35,7 +38,9 @@ export function PageHero({
     <section className="relative overflow-hidden bg-charcoal-950 blueprint-grid text-white">
       <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
         <div className={image ? "lg:col-span-6" : "lg:col-span-9"}>
-          <Eyebrow tone="dark">{eyebrow}</Eyebrow>
+          <Eyebrow tone="dark" data-enter="">
+            {eyebrow}
+          </Eyebrow>
           <h1
             className={cn(
               "mt-5 font-bold text-balance",
@@ -46,13 +51,22 @@ export function PageHero({
           >
             {title}
           </h1>
-          <p className="mt-6 max-w-xl text-lead text-steel-300">{intro}</p>
+          <p
+            data-enter=""
+            style={{ "--enter-step": 1 } as CSSProperties}
+            className="mt-6 max-w-xl text-lead text-steel-300"
+          >
+            {intro}
+          </p>
+          {/* Buttons and fictional-company notices are never animated, so they
+              are visible and usable from the first frame. */}
           {children ? <div className="mt-10">{children}</div> : null}
         </div>
         {image ? (
           <div className="relative lg:col-span-6">
             <div
               aria-hidden="true"
+              data-enter="corner"
               className="absolute -top-3 -right-3 h-24 w-24 border-t-4 border-r-4 border-orange-500 sm:-top-4 sm:-right-4"
             />
             <Image

@@ -83,7 +83,7 @@ export default function HomePage() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading id="services-heading" {...home.services} />
           <ButtonLink href="/services" variant="outline" arrow className="self-start md:self-auto">
-            All services
+            View all services
           </ButtonLink>
         </div>
         <div className="mt-12">
@@ -95,7 +95,7 @@ export default function HomePage() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading id="projects-heading" {...home.projects} />
           <ButtonLink href="/projects" variant="outline" arrow className="self-start md:self-auto">
-            All projects
+            View all projects
           </ButtonLink>
         </div>
         <FictionalNotice className="mt-10">{projectsPage.notice}</FictionalNotice>
@@ -112,7 +112,7 @@ export default function HomePage() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading id="process-heading" tone="dark" {...home.process} />
           <ButtonLink href="/process" variant="secondary" arrow className="self-start md:self-auto">
-            Our process in detail
+            View our process
           </ButtonLink>
         </div>
         <div className="mt-12">
