@@ -29,7 +29,7 @@ const fieldId = (field: EnquiryField) => `enquiry-${field}`;
 const errorId = (field: EnquiryField) => `enquiry-${field}-error`;
 
 const controlClasses =
-  "block min-h-12 w-full border border-charcoal-950/30 bg-white px-4 py-3 text-base text-charcoal-950 transition-colors placeholder:text-steel-500 hover:border-charcoal-950/60 focus:border-charcoal-950 aria-invalid:border-red-700 aria-invalid:bg-red-50/40";
+  "block min-h-12 w-full border border-charcoal-950/60 bg-white px-4 py-3 text-base text-charcoal-950 transition-colors placeholder:text-steel-500 hover:border-charcoal-950/60 focus:border-charcoal-950 aria-invalid:border-red-700 aria-invalid:bg-red-50/40";
 
 /** Read every field as a string; unchecked boxes and unselected radios read as "". */
 function readValues(form: HTMLFormElement): Record<EnquiryField, string> {
@@ -262,7 +262,7 @@ export function EnquiryForm({
               <label
                 key={option.value}
                 className={cn(
-                  "flex min-h-12 cursor-pointer items-center gap-3 border border-charcoal-950/30 bg-white px-4 py-3 transition-colors hover:border-charcoal-950 has-checked:border-charcoal-950 has-checked:bg-concrete-50",
+                  "flex min-h-12 cursor-pointer items-center gap-3 border border-charcoal-950/60 bg-white px-4 py-3 transition-colors hover:border-charcoal-950 has-checked:border-charcoal-950 has-checked:bg-concrete-50",
                   errors.clientType && "border-red-700",
                 )}
               >
@@ -270,7 +270,7 @@ export function EnquiryForm({
                   type="radio"
                   name="clientType"
                   value={option.value}
-                  className="size-5 accent-orange-700"
+                  className="size-6 shrink-0 accent-orange-700"
                 />
                 {option.label}
               </label>
@@ -356,7 +356,7 @@ export function EnquiryForm({
               aria-required="true"
               aria-invalid={errors.consent ? true : undefined}
               aria-describedby={errors.consent ? errorId("consent") : undefined}
-              className="mt-0.5 size-5 shrink-0 accent-orange-700"
+              className="size-6 shrink-0 accent-orange-700"
             />
             <span>
               {consent} <RequiredMark />

@@ -2,6 +2,12 @@ import { z } from "zod";
 import { budgetBands, clientTypes, provinces, timelines } from "@/content/forms";
 import { services } from "@/content/services";
 
+// Zod 4 probes for eval support with `new Function` to speed up parsing.
+// The site's Content-Security-Policy forbids eval, so the probe would be
+// reported as a CSP violation. Jitless mode skips the probe; the form is
+// small, so the speed difference is not measurable.
+z.config({ jitless: true });
+
 /**
  * Validation for the demonstration enquiry form. It runs only in the browser:
  * the form never sends, stores or logs what is typed.

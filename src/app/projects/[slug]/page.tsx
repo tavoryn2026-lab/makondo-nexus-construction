@@ -103,7 +103,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                   alt={project.coverImage.alt}
                   width={project.coverImage.width}
                   height={project.coverImage.height}
-                  priority
+                  preload
+                  fetchPriority="high"
                   sizes="(min-width: 1280px) 820px, (min-width: 1024px) 66vw, 100vw"
                   className="h-auto w-full border border-concrete-200"
                 />

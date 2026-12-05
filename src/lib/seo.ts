@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 
+/**
+ * The generated share image (src/app/opengraph-image.tsx). Listed explicitly
+ * because a page's own `openGraph` object replaces the inherited one,
+ * including file-based images.
+ */
+export const socialImage = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: `${site.name}: fictional demonstration website for a South African construction company`,
+};
+
 interface PageMetadataInput {
   title?: string;
   description?: string;
@@ -32,11 +44,13 @@ export function buildMetadata({
       siteName: site.name,
       locale: "en_ZA",
       type: "website",
+      images: [socialImage],
     },
     twitter: {
       card: "summary_large_image",
       title: title ? `${title} | ${site.name}` : site.name,
       description,
+      images: [socialImage],
     },
     robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };

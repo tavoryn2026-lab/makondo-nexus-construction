@@ -25,7 +25,7 @@ export function Logo({ tone = "dark", size = "md", href = "/", className }: Logo
         alt={site.name}
         width={brand.logo.width}
         height={brand.logo.height}
-        priority
+        loading="eager"
         className="h-10 w-auto sm:h-12"
       />
     ) : (

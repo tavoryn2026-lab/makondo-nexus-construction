@@ -130,7 +130,7 @@ test.describe("mobile menu", () => {
 test.describe("responsive layout", () => {
   test.skip(({ isMobile }) => isMobile, "Viewport sizes set explicitly");
 
-  for (const width of [360, 768, 1024, 1440]) {
+  for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
     test(`no horizontal scroll and correct navigation at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       for (const route of [
