@@ -45,7 +45,7 @@ export function PageHero({
             className={cn(
               "mt-5 font-bold text-balance",
               size === "large"
-                ? "text-[clamp(1.875rem,1rem+3vw,3.75rem)] leading-[1.02] font-extrabold uppercase font-stretch-expanded hyphens-auto"
+                ? "text-[clamp(1.875rem,1rem+3vw,3.75rem)] leading-[1.02] font-extrabold hyphens-auto uppercase font-stretch-expanded"
                 : "text-h1",
             )}
           >
