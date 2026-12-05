@@ -177,8 +177,8 @@ test.describe("demonstration enquiry form", () => {
   });
 
   // Kept apart from the test above, and without a focus assertion: in
-  // Firefox, running axe straight after Playwright's toBeFocused() on a form
-  // field crashes the browser tab (reproduced and narrowed down in CI; see
+  // Firefox, running axe straight after Playwright's toBeFocused() on the
+  // focused select crashes the browser tab (narrowed down in CI; see
   // docs/QA-REPORT.md). The page state is the same, and focus is asserted in
   // the test above.
   test("the error state has no detectable WCAG 2.2 AA violations", async ({ page }) => {
