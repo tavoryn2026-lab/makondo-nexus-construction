@@ -43,10 +43,11 @@ pnpm dev          # http://localhost:3000
 
 ```
 public/brand        Logo files (placeholders until real assets arrive)
-public/images       Photography, credited in CREDITS.md
+public/images       Images (generated placeholders for now), see CREDITS.md
+scripts/placeholders  Generator for the placeholder images
 src/app             Routes, layout, metadata files, global styles and tokens
 src/components      brand (logo), layout (header, menu, footer), ui (buttons, sections...)
-src/content         All site copy and data as typed TypeScript
+src/content         All site copy, the six fictional projects and the image registry
 src/config/brand.ts Logo mode and brand asset paths
 src/lib             Formatting (ZAR, dates), SEO helpers, utilities
 src/types           Content model

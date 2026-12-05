@@ -173,7 +173,7 @@ export const projectsPage: ProjectsPageContent = {
     image: images.ironwoodCover,
   },
   notice:
-    "Every project on this page is a fictional demonstration. Names, clients, budgets, timelines and outcomes are invented, and the photographs are free-licence stock images that do not show work by this company.",
+    "Every project on this page is a fictional demonstration. Names, clients, budgets, timelines and outcomes are invented, and the images are placeholders that do not show work by this company.",
   cta: {
     eyebrow: "Your project",
     title: "Planning something similar?",

@@ -27,6 +27,11 @@ export interface ImageAsset {
   height: number;
   /** Photographer attribution; every photograph we did not create needs one. */
   credit?: ImageCredit;
+  /**
+   * True for the generated line-drawing placeholders used until real
+   * photography is supplied. Placeholders show an "Image placeholder" label.
+   */
+  isPlaceholder?: boolean;
 }
 
 export interface ImageCredit {

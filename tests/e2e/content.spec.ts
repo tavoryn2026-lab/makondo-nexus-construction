@@ -9,6 +9,7 @@ import { processPage, processSteps } from "../../src/content/process";
 import { projects, projectsPage } from "../../src/content/projects";
 import { services, servicesPage } from "../../src/content/services";
 import { site } from "../../src/content/site";
+import type { ImageAsset } from "../../src/types/content";
 
 /**
  * Content rules from the project brief, checked on every run:
@@ -81,14 +82,26 @@ test("copy uses South African (British) English spellings", () => {
   expect(copy.filter((text) => american.test(text))).toEqual([]);
 });
 
-test("every image exists, is described and is credited", () => {
+test("every image exists, is described and is either a labelled placeholder or credited", () => {
   const credits = readFileSync(path.join("public", "images", "CREDITS.md"), "utf8");
-  for (const [key, image] of Object.entries(images)) {
+  for (const [key, image] of Object.entries(images) as [string, ImageAsset][]) {
     const file = path.join("public", image.src);
     expect(existsSync(file), `${key}: missing ${file}`).toBe(true);
     expect(image.alt.length, `${key}: alt text`).toBeGreaterThan(15);
-    expect(image.credit, `${key}: credit`).toBeDefined();
-    expect(credits, `${key}: CREDITS.md entry`).toContain(image.src.replace(/^\//, ""));
-    expect(credits).toContain(image.credit!.sourceUrl);
+    if (image.isPlaceholder) {
+      expect(image.alt, `${key}: placeholder alt`).toMatch(/^Placeholder /);
+    } else {
+      expect(image.credit, `${key}: photographs need a credit`).toBeDefined();
+      expect(credits, `${key}: CREDITS.md entry`).toContain(image.src.replace(/^\//, ""));
+      expect(credits).toContain(image.credit!.sourceUrl);
+    }
+  }
+});
+
+test("project images are labelled fictional while they are placeholders", () => {
+  for (const project of projects) {
+    for (const image of [project.coverImage, ...project.gallery]) {
+      if (image.isPlaceholder) expect(image.alt, project.slug).toMatch(/\(fictional\)$/);
+    }
   }
 });

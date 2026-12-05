@@ -24,9 +24,19 @@ date (body text needs at least 4.5:1). Fonts are loaded in `src/app/layout.tsx`.
 
 ## Photographs
 
-Image paths live in the content files in `src/content`. To replace a photo,
-overwrite the file with the same name, or add a new file and update its path,
-alt text, width and height in the content file. Recommended sizes:
+All images are listed in one registry, `src/content/images.ts`. The site
+currently uses generated line-drawing placeholders (see
+`scripts/placeholders/generate.py`), each labelled "Image placeholder".
+
+To replace a placeholder with a photograph:
+
+1. Save the photo at the same path in `public/images` (or add a new file).
+2. In `src/content/images.ts`, update `alt` (describe what the photo shows),
+   `width` and `height`, remove `isPlaceholder`, and add a `credit`.
+3. Add a row to `public/images/CREDITS.md`.
+
+Run `pnpm test:e2e`: the content tests fail if a photograph has no credit or
+alt text. Recommended sizes:
 
 | Use                        | Minimum size   | Aspect ratio |
 | -------------------------- | -------------- | ------------ |
@@ -34,7 +44,8 @@ alt text, width and height in the content file. Recommended sizes:
 | Project cover              | 1600 × 1200 px | 4:3          |
 | Gallery and service images | 1600 × 1067 px | 3:2          |
 
-Update `public/images/CREDITS.md` for any image you did not create yourself.
+Avoid photos that show identifiable real buildings, company branding or
+people's faces in a way that implies they work for the company.
 
 ## Company details
 

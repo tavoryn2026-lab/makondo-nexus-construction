@@ -1,0 +1,163 @@
+[
+  {
+    "path": "public/images/hero/home.jpg",
+    "w": 2400,
+    "h": 1350,
+    "kind": "crane",
+    "label": "Home hero: building site at dusk"
+  },
+  {
+    "path": "public/images/hero/about.jpg",
+    "w": 2400,
+    "h": 1350,
+    "kind": "plan",
+    "label": "About hero: project team reviewing plans"
+  },
+  {
+    "path": "public/images/hero/services.jpg",
+    "w": 2400,
+    "h": 1350,
+    "kind": "frame",
+    "label": "Services hero: structure under construction"
+  },
+  {
+    "path": "public/images/hero/process.jpg",
+    "w": 2400,
+    "h": 1350,
+    "kind": "plan",
+    "label": "Process hero: drawings and planning"
+  },
+  {
+    "path": "public/images/hero/about-overview.jpg",
+    "w": 1600,
+    "h": 1200,
+    "kind": "frame",
+    "label": "Company overview: site inspection"
+  },
+  {
+    "path": "public/images/services/residential.jpg",
+    "w": 1600,
+    "h": 1067,
+    "kind": "house",
+    "label": "Residential construction"
+  },
+  {
+    "path": "public/images/services/commercial.jpg",
+    "w": 1600,
+    "h": 1067,
+    "kind": "tower",
+    "label": "Commercial construction"
+  },
+  {
+    "path": "public/images/services/renovations.jpg",
+    "w": 1600,
+    "h": 1067,
+    "kind": "interior",
+    "label": "Renovations and extensions"
+  },
+  {
+    "path": "public/images/services/civil.jpg",
+    "w": 1600,
+    "h": 1067,
+    "kind": "earth",
+    "label": "Civil and structural works"
+  },
+  {
+    "path": "public/images/services/management.jpg",
+    "w": 1600,
+    "h": 1067,
+    "kind": "crane",
+    "label": "Project and construction management"
+  },
+  {
+    "path": "public/images/services/design-build.jpg",
+    "w": 1600,
+    "h": 1067,
+    "kind": "plan",
+    "label": "Design-and-build coordination"
+  },
+  {
+    "path": "public/images/projects/kestrel-lane/cover.jpg",
+    "w": 1600,
+    "h": 1200,
+    "kind": "house",
+    "label": "Kestrel Lane extension (fictional)"
+  },
+  {
+    "path": "public/images/projects/kestrel-lane/gallery-1.jpg",
+    "w": 1600,
+    "h": 1067,
+    "kind": "frame",
+    "label": "Kestrel Lane: new structure (fictional)"
+  },
+  {
+    "path": "public/images/projects/atlantic-ridge/cover.jpg",
+    "w": 1600,
+    "h": 1200,
+    "kind": "villa",
+    "label": "Atlantic Ridge residence (fictional)"
+  },
+  {
+    "path": "public/images/projects/atlantic-ridge/gallery-1.jpg",
+    "w": 1600,
+    "h": 1067,
+    "kind": "interior",
+    "label": "Atlantic Ridge: living area (fictional)"
+  },
+  {
+    "path": "public/images/projects/marula-junction/cover.jpg",
+    "w": 1600,
+    "h": 1200,
+    "kind": "tower",
+    "label": "Marula Junction retail centre (fictional)"
+  },
+  {
+    "path": "public/images/projects/marula-junction/gallery-1.jpg",
+    "w": 1600,
+    "h": 1067,
+    "kind": "frame",
+    "label": "Marula Junction: concrete frame (fictional)"
+  },
+  {
+    "path": "public/images/projects/jacaranda-house/cover.jpg",
+    "w": 1600,
+    "h": 1200,
+    "kind": "interior",
+    "label": "Jacaranda House fit-out (fictional)"
+  },
+  {
+    "path": "public/images/projects/jacaranda-house/gallery-1.jpg",
+    "w": 1600,
+    "h": 1067,
+    "kind": "plan",
+    "label": "Jacaranda House: floor layout (fictional)"
+  },
+  {
+    "path": "public/images/projects/ironwood-logistics/cover.jpg",
+    "w": 1600,
+    "h": 1200,
+    "kind": "warehouse",
+    "label": "Ironwood warehouse (fictional)"
+  },
+  {
+    "path": "public/images/projects/ironwood-logistics/gallery-1.jpg",
+    "w": 1600,
+    "h": 1067,
+    "kind": "frame",
+    "label": "Ironwood: steel portal frame (fictional)"
+  },
+  {
+    "path": "public/images/projects/riverside-stormwater/cover.jpg",
+    "w": 1600,
+    "h": 1200,
+    "kind": "pipe",
+    "label": "Riverside stormwater upgrade (fictional)"
+  },
+  {
+    "path": "public/images/projects/riverside-stormwater/gallery-1.jpg",
+    "w": 1600,
+    "h": 1067,
+    "kind": "earth",
+    "label": "Riverside: trench works (fictional)"
+  }
+]
