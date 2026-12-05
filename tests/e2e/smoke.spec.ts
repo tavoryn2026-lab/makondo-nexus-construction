@@ -1,7 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { projects } from "../../src/content/projects";
 
-const routes = ["/", "/styleguide"];
+const pages = ["/", "/about", "/services", "/projects", "/process", "/contact"];
+const caseStudies = projects.map((project) => `/projects/${project.slug}`);
+const routes = [...pages, ...caseStudies, "/styleguide"];
 
 for (const route of routes) {
   test.describe(`route ${route}`, () => {
@@ -41,7 +44,8 @@ test("demo site asks search engines not to index", async ({ page, request }) => 
 test("sitemap lists only implemented, indexable routes", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
-  expect(urls).toEqual(["/"]);
+  expect(urls).toEqual([...pages, ...caseStudies]);
+  expect(urls).not.toContain("/styleguide");
 });
 
 test("home page shows the fictional company notice", async ({ page }) => {

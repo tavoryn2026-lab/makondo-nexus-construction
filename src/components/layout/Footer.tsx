@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { ComponentType, SVGProps } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { Badge } from "@/components/ui/Badge";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/content/site";
 import type { ContactPlaceholder } from "@/types/content";
@@ -31,32 +30,12 @@ function ContactRow({ item }: { item: ContactPlaceholder }) {
   );
 }
 
-/** Site footer: closing call to action, navigation, placeholder contacts and disclaimer. */
+/** Site footer: navigation, placeholder contacts and the fictional-company disclaimer. */
 export function Footer() {
   const contacts = Object.values(site.contact);
   return (
     <footer className="border-t border-white/10 bg-charcoal-950 blueprint-grid text-white">
       <Container>
-        {/* Closing call to action */}
-        <div className="flex flex-col gap-8 border-b border-white/10 py-14 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <p className="font-mono text-eyebrow tracking-[0.2em] text-orange-500 uppercase">
-              Start a project
-            </p>
-            <p className="mt-3 font-display text-h2 font-bold text-balance">
-              Planning a home, a workplace or an upgrade? Let&rsquo;s talk it through.
-            </p>
-          </div>
-          <ButtonLink
-            href={site.primaryCta.href}
-            size="lg"
-            arrow
-            className="self-start md:self-auto"
-          >
-            {site.primaryCta.label}
-          </ButtonLink>
-        </div>
-
         <div className="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Logo tone="dark" />

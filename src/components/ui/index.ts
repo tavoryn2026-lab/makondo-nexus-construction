@@ -9,3 +9,4 @@ export { Reveal } from "./Reveal";
 export { Section, type SectionTone } from "./Section";
 export { SectionHeading } from "./SectionHeading";
 export { TextLink } from "./TextLink";
+export { Breadcrumbs } from "./Breadcrumbs";

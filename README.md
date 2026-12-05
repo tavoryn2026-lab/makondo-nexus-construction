@@ -46,14 +46,33 @@ public/brand        Logo files (placeholders until real assets arrive)
 public/images       Images (generated placeholders for now), see CREDITS.md
 scripts/placeholders  Generator for the placeholder images
 src/app             Routes, layout, metadata files, global styles and tokens
-src/components      brand (logo), layout (header, menu, footer), ui (buttons, sections...)
+src/components      brand, layout (header, menu, footer), ui (buttons, sections...),
+                    sections (heroes, grids, CTA band), projects, process, services,
+                    contact, forms (demo enquiry form) and seo (JSON-LD)
 src/content         All site copy, the six fictional projects and the image registry
 src/config/brand.ts Logo mode and brand asset paths
-src/lib             Formatting (ZAR, dates), SEO helpers, utilities
+src/lib             Formatting (ZAR, dates), SEO helpers, form validation, utilities
+src/proxy.ts        Returns a real 404 status for unknown project URLs
 src/types           Content model
 tests/e2e           Playwright tests
 docs                Brand asset guide
 ```
+
+## Pages
+
+| Route              | Content                                                                                  |
+| ------------------ | ---------------------------------------------------------------------------------------- |
+| `/`                | Hero, introduction, audiences, services, featured projects, process                      |
+| `/about`           | Overview, mission and vision, values, safety and quality, service areas                  |
+| `/services`        | Six services in detail (anchors such as `/services#renovations-and-extensions`) and FAQs |
+| `/projects`        | Six fictional projects with a sector filter                                              |
+| `/projects/[slug]` | Fictional case study: brief, approach, facts in rand, gallery                            |
+| `/process`         | Eight project stages and communication commitments                                       |
+| `/contact`         | Demonstration enquiry form and placeholder contact details                               |
+
+The enquiry form is validated in the browser only. It has no server action or
+API route, makes no network request, and stores nothing; `method="dialog"`
+means a submit goes nowhere even without JavaScript.
 
 `/styleguide` shows the logo, colour and type tokens and every UI component. It is excluded from search engines and the sitemap.
 
