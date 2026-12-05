@@ -38,6 +38,12 @@ test("demo site asks search engines not to index", async ({ page, request }) => 
   expect(await robots.text()).toContain("Disallow: /");
 });
 
+test("sitemap lists only implemented, indexable routes", async ({ request }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  expect(urls).toEqual(["/"]);
+});
+
 test("home page shows the fictional company notice", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText(/fictional company/i)).toBeVisible();

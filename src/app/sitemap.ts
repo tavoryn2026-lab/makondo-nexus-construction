@@ -1,11 +1,17 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 
+/**
+ * Only implemented, indexable routes belong here. Add each page when it is
+ * built (About, Services, Projects, Process and Contact arrive in Phase 4).
+ * /styleguide is intentionally excluded: it is an internal page marked noindex.
+ */
+const routes: { path: string; priority: number }[] = [{ path: "/", priority: 1 }];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Project and service detail pages are added here in Phase 4.
-  return site.nav.map((item) => ({
-    url: `${site.url}${item.href === "/" ? "" : item.href}`,
+  return routes.map(({ path, priority }) => ({
+    url: `${site.url}${path === "/" ? "" : path}`,
     changeFrequency: "monthly",
-    priority: item.href === "/" ? 1 : 0.8,
+    priority,
   }));
 }
