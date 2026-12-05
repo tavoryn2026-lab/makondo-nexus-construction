@@ -198,7 +198,13 @@ test.describe("filter interaction", () => {
 
 test.describe("layout stability", () => {
   for (const route of routes) {
-    test(`${route} has no layout shift while loading and scrolling`, async ({ page }) => {
+    test(`${route} has no layout shift while loading and scrolling`, async ({
+      page,
+      browserName,
+    }) => {
+      // Only Chromium has the Layout Instability API. Elsewhere the observer
+      // records nothing, so the test would pass without measuring anything.
+      test.skip(browserName !== "chromium", "Layout Instability API is Chromium-only");
       await page.addInitScript(() => {
         (window as unknown as { __cls: number }).__cls = 0;
         new PerformanceObserver((list) => {

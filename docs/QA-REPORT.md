@@ -11,17 +11,17 @@ at `c681676` (after Phase 6).
 
 ## Summary
 
-| Area             | Result                                                                                                                     |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Lighthouse       | Performance 99 to 100, accessibility 100, best practices 100 on all 7 page types, mobile and desktop (median of 3 runs).   |
-| SEO (Lighthouse) | 66 to 69, by design: the only failing audit is "page is blocked from indexing", because the demonstration site is noindex. |
-| Browsers         | Full suite in Chromium (desktop and Pixel 7), Firefox (desktop) and WebKit (desktop Safari and iPhone 15). See "Browsers". |
-| Layout shift     | CLS 0.000 on every Lighthouse run and in the scroll tests on every page.                                                   |
-| Security headers | Content-Security-Policy and 6 other headers verified on the production build. No framework banner.                         |
-| Privacy          | No request leaves the site's own origin; no cookies; no browser storage; the form sends nothing.                           |
-| Accessibility    | axe finds no WCAG 2.2 A/AA violations on any page or state. Manual review of all 55 WCAG 2.2 A/AA criteria below.          |
-| Issues           | 16 found (12 from the scope pre-audit, 4 during the audit). 12 fixed, 4 investigated and left as they are, with evidence.  |
-| Tests            | 350 browser tests in Chromium (88 new), 875 across the three engines, and 52 unit tests (10 new).                          |
+| Area             | Result                                                                                                                               |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Lighthouse       | Performance 99 to 100, accessibility 100, best practices 100 on all 7 page types, mobile and desktop (median of 3 runs).             |
+| SEO (Lighthouse) | 66 to 69, by design: the only failing audit is "page is blocked from indexing", because the demonstration site is noindex.           |
+| Browsers         | All tests pass in Chromium (desktop and Pixel 7), Firefox (desktop) and WebKit (desktop Safari and iPhone 15) in CI. See "Browsers". |
+| Layout shift     | CLS 0.000 on every Lighthouse run and in the scroll tests on every page.                                                             |
+| Security headers | Content-Security-Policy and 6 other headers verified on the production build. No framework banner.                                   |
+| Privacy          | No request leaves the site's own origin; no cookies; no browser storage; the form sends nothing.                                     |
+| Accessibility    | axe finds no WCAG 2.2 A/AA violations on any page or state. Manual review of all 55 WCAG 2.2 A/AA criteria below.                    |
+| Issues           | 16 found (12 from the scope pre-audit, 4 during the audit). 12 fixed, 4 investigated and left as they are, with evidence.            |
+| Tests            | 354 browser tests per Chromium run (92 new), 885 across the three engines, all passing; 55 unit tests (13 new).                      |
 
 ## How the checks were run
 
@@ -93,11 +93,22 @@ The CSS-inlining experiment for issue 7 is under "Issues".
 
 ## Browsers
 
-| Engine          | Projects                              | Result      |
-| --------------- | ------------------------------------- | ----------- |
-| Chromium        | `desktop`, `mobile` (Pixel 7)         | CI_CHROMIUM |
-| Firefox         | `firefox` (desktop)                   | CI_FIREFOX  |
-| WebKit (Safari) | `webkit`, `mobile-webkit` (iPhone 15) | CI_WEBKIT   |
+| Engine          | Projects                              | Result                           |
+| --------------- | ------------------------------------- | -------------------------------- |
+| Chromium        | `desktop`, `mobile` (Pixel 7)         | 303 passed, 51 skipped, 0 failed |
+| Firefox         | `firefox` (desktop)                   | 175 passed, 2 skipped, 0 failed  |
+| WebKit (Safari) | `webkit`, `mobile-webkit` (iPhone 15) | 303 passed, 51 skipped, 0 failed |
+
+Results are from GitHub Actions run
+[47497102607](https://github.com/tavoryn2026-lab/makondo-nexus-construction/actions/runs/47497102607)
+on commit `f5e469e`, the last code change on this branch. Skipped tests are
+skipped by design: checks that run once per engine are skipped on the mobile
+projects, layout-shift tests need Chromium's Layout Instability API, and
+desktop-only or mobile-only layout tests skip at the other size.
+
+The first CI runs found 2 real bugs (issues 15 and 16) and 2 test-tool
+problems, all described under "Issues". No test was skipped or disabled to
+make a browser pass.
 
 Firefox has no mobile emulation in Playwright, so it runs at desktop size; the
 responsive tests still set every width from 320 to 1920 px explicitly.
