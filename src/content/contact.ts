@@ -5,6 +5,7 @@ export const contact: ContactPageContent = {
   hero: {
     eyebrow: "Contact",
     title: "Tell us the task. We'll clarify the next step.",
+    highlight: "the next step.",
     intro:
       "WhatsApp is the quickest way to start. A conversation starts in writing, and scope, fee and delivery are confirmed before any work begins.",
   },

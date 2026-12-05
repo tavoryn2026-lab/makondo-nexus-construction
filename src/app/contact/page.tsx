@@ -23,6 +23,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow={contact.hero.eyebrow}
         title={contact.hero.title}
+        highlight={contact.hero.highlight}
         intro={contact.hero.intro}
       >
         <div className="flex flex-wrap gap-4">

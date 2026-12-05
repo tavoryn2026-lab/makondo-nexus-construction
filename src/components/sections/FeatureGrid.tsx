@@ -45,7 +45,7 @@ export function FeatureGrid({
           key={item.title}
           delay={(index % 4) as 0 | 1 | 2 | 3}
           className={cn(
-            "flex flex-col p-6 sm:p-8",
+            "card-beam relative flex flex-col p-6 sm:p-8",
             tone === "dark" ? "bg-charcoal-950" : "bg-white",
           )}
         >

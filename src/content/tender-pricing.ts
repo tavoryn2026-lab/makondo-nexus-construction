@@ -4,6 +4,7 @@ export const tenderPricing: TenderPricingContent = {
   hero: {
     eyebrow: "Construction support",
     title: "See the cost before it becomes the consequence.",
+    highlight: "the consequence.",
     intro:
       "Written tender reviews and pricing workbooks for South African construction SMMEs, with published starting fees and a practical scope.",
   },

@@ -6,6 +6,7 @@ export const home: HomeContent = {
   hero: {
     eyebrow: "Construction support · Brits, working across South Africa",
     title: "Tender pricing and BOQ reviews for South African contractors",
+    highlight: "BOQ reviews",
     intro:
       "Written reviews, pricing workbooks and practical business records for construction SMMEs. Clear scope, published starting fees and written outputs you can act on.",
     primaryCta: { label: "Request a pricing quote", href: "/contact" },

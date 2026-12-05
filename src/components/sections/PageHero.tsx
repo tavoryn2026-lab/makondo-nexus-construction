@@ -9,6 +9,8 @@ interface PageHeroProps {
   eyebrow: string;
   title: string;
   intro: string;
+  /** A phrase within the title to show in the blue-to-green logo gradient. */
+  highlight?: string;
   /** Omit for a compact, text-only hero (used where a form is the focus). */
   image?: ImageAsset;
   /** A coded illustration for the right column, used instead of `image`. */
@@ -32,6 +34,7 @@ export function PageHero({
   eyebrow,
   title,
   intro,
+  highlight,
   image,
   visual,
   children,
@@ -39,7 +42,7 @@ export function PageHero({
 }: PageHeroProps) {
   const hasMedia = Boolean(image ?? visual);
   return (
-    <section className="relative overflow-hidden bg-charcoal-950 blueprint-grid text-white">
+    <section className="relative overflow-hidden bg-charcoal-950 nexus-glow text-white">
       <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
         <div className={hasMedia ? "lg:col-span-6" : "lg:col-span-9"}>
           <Eyebrow tone="dark" data-enter="">
@@ -53,7 +56,7 @@ export function PageHero({
                 : "text-h1",
             )}
           >
-            {title}
+            <HighlightedTitle title={title} highlight={highlight} />
           </h1>
           <p
             data-enter=""
@@ -91,5 +94,18 @@ export function PageHero({
         ) : null}
       </Container>
     </section>
+  );
+}
+
+/** Renders the title with one phrase in the logo gradient, if it appears. */
+function HighlightedTitle({ title, highlight }: { title: string; highlight?: string }) {
+  const at = highlight ? title.indexOf(highlight) : -1;
+  if (!highlight || at < 0) return title;
+  return (
+    <>
+      {title.slice(0, at)}
+      <span className="text-gradient-nexus">{highlight}</span>
+      {title.slice(at + highlight.length)}
+    </>
   );
 }

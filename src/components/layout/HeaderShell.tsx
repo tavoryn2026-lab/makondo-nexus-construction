@@ -30,6 +30,7 @@ export function HeaderShell({ children }: { children: ReactNode }) {
       )}
     >
       {children}
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px beam opacity-60" />
     </header>
   );
 }

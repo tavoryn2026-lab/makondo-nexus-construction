@@ -8,6 +8,7 @@ export const businessRecords: BusinessRecordsContent = {
   hero: {
     eyebrow: "Business support",
     title: "Put your records where decisions can find them.",
+    highlight: "decisions",
     intro:
       "Practical filing systems, configured records workbooks and short operating guides for owner-managed businesses. Priced by written quotation.",
   },

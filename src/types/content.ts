@@ -71,6 +71,8 @@ export interface SiteConfig {
 export interface PageHeroContent {
   eyebrow: string;
   title: string;
+  /** A phrase within the title shown in the logo gradient. */
+  highlight?: string;
   intro: string;
   image?: ImageAsset;
 }

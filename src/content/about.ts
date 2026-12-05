@@ -7,6 +7,7 @@ export const about: AboutContent = {
   hero: {
     eyebrow: "About Makondo Nexus",
     title: "Site experience. Commercial clarity. Practical support.",
+    highlight: "Commercial clarity.",
     intro:
       "A South African business focused on construction tender pricing and practical business records, based in Brits and working remotely across the country.",
   },

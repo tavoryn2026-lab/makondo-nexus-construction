@@ -55,6 +55,7 @@ export default function HomePage() {
       <PageHero
         eyebrow={hero.eyebrow}
         title={hero.title}
+        highlight={hero.highlight}
         intro={hero.intro}
         visual={<BoqSheetVisual />}
         size="large"
@@ -67,9 +68,9 @@ export default function HomePage() {
             {hero.secondaryCta.label}
           </ButtonLink>
         </div>
-        <dl className="mt-10 grid grid-cols-2 gap-px bg-white/10 sm:grid-cols-4">
+        <dl className="mt-10 grid grid-cols-2 gap-px border border-white/10 bg-white/10 sm:grid-cols-4">
           {home.keyFacts.map((fact) => (
-            <div key={fact.label} className="bg-charcoal-950 p-4">
+            <div key={fact.label} className="bg-charcoal-950/85 p-4 backdrop-blur">
               <dt className="text-xs text-steel-400">{fact.label}</dt>
               <dd className="mt-1 font-display font-semibold text-white">{fact.value}</dd>
             </div>

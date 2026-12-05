@@ -15,7 +15,7 @@ export function TierCards({ tiers }: { tiers: ServiceTier[] }) {
           delay={(index % 3) as 0 | 1 | 2}
           id={tier.slug}
           aria-labelledby={`${tier.slug}-title`}
-          className="flex flex-col bg-white p-6 sm:p-8"
+          className="card-beam relative flex flex-col bg-white p-6 transition-shadow duration-300 hover:z-10 hover:shadow-[0_24px_48px_-24px_rgb(26_27_30/0.35)] sm:p-8"
         >
           <h3 id={`${tier.slug}-title`} className="text-h3 font-semibold">
             {tier.title}

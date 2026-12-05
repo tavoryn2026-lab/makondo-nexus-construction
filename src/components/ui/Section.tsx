@@ -7,7 +7,7 @@ export type SectionTone = "light" | "white" | "dark";
 const toneClasses: Record<SectionTone, string> = {
   light: "bg-concrete-50 text-charcoal-950",
   white: "bg-white text-charcoal-950",
-  dark: "bg-charcoal-950 text-white blueprint-grid",
+  dark: "bg-charcoal-950 text-white nexus-glow",
 };
 
 const spacingClasses = {

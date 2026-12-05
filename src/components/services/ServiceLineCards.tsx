@@ -8,7 +8,12 @@ export function ServiceLineCards({ lines }: { lines: ServiceLine[] }) {
   return (
     <ul className="grid gap-px bg-concrete-200 md:grid-cols-2">
       {lines.map((line, index) => (
-        <Reveal as="li" key={line.slug} delay={(index % 2) as 0 | 1} className="bg-white">
+        <Reveal
+          as="li"
+          key={line.slug}
+          delay={(index % 2) as 0 | 1}
+          className="card-beam relative bg-white"
+        >
           <Link
             href={line.href}
             className="group flex h-full flex-col p-6 transition-colors duration-200 hover:bg-charcoal-950 focus-visible:bg-charcoal-950 sm:p-10"
