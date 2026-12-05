@@ -47,7 +47,10 @@ at `c681676` (after Phase 6).
 ## Lighthouse
 
 Scores are performance / accessibility / best practices / SEO. LCP and TBT
-are in milliseconds. "Before" is `main` at `c681676`; "after" is this branch.
+are in milliseconds. "Before" is `main` at `c681676`; "after" is this branch as first
+committed (`b4dfcb1`). The later code changes (hand-written number
+formatting and the lightbox click area, issues 15 and 16) change a few lines
+of client code and were not re-measured.
 
 **Mobile**
 
@@ -96,17 +99,17 @@ The CSS-inlining experiment for issue 7 is under "Issues".
 | Engine          | Projects                              | Result                           |
 | --------------- | ------------------------------------- | -------------------------------- |
 | Chromium        | `desktop`, `mobile` (Pixel 7)         | 303 passed, 51 skipped, 0 failed |
-| Firefox         | `firefox` (desktop)                   | 175 passed, 2 skipped, 0 failed  |
-| WebKit (Safari) | `webkit`, `mobile-webkit` (iPhone 15) | 303 passed, 51 skipped, 0 failed |
+| Firefox         | `firefox` (desktop)                   | 168 passed, 9 skipped, 0 failed  |
+| WebKit (Safari) | `webkit`, `mobile-webkit` (iPhone 15) | 289 passed, 65 skipped, 0 failed |
 
 Results are from GitHub Actions run
-[47497102607](https://github.com/tavoryn2026-lab/makondo-nexus-construction/actions/runs/47497102607)
-on commit `f5e469e`, the last code change on this branch. Skipped tests are
+[47497566931](https://github.com/tavoryn2026-lab/makondo-nexus-construction/actions/runs/47497566931)
+on commit `bb3804b`, the last code change on this branch. Skipped tests are
 skipped by design: checks that run once per engine are skipped on the mobile
 projects, layout-shift tests need Chromium's Layout Instability API, and
 desktop-only or mobile-only layout tests skip at the other size.
 
-The first CI runs found 2 real bugs (issues 15 and 16) and 2 test-tool
+The first CI runs found 2 real bugs (issues 15 and 16) and 3 test-tool
 problems, all described under "Issues". No test was skipped or disabled to
 make a browser pass.
 
@@ -342,6 +345,10 @@ conditions. External CSS is also cached between pages, which inlining loses.
 
 ### Test-tool problems found by the new browsers (not site issues)
 
+- **Layout-shift tests measured nothing outside Chromium.** Firefox and
+  WebKit do not report layout shifts, so those tests passed there without
+  measuring. They now skip outside Chromium with that reason, and CLS stays
+  covered by the Chromium runs and Lighthouse.
 - **Firefox: axe colour-contrast on a fading-in panel.** axe measured the
   form's success panel half-way through its 200 ms fade-in and reported
   3.01:1 contrast. At rest the text passes. All axe checks now wait for
