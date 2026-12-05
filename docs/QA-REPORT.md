@@ -336,12 +336,12 @@ conditions. External CSS is also cached between pages, which inlining loses.
   3.01:1 contrast. At rest the text passes. All axe checks now wait for
   time-based animations to finish first (`tests/e2e/helpers/axe.ts`).
 - **Firefox: tab crash during an axe run.** In the form's error-state test
-  the Firefox tab crashed every time axe ran. A diagnostic test in CI ran 13
+  the Firefox tab crashed every time axe ran. A diagnostic test in CI ran 14
   variations of the steps twice each. The crash happened in every variation
   that called Playwright's `toBeFocused()` on the focused `<select>` before
-  axe (4 of 4, with or without waiting), and in none of the others (9 of 9),
-  including one that checks the same focus with `page.evaluate` instead, and
-  runs of single axe rules. So the trigger is the combination of two test
+  axe (4 of 4, with or without waiting or reduced motion), and in none of the
+  others (10 of 10), including one that checks the same focus with
+  `page.evaluate` instead, and runs with only some of the axe rules. So the trigger is the combination of two test
   tools, not the page. The axe check of the error state now runs in its own
   test without that assertion (focus is still asserted in the test before
   it), so no check was dropped. Real visitors never run either tool.
