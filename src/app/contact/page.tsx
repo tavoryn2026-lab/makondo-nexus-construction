@@ -8,7 +8,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Contact",
   description:
-    "Request a construction quote from Makondo Nexus Construction. This is a demonstration website: the enquiry form checks your answers in the browser and sends nothing.",
+    "Request a construction quote. This is a demonstration website: the enquiry form checks your answers in your browser and sends nothing.",
   path: "/contact",
 });
 

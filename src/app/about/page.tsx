@@ -13,7 +13,7 @@ import { MapPin } from "lucide-react";
 export const metadata = buildMetadata({
   title: "About",
   description:
-    "About Makondo Nexus Construction, a fictional South African building and civil engineering contractor: mission, vision, values and commitments to safety and quality.",
+    "About Makondo Nexus Construction, a fictional South African building and civil engineering contractor: mission, vision, values, safety and quality.",
   path: "/about",
 });
 

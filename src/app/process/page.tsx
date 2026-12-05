@@ -10,7 +10,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Process",
   description:
-    "How a construction project comes together, in eight clear stages: consultation, site assessment, design, costing, approvals, construction, handover and aftercare.",
+    "How a construction project comes together in eight clear stages, from consultation and site assessment to approvals, construction, handover and aftercare.",
   path: "/process",
 });
 

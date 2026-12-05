@@ -124,7 +124,7 @@ export function EnquiryForm({
         ref={successRef}
         tabIndex={-1}
         role="status"
-        className="border border-l-4 border-concrete-200 border-l-orange-500 bg-white p-6 sm:p-10"
+        className="motion-fade-in border border-l-4 border-concrete-200 border-l-orange-500 bg-white p-6 sm:p-10"
       >
         <CircleCheck aria-hidden="true" className="size-10 text-orange-700" />
         <h2 className="mt-6 text-h2 font-bold">{successTitle}</h2>
@@ -166,7 +166,7 @@ export function EnquiryForm({
         <div
           role="alert"
           aria-labelledby="enquiry-error-summary"
-          className="mt-8 border-2 border-red-700 bg-red-50/60 p-5"
+          className="motion-fade-in mt-8 border-2 border-red-700 bg-red-50/60 p-5"
         >
           <h3
             id="enquiry-error-summary"

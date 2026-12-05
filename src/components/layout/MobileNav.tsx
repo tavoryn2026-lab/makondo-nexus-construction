@@ -3,7 +3,7 @@
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -88,7 +88,11 @@ export function MobileNav({ items, cta, contacts, notice }: MobileNavProps) {
               {items.map((item, index) => {
                 const active = isActivePath(pathname, item.href);
                 return (
-                  <li key={item.href} className="border-b border-white/10">
+                  <li
+                    key={item.href}
+                    className="mobile-menu-item border-b border-white/10"
+                    style={{ "--item-index": index } as CSSProperties}
+                  >
                     <Link
                       href={item.href}
                       onClick={close}

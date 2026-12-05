@@ -11,7 +11,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Services",
   description:
-    "Residential and commercial construction, renovations and extensions, civil and structural works, project management and design-and-build coordination in South Africa.",
+    "Residential and commercial construction, renovations, civil and structural works, project management and design-and-build coordination in South Africa.",
   path: "/services",
 });
 

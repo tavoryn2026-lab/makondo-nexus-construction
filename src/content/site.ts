@@ -9,7 +9,7 @@ export const site: SiteConfig = {
   legalName: "Makondo Nexus Construction (fictional demonstration company)",
   tagline: "Building with precision. Delivering with integrity.",
   description:
-    "Makondo Nexus Construction is a fictional South African construction company, presented as a demonstration website for residential and commercial building, renovation, civil works and project management.",
+    "Makondo Nexus Construction is a fictional South African construction company: a demonstration website for residential and commercial building and civil works.",
   // Placeholder domain until a real one is chosen. Used for canonical URLs.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "en-ZA",

@@ -2,6 +2,7 @@ import { Check, FileText } from "lucide-react";
 import Image from "next/image";
 import { ServiceIcon } from "@/components/sections/ServiceIcon";
 import { Badge } from "@/components/ui/Badge";
+import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { cn } from "@/lib/cn";
 import type { Service } from "@/types/content";
@@ -20,7 +21,7 @@ export function ServiceDetail({ service, index }: { service: Service; index: num
       aria-labelledby={`${service.slug}-title`}
       className="grid gap-10 border-t border-concrete-200 py-16 first:border-t-0 first:pt-0 last:pb-0 sm:py-20 lg:grid-cols-12 lg:gap-16"
     >
-      <div className={cn("min-w-0 lg:col-span-5", reverse && "lg:order-2")}>
+      <Reveal className={cn("min-w-0 lg:col-span-5", reverse && "lg:order-2")}>
         <div className="flex items-center gap-4">
           <ServiceIcon name={service.icon} className="size-10 text-orange-700" />
           <span aria-hidden="true" className="font-mono text-sm text-charcoal-600">
@@ -50,8 +51,9 @@ export function ServiceDetail({ service, index }: { service: Service; index: num
           sizes="(min-width: 1280px) 500px, (min-width: 1024px) 40vw, 100vw"
           className="mt-8 h-auto w-full"
         />
-      </div>
-      <div
+      </Reveal>
+      <Reveal
+        delay={1}
         className={cn("grid min-w-0 content-start gap-8 lg:col-span-7", reverse && "lg:order-1")}
       >
         <div className="border border-concrete-200 bg-white p-6 sm:p-8">
@@ -79,7 +81,7 @@ export function ServiceDetail({ service, index }: { service: Service; index: num
         <ButtonLink href={`/contact?service=${service.slug}`} arrow className="justify-self-start">
           Discuss this service <span className="sr-only">({service.title})</span>
         </ButtonLink>
-      </div>
+      </Reveal>
     </article>
   );
 }
