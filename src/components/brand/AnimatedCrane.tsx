@@ -10,15 +10,18 @@ import {
   type CraneFrame,
   type Face,
 } from "./crane-motion";
+import { SiteWorker } from "./SiteWorker";
+import { WORKERS, workerPose } from "./site-workers";
 
 /**
  * The crane's moving parts. The server renders the rest frame, which is also
- * what people see with reduced motion, without JavaScript, or while paused.
+ * what people see with reduced motion or without JavaScript.
  * Once mounted, and only when motion is allowed, a single requestAnimationFrame
- * loop updates a handful of path attributes directly: no React re-renders,
- * no libraries. The loop sleeps while the hero is off screen or the tab is
- * hidden, runs at 30 fps on small or low-powered devices, and stops when the
- * visitor presses the hero's pause button (data-paused on the .tower wrapper).
+ * loop updates a handful of path attributes directly, for the crane and for
+ * the site workers (who are drawn wherever they belong in the scene's depth
+ * order): no React re-renders, no libraries. The loop sleeps while the hero is
+ * off screen or the tab is hidden, and runs at 30 fps on small or low-powered
+ * devices.
  */
 
 const FACE_SLOTS = 3;
@@ -59,6 +62,18 @@ function apply(refs: Refs, frame: CraneFrame) {
   refs.waitingGroup?.setAttribute("opacity", frame.waitingOpacity.toFixed(3));
 }
 
+const ALL_WORKERS = [...WORKERS.deck, ...WORKERS.ground];
+
+function applyWorkers(refs: Refs, time: number) {
+  for (const plan of ALL_WORKERS) {
+    const p = workerPose(plan, time);
+    refs[plan.id]?.setAttribute("transform", p.transform);
+    refs[`${plan.id}-legs`]?.setAttribute("d", p.legs);
+    refs[`${plan.id}-body`]?.setAttribute("transform", p.body);
+    refs[`${plan.id}-arms`]?.setAttribute("d", p.arms);
+  }
+}
+
 export function AnimatedCrane() {
   const rootRef = useRef<SVGGElement>(null);
 
@@ -66,9 +81,9 @@ export function AnimatedCrane() {
     const root = rootRef.current;
     const wrapper = root?.closest<HTMLElement>(".tower");
     if (!root || !wrapper) return;
-    // Look up every animated element once.
+    // Look up every animated element once (workers on the deck live outside this group).
     const els: Refs = {};
-    root.querySelectorAll<SVGElement>("[data-k]").forEach((el) => {
+    wrapper.querySelectorAll<SVGElement>("[data-k]").forEach((el) => {
       els[el.dataset.k!] = el;
     });
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -118,12 +133,12 @@ export function AnimatedCrane() {
       if (now - lastDraw >= minFrame) {
         lastDraw = now;
         apply(els, craneFrame(t, { x: sx, y: sy }));
+        applyWorkers(els, t);
       }
       schedule();
     };
 
-    const running = () =>
-      !reduce.matches && visible && !document.hidden && !wrapper.hasAttribute("data-paused");
+    const running = () => !reduce.matches && visible && !document.hidden;
 
     const schedule = () => {
       if (!raf && running()) raf = requestAnimationFrame(step);
@@ -143,13 +158,13 @@ export function AnimatedCrane() {
       update();
     });
     io.observe(wrapper);
-    const mo = new MutationObserver(update);
-    mo.observe(wrapper, { attributes: true, attributeFilter: ["data-paused"] });
     document.addEventListener("visibilitychange", update);
     const onReduce = () => {
       if (reduce.matches) {
         stop();
         apply(els, rest);
+        applyWorkers(els, REST_TIME);
+        t = REST_TIME;
       } else update();
     };
     reduce.addEventListener("change", onReduce);
@@ -158,7 +173,6 @@ export function AnimatedCrane() {
     return () => {
       stop();
       io.disconnect();
-      mo.disconnect();
       document.removeEventListener("visibilitychange", update);
       reduce.removeEventListener("change", onReduce);
     };
@@ -166,6 +180,10 @@ export function AnimatedCrane() {
 
   return (
     <g ref={rootRef} className="crane-moving">
+      {/* Ground crew, in front of the building and behind the laydown beam */}
+      {WORKERS.ground.map((plan) => (
+        <SiteWorker key={plan.id} plan={plan} />
+      ))}
       {/* Jib, counter-jib and tie bars */}
       <g stroke="#9aa0a9" strokeOpacity="0.75" strokeWidth="1.1" strokeLinecap="round">
         <path data-k="jib" d={rest.jib} />

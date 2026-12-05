@@ -1,7 +1,8 @@
 import { cn } from "@/lib/cn";
 import { AnimatedCrane } from "./AnimatedCrane";
-import { MotionToggle } from "./MotionToggle";
+import { SiteWorker } from "./SiteWorker";
 import { craneBounds, craneStatic } from "./crane-motion";
+import { WORKERS } from "./site-workers";
 import {
   ANNEX as BASE_ANNEX,
   FLOOR,
@@ -382,6 +383,11 @@ export function NexusTower({ id, className, labels = true }: NexusTowerProps) {
             strokeWidth="0.8"
           />
 
+          {/* Crew on the deck, inside the steel frame */}
+          {WORKERS.deck.map((plan) => (
+            <SiteWorker key={plan.id} plan={plan} />
+          ))}
+
           {/* Wireframe upper floors */}
           <g className="tower-draw">
             <path
@@ -470,7 +476,6 @@ export function NexusTower({ id, className, labels = true }: NexusTowerProps) {
           </span>
         </div>
       ) : null}
-      <MotionToggle />
     </div>
   );
 }

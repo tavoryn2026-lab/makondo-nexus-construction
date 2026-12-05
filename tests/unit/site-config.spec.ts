@@ -1,7 +1,12 @@
 import { expect, test } from "@playwright/test";
-import { SITE_NO_INDEX } from "../../src/config/indexing";
+import {
+  PRODUCTION_INDEXING_APPROVED,
+  SITE_NO_INDEX,
+  deploymentEnv,
+  shouldNoIndex,
+} from "../../src/config/indexing";
 import { contentSecurityPolicy, securityHeaders } from "../../src/config/security-headers";
-import { LOCAL_SITE_URL, resolveSiteUrl } from "../../src/lib/site-url";
+import { LOCAL_SITE_URL, resolveSiteUrl, vercelHost } from "../../src/lib/site-url";
 
 /** Phase 7: indexing safeguards, site URL guard and security headers. */
 
@@ -10,6 +15,22 @@ test.describe("indexing safeguard", () => {
     // Making the site indexable is a deliberate, reviewed decision: change
     // this test together with SITE_NO_INDEX and set NEXT_PUBLIC_SITE_URL.
     expect(SITE_NO_INDEX).toBe(true);
+    expect(PRODUCTION_INDEXING_APPROVED).toBe(false);
+  });
+
+  test("previews and local builds are never indexed, even once production is approved", () => {
+    expect(shouldNoIndex(true, "preview")).toBe(true);
+    expect(shouldNoIndex(true, "development")).toBe(true);
+    expect(shouldNoIndex(false, "production")).toBe(true);
+    expect(shouldNoIndex(true, "production")).toBe(false);
+  });
+
+  test("reads the deployment environment from Vercel", () => {
+    expect(deploymentEnv({ VERCEL_ENV: "production" })).toBe("production");
+    expect(deploymentEnv({ VERCEL_ENV: "preview" })).toBe("preview");
+    expect(deploymentEnv({ NEXT_PUBLIC_VERCEL_ENV: "preview" })).toBe("preview");
+    expect(deploymentEnv({})).toBe("development");
+    expect(deploymentEnv({ VERCEL_ENV: "staging" })).toBe("development");
   });
 });
 
@@ -21,6 +42,43 @@ test.describe("resolveSiteUrl", () => {
     expect(resolveSiteUrl({ envUrl: "  ", noIndex: true, isProduction: true })).toBe(
       LOCAL_SITE_URL,
     );
+  });
+
+  test("uses the deployment's own address on Vercel instead of localhost", () => {
+    expect(
+      resolveSiteUrl({
+        envUrl: undefined,
+        noIndex: true,
+        isProduction: true,
+        deploymentHost: "example-git-branch.vercel.app",
+      }),
+    ).toBe("https://example-git-branch.vercel.app");
+    expect(
+      vercelHost({
+        VERCEL_ENV: "preview",
+        VERCEL_BRANCH_URL: "b.vercel.app",
+        VERCEL_URL: "u.vercel.app",
+      }),
+    ).toBe("b.vercel.app");
+    expect(
+      vercelHost({
+        VERCEL_ENV: "production",
+        VERCEL_PROJECT_PRODUCTION_URL: "p.vercel.app",
+        VERCEL_URL: "u.vercel.app",
+      }),
+    ).toBe("p.vercel.app");
+    expect(vercelHost({})).toBeUndefined();
+  });
+
+  test("an explicit site address wins over the Vercel address", () => {
+    expect(
+      resolveSiteUrl({
+        envUrl: "https://example.com/",
+        noIndex: true,
+        isProduction: true,
+        deploymentHost: "x.vercel.app",
+      }),
+    ).toBe("https://example.com");
   });
 
   test("allows localhost for an indexable development server", () => {

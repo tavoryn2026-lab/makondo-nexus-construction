@@ -386,10 +386,11 @@ html:has(dialog[open]) {
  *
  * The wireframe floors draw themselves once on load; the skyline and labels
  * drift a little as the page scrolls (parallax); the mock-up status light
- * pulses three times and stops. The crane (AnimatedCrane.tsx), clouds and
- * light loop, so the hero has a pause button (WCAG 2.2.2), and they only
- * start once that button has mounted. All of it is off for reduced motion,
- * and the resting state of every element is its final state.
+ * pulses three times and stops. The crane and site workers
+ * (AnimatedCrane.tsx), clouds and light loop continuously, by the owner's
+ * choice without a pause button; the crane loop sleeps off screen. All of it
+ * is off for reduced motion, and the resting state of every element is its
+ * final state.
  */
 @keyframes tower-rise {
   from {
@@ -454,12 +455,6 @@ html:has(dialog[open]) {
   }
 }
 
-/* The pause control works only with JavaScript, so it stays hidden until
-   MotionToggle has mounted and switched the motion on. */
-.tower:not([data-motion="on"]) .motion-toggle {
-  display: none;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .tower-draw path {
     stroke-dasharray: 1;
@@ -496,22 +491,18 @@ html:has(dialog[open]) {
     }
   }
 
-  /* Sky: only once JavaScript has mounted the pause control (data-motion),
-     so motion that loops always comes with a way to stop it. */
-  .tower[data-motion="on"] .tower-cloud-1 {
+  /* Sky: slow cloud drift and a breathing light. Reduced motion keeps it still. */
+  .tower .tower-cloud-1 {
     animation: cloud-drift 70s ease-in-out infinite alternate;
   }
-  .tower[data-motion="on"] .tower-cloud-2 {
+  .tower .tower-cloud-2 {
     animation: cloud-drift 95s ease-in-out -30s infinite alternate-reverse;
   }
-  .tower[data-motion="on"] .tower-cloud-3 {
+  .tower .tower-cloud-3 {
     animation: cloud-drift 120s ease-in-out -60s infinite alternate;
   }
-  .tower[data-motion="on"] .tower-light {
+  .tower .tower-light {
     animation: light-breathe 9s ease-in-out infinite alternate;
-  }
-  .tower[data-paused] .tower-sky * {
-    animation-play-state: paused;
   }
 
   /* Home hero: a slower, staggered entrance for the eyebrow, intro, buttons
