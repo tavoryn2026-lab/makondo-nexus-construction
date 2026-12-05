@@ -133,7 +133,17 @@ test.describe("responsive layout", () => {
   for (const width of [360, 768, 1024, 1440]) {
     test(`no horizontal scroll and correct navigation at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
-      for (const route of ["/", "/styleguide", "/missing-page"]) {
+      for (const route of [
+        "/",
+        "/about",
+        "/services",
+        "/projects",
+        "/projects/marula-junction-retail-centre",
+        "/process",
+        "/contact",
+        "/styleguide",
+        "/missing-page",
+      ]) {
         await page.goto(route);
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
