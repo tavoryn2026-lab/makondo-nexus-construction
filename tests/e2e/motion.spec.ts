@@ -234,12 +234,15 @@ test.describe("hero scene", () => {
     page,
   }) => {
     await page.goto("/");
+    // The scene sleeps while off screen (below the hero text on small phones).
+    await page.locator(".tower").scrollIntoViewIfNeeded();
     const first = await sceneState(page);
     expect(first.every((value) => value !== null)).toBe(true);
-    // Workers stop now and then to signal or work, so check over a few seconds.
+    // Workers stop now and then to signal or work, and the jib holds still
+    // while a load is set down, so allow up to 12 seconds.
     const moved = first.map(() => false);
-    for (let i = 0; i < 10; i++) {
-      await page.waitForTimeout(800);
+    for (let i = 0; i < 24 && !moved.every(Boolean); i++) {
+      await page.waitForTimeout(500);
       const next = await sceneState(page);
       next.forEach((value, index) => {
         if (value !== first[index]) moved[index] = true;
@@ -254,6 +257,7 @@ test.describe("hero scene", () => {
 
     test("the scene is still", async ({ page }) => {
       await page.goto("/");
+      await page.locator(".tower").scrollIntoViewIfNeeded();
       const first = await sceneState(page);
       await page.waitForTimeout(1500);
       expect(await sceneState(page)).toEqual(first);
