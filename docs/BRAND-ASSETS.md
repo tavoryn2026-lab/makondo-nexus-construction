@@ -26,19 +26,25 @@ date (body text needs at least 4.5:1). Fonts are loaded in `src/app/layout.tsx`.
 
 ## Photographs
 
-All images are listed in one registry, `src/content/images.ts`. The site
-currently uses generated line-drawing placeholders (see
-`scripts/placeholders/generate.py`), each labelled "Image placeholder".
+All photographs are listed in one registry, `src/content/images.ts`. It is
+currently empty: the site uses no stock or invented photography. The home hero
+is a coded illustration (`src/components/services/BoqSheetVisual.tsx`) and the
+About page shows a typographic profile card
+(`src/components/sections/DirectorCard.tsx`), both built from verified text.
 
-To replace a placeholder with a photograph:
+To add a photograph once the company supplies it with permission:
 
-1. Save the photo at the same path in `public/images` (or add a new file).
-2. In `src/content/images.ts`, update `alt` (describe what the photo shows),
-   `width` and `height`, remove `isPlaceholder`, and add a `credit`.
-3. Add a row to `public/images/CREDITS.md`.
+1. Save the photo in `public/images`.
+2. Add it to `src/content/images.ts` with `src`, `alt` (describe what the photo
+   shows), `width` and `height`.
+3. Reference it from the content file, for example `photo:
+images.directorPortrait` in `src/content/about.ts` (the profile card is then
+   replaced by the photo), or pass `image` to the home `PageHero`.
+4. Add a row to `public/images/CREDITS.md`.
 
-Run `pnpm test:e2e`: the content tests fail if a photograph has no credit or
-alt text. Recommended sizes:
+Run `pnpm test:e2e`: the content tests fail if a photograph's file is missing,
+its alt text is too short or it is still marked as a placeholder. Recommended
+sizes:
 
 | Use                        | Minimum size   | Aspect ratio |
 | -------------------------- | -------------- | ------------ |

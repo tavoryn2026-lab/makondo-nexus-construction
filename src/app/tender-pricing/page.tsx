@@ -16,6 +16,7 @@ export const metadata = buildMetadata({
   description:
     "Written tender reviews and pricing workbooks for South African construction SMMEs. Published starting fees and a practical scope.",
   path: "/tender-pricing",
+  shareImage: { label: "Tender pricing", title: content.hero.title },
 });
 
 export default function TenderPricingPage() {

@@ -8,8 +8,9 @@ records support. The current live site is
 > This is a **redesign preview**. Every business fact on it comes from the
 > company's own live website and is recorded in `src/content/facts.ts`.
 > Nothing else may be stated about the company without the owner's
-> confirmation. Images are labelled placeholders until the company supplies
-> real ones. The site stays out of search engines until the owner approves a
+> confirmation. It uses no stock or invented photography: the home hero is a
+> coded illustration and the About page a typographic profile card, until the
+> company supplies real photos with permission to use them. The site stays out of search engines until the owner approves a
 > launch.
 
 ## Stack
@@ -72,8 +73,7 @@ pnpm dev          # http://localhost:3000
 
 ```
 public/brand        Logo files (placeholders until real assets arrive)
-public/images       Images (generated placeholders for now), see CREDITS.md
-scripts/placeholders  Generator for the placeholder images
+public/images       Photographs (none yet), see CREDITS.md
 src/app             Routes, layout, metadata files, global styles and tokens
 src/components      brand, layout (header, menu, footer), ui (buttons, sections...),
                     sections (heroes, grids, CTA band), process, services,

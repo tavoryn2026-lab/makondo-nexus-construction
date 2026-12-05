@@ -207,15 +207,37 @@ test.describe("share images and structured data", () => {
     }
   });
 
-  test("the share image is a 1200 by 630 PNG", async ({ request }) => {
-    const response = await request.get("/opengraph-image");
-    expect(response.status()).toBe(200);
-    expect(response.headers()["content-type"]).toBe("image/png");
-    const png = await response.body();
-    // PNG signature, then the IHDR chunk with width and height.
-    expect(png.subarray(1, 4).toString()).toBe("PNG");
-    expect(png.readUInt32BE(16)).toBe(1200);
-    expect(png.readUInt32BE(20)).toBe(630);
+  test("each share image is a 1200 by 630 PNG", async ({ request }) => {
+    for (const path of [
+      "/opengraph-image",
+      "/tender-pricing/opengraph-image",
+      "/business-records/opengraph-image",
+      "/about/opengraph-image",
+      "/contact/opengraph-image",
+    ]) {
+      const response = await request.get(path);
+      expect(response.status(), path).toBe(200);
+      expect(response.headers()["content-type"], path).toBe("image/png");
+      const png = await response.body();
+      // PNG signature, then the IHDR chunk with width and height.
+      expect(png.subarray(1, 4).toString(), path).toBe("PNG");
+      expect(png.readUInt32BE(16), path).toBe(1200);
+      expect(png.readUInt32BE(20), path).toBe(630);
+    }
+  });
+
+  test("main pages use their own share card", async ({ page }) => {
+    for (const route of ["/tender-pricing", "/business-records", "/about", "/contact"]) {
+      await page.goto(route);
+      await expect(page.locator('meta[property="og:image"]'), route).toHaveAttribute(
+        "content",
+        new RegExp(`${route}/opengraph-image$`),
+      );
+      await expect(page.locator('meta[name="twitter:image"]'), route).toHaveAttribute(
+        "content",
+        new RegExp(`${route}/opengraph-image$`),
+      );
+    }
   });
 
   test("structured data is valid JSON with only verified facts", async ({ page }) => {

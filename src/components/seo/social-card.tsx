@@ -12,7 +12,7 @@ export const socialCardAlt = socialImage.alt;
  * built-in next/og (no extra dependency) and labelled as a redesign
  * preview until the owner approves a launch.
  */
-export function renderSocialCard() {
+export function renderSocialCard(page?: { eyebrow: string; title: string }) {
   return new ImageResponse(
     <div
       style={{
@@ -41,12 +41,25 @@ export function renderSocialCard() {
       >
         REDESIGN PREVIEW
       </div>
-      <div style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.05 }}>{site.name}</div>
-        <div style={{ fontSize: 36, marginTop: 24, color: "#d4d4d8" }}>{site.tagline}</div>
-      </div>
+      {page ? (
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ fontSize: 30, color: "#6aa6f2", letterSpacing: 2 }}>
+            {page.eyebrow.toUpperCase()}
+          </div>
+          <div style={{ fontSize: 68, fontWeight: 800, lineHeight: 1.08, marginTop: 20 }}>
+            {page.title}
+          </div>
+        </div>
+      ) : (
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.05 }}>{site.name}</div>
+          <div style={{ fontSize: 36, marginTop: 24, color: "#d4d4d8" }}>{site.tagline}</div>
+        </div>
+      )}
       <div style={{ display: "flex", fontSize: 26, color: "#a1a1aa" }}>
-        Construction tender pricing, BOQ reviews and business records · South Africa
+        {page
+          ? `${site.name} · Tender pricing, BOQ reviews and business records`
+          : "Construction tender pricing, BOQ reviews and business records · South Africa"}
       </div>
     </div>,
     { ...socialCardSize },

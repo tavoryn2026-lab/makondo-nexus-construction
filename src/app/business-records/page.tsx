@@ -12,6 +12,7 @@ export const metadata = buildMetadata({
   description:
     "Practical filing systems, configured records workbooks and short operating guides for owner-managed South African businesses.",
   path: "/business-records",
+  shareImage: { label: "Business records", title: content.hero.title },
 });
 
 export default function BusinessRecordsPage() {

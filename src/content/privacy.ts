@@ -2,9 +2,9 @@ import type { PrivacyContent } from "@/types/content";
 import { facts } from "./facts";
 
 /**
- * Privacy notice for this redesign preview. It covers only what this site
- * does. The company's own notice for enquiries stays on its live site until
- * the owner confirms the privacy contact (audit question 5).
+ * Privacy notice. It covers what this website does, and repeats the
+ * retention and request terms and the privacy contact that the company
+ * publishes on its live privacy page.
  */
 export const privacy: PrivacyContent = {
   hero: {
@@ -37,9 +37,16 @@ export const privacy: PrivacyContent = {
       ],
     },
     {
+      title: "How long information is kept",
+      body: [
+        "Makondo Nexus keeps relevant records for the purpose of the service and for applicable legal or accounting obligations, then deletes or de-identifies information when it is no longer required.",
+      ],
+    },
+    {
       title: "Your rights",
       body: [
-        "Under the Protection of Personal Information Act (POPIA), you may ask what personal information Makondo Nexus holds about you, and ask for it to be corrected or deleted where that applies. You may also complain to the Information Regulator.",
+        "Under the Protection of Personal Information Act (POPIA), you may ask for access to the personal information Makondo Nexus holds about you, ask for it to be corrected, ask for it to be deleted where that applies, or object to its processing. Makondo Nexus may need to verify your identity first, and some records must be kept by law.",
+        "You may also complain to the Information Regulator of South Africa.",
       ],
     },
   ],

@@ -43,6 +43,18 @@ export const facts = {
   whatsappNumber: "27603573504",
   email: "proud@makondonexus.co.za",
 
+  /**
+   * Privacy contact exactly as the company's live privacy page publishes it
+   * (privacy.html). It differs from the general email above; the owner has
+   * not yet said which to use, so the published privacy contact is kept.
+   */
+  privacyContact: {
+    name: "Proud Makondo",
+    email: "proudmakondo@gmail.com",
+    phoneDisplay: "060 357 3504",
+    phoneInternational: "+27603573504",
+  },
+
   vatCharged: false,
 
   tenderTiers: {

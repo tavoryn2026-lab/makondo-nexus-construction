@@ -66,7 +66,10 @@ test.describe("links and calls to action", () => {
         const ok =
           href.startsWith(`https://wa.me/${facts.whatsappNumber}`) ||
           href === `tel:${facts.phoneInternational}` ||
-          href.startsWith(`mailto:${facts.email}`);
+          href.startsWith(`mailto:${facts.email}`) ||
+          (route === "/privacy" &&
+            (href.startsWith(`mailto:${facts.privacyContact.email}?`) ||
+              href === `tel:${facts.privacyContact.phoneInternational}`));
         expect(ok, `${href} on ${route}`).toBe(true);
       }
     }
@@ -213,6 +216,39 @@ test.describe("quick contact bar", () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");
     await expect(page.getByRole("navigation", { name: "Quick contact" })).toBeHidden();
+  });
+});
+
+test.describe("pages without owner-supplied media", () => {
+  test("the home hero shows a labelled illustration, not a photo", async ({ page }) => {
+    await page.goto("/");
+    const hero = page.locator("main section").first();
+    await expect(hero.locator("img")).toHaveCount(0);
+    await expect(hero.getByText("Illustration", { exact: true })).toBeVisible();
+    await expect(hero.getByText("R 10 200")).toBeVisible();
+  });
+
+  test("the About page shows a verified profile card and no placeholder", async ({ page }) => {
+    await page.goto("/about");
+    const main = page.locator("main");
+    await expect(main.getByText("Placeholder", { exact: true })).toHaveCount(0);
+    await expect(main.locator("img")).toHaveCount(0);
+    for (const role of facts.director.roles) {
+      await expect(main.getByText(role, { exact: true })).toBeVisible();
+    }
+  });
+
+  test("the privacy page gives the published privacy contact", async ({ page }) => {
+    await page.goto("/privacy");
+    const section = page.getByRole("region", { name: "Privacy requests" });
+    await expect(section.getByRole("link", { name: facts.privacyContact.email })).toHaveAttribute(
+      "href",
+      `mailto:${facts.privacyContact.email}?subject=Privacy%20request`,
+    );
+    await expect(
+      section.getByRole("link", { name: facts.privacyContact.phoneDisplay }),
+    ).toHaveAttribute("href", `tel:${facts.privacyContact.phoneInternational}`);
+    await expect(page.getByText("Placeholder", { exact: true })).toHaveCount(0);
   });
 });
 

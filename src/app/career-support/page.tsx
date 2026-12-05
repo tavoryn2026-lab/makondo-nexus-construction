@@ -20,7 +20,7 @@ export default function CareerSupportPage() {
   return (
     <main id="main">
       <PageHero {...content.hero}>
-        <Badge variant="placeholder">Not open for orders</Badge>
+        <Badge variant="preview">Not open for orders</Badge>
       </PageHero>
       <Section tone="white" aria-labelledby="status-heading">
         <div className="grid gap-10 lg:grid-cols-2">

@@ -1,26 +1,13 @@
 import type { ImageAsset } from "@/types/content";
 
 /**
- * Image registry: every image used on the site, in one place.
+ * Image registry: every photograph used on the site, in one place.
  *
- * Both entries are generated placeholders (scripts/placeholders/generate.py)
- * until the company supplies real images and permission to use them. To
- * replace one, put the file at a new path, update `alt`, `width` and
- * `height` and remove `isPlaceholder`.
+ * It is empty on purpose. The site uses no stock or invented photography:
+ * the home hero is a coded illustration (BoqSheetVisual) and the About page
+ * shows a typographic profile card (DirectorCard). When the company supplies
+ * a photo and permission to use it, add it here, record it in
+ * public/images/CREDITS.md and reference it from the content file, for
+ * example `photo: images.directorPortrait` in src/content/about.ts.
  */
-export const images = {
-  tenderDocuments: {
-    src: "/images/placeholders/tender-documents.jpg",
-    alt: "Placeholder line drawing of a bill of quantities and a pricing workbook",
-    isPlaceholder: true,
-    width: 2400,
-    height: 1350,
-  },
-  directorPortrait: {
-    src: "/images/placeholders/director.jpg",
-    alt: "Placeholder outline where a photo of director Proud Makondo will go",
-    isPlaceholder: true,
-    width: 1200,
-    height: 1500,
-  },
-} satisfies Record<string, ImageAsset>;
+export const images = {} satisfies Record<string, ImageAsset>;

@@ -118,11 +118,11 @@ test("copy uses South African (British) English spellings", () => {
   expect(copy.filter((text) => american.test(text))).toEqual([]);
 });
 
-test("every image exists, is described and placeholders say so", () => {
+test("every image exists, is described and none is a placeholder", () => {
   for (const [key, image] of Object.entries(images) as [string, ImageAsset][]) {
     const file = path.join("public", image.src);
     expect(existsSync(file), `${key}: missing ${file}`).toBe(true);
     expect(image.alt.length, `${key}: alt text`).toBeGreaterThan(15);
-    if (image.isPlaceholder) expect(image.alt, `${key}: placeholder alt`).toMatch(/^Placeholder /);
+    expect(image.isPlaceholder, `${key}: placeholder`).toBeFalsy();
   }
 });
