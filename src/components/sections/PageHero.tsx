@@ -23,7 +23,7 @@ interface PageHeroProps {
  * text contrast never depends on the photograph, and it keeps its natural
  * aspect ratio so nothing (including placeholder labels) is cropped.
  *
- * Motion: the eyebrow, intro and orange corner ease in once on load. The h1
+ * Motion: the eyebrow, intro and green corner ease in once on load. The h1
  * and image are never faded, so the largest contentful paint is not delayed.
  */
 export function PageHero({
@@ -67,7 +67,7 @@ export function PageHero({
             <div
               aria-hidden="true"
               data-enter="corner"
-              className="absolute -top-3 -right-3 h-24 w-24 border-t-4 border-r-4 border-orange-500 sm:-top-4 sm:-right-4"
+              className="absolute -top-3 -right-3 h-24 w-24 border-t-4 border-r-4 border-green-500 sm:-top-4 sm:-right-4"
             />
             <Image
               src={image.src}

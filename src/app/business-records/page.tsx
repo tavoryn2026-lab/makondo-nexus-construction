@@ -62,7 +62,7 @@ export default function BusinessRecordsPage() {
                 <li key={step} className="flex gap-4">
                   <span
                     aria-hidden="true"
-                    className="flex size-9 shrink-0 items-center justify-center border-2 border-orange-500 font-mono text-sm"
+                    className="flex size-9 shrink-0 items-center justify-center border-2 border-green-500 font-mono text-sm"
                   >
                     {index + 1}
                   </span>
@@ -70,12 +70,12 @@ export default function BusinessRecordsPage() {
                 </li>
               ))}
             </ol>
-            <div className="border-l-4 border-orange-500 bg-charcoal-950 p-6 text-white sm:p-8">
+            <div className="border-l-4 border-green-500 bg-charcoal-950 p-6 text-white sm:p-8">
               <h3 className="text-h3 font-semibold">{delivery.excluded.title}</h3>
               <ul className="mt-5 space-y-2 text-sm text-steel-300">
                 {delivery.excluded.items.map((item) => (
                   <li key={item} className="flex gap-3">
-                    <X aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-orange-500" />
+                    <X aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-blue-400" />
                     {item}
                   </li>
                 ))}

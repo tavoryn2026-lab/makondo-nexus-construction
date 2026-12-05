@@ -55,7 +55,7 @@ export function MobileNav({ items, cta, contacts, notice }: MobileNavProps) {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={dialogId}
-        className="inline-flex size-11 items-center justify-center border border-white/20 text-white transition-colors hover:border-orange-500 hover:text-orange-500"
+        className="inline-flex size-11 items-center justify-center border border-white/20 text-white transition-colors hover:border-green-500 hover:text-blue-400"
       >
         <Menu aria-hidden="true" className="size-5" />
         <span className="sr-only">Open menu</span>
@@ -75,7 +75,7 @@ export function MobileNav({ items, cta, contacts, notice }: MobileNavProps) {
               type="button"
               onClick={close}
               autoFocus
-              className="inline-flex size-11 items-center justify-center border border-white/20 transition-colors hover:border-orange-500 hover:text-orange-500"
+              className="inline-flex size-11 items-center justify-center border border-white/20 transition-colors hover:border-green-500 hover:text-blue-400"
             >
               <X aria-hidden="true" className="size-5" />
               <span className="sr-only">Close menu</span>
@@ -98,7 +98,7 @@ export function MobileNav({ items, cta, contacts, notice }: MobileNavProps) {
                       aria-current={active ? "page" : undefined}
                       className={cn(
                         "group flex min-h-16 items-baseline gap-5 py-4 transition-colors",
-                        active ? "text-orange-500" : "text-white hover:text-orange-500",
+                        active ? "text-blue-400" : "text-white hover:text-blue-400",
                       )}
                     >
                       <span aria-hidden="true" className="font-mono text-xs text-steel-500">
@@ -131,7 +131,7 @@ export function MobileNav({ items, cta, contacts, notice }: MobileNavProps) {
                         {...(c.href.startsWith("https://")
                           ? { target: "_blank", rel: "noopener noreferrer" }
                           : {})}
-                        className="inline-flex min-h-10 items-center text-white underline decoration-orange-500 underline-offset-4"
+                        className="inline-flex min-h-10 items-center text-white underline decoration-green-500 underline-offset-4"
                       >
                         {c.value}
                         {c.href.startsWith("https://") ? (

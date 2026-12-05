@@ -30,7 +30,7 @@ export function TierCards({ tiers }: { tiers: ServiceTier[] }) {
           <ul className="mt-6 flex-1 space-y-2 text-sm">
             {tier.limits.map((limit) => (
               <li key={limit} className="flex gap-3">
-                <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-orange-700" />
+                <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-blue-700" />
                 {limit}
               </li>
             ))}

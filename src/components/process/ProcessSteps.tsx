@@ -12,7 +12,7 @@ export function ProcessSteps({ steps }: { steps: ProcessStep[] }) {
           delay={(index % 4) as 0 | 1 | 2 | 3}
           className="flex flex-col bg-charcoal-950 p-6"
         >
-          <span aria-hidden="true" className="font-mono text-sm text-orange-500">
+          <span aria-hidden="true" className="font-mono text-sm text-blue-400">
             {String(step.number).padStart(2, "0")}
           </span>
           <h3 className="mt-4 font-display text-h3 font-semibold text-white">

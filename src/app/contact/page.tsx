@@ -42,10 +42,7 @@ export default function ContactPage() {
                 <ul className="mt-4 space-y-2 text-sm">
                   {contact.send.items.map((item) => (
                     <li key={item} className="flex gap-3">
-                      <Check
-                        aria-hidden="true"
-                        className="mt-0.5 size-4 shrink-0 text-orange-700"
-                      />
+                      <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-blue-700" />
                       {item}
                     </li>
                   ))}
@@ -72,7 +69,7 @@ export default function ContactPage() {
             <ContactChannels {...contact.channels} />
             <ul className="space-y-3 text-sm text-charcoal-600">
               {contact.terms.map((term) => (
-                <li key={term} className="border-l-2 border-orange-500 pl-3">
+                <li key={term} className="border-l-2 border-green-500 pl-3">
                   {term}
                 </li>
               ))}

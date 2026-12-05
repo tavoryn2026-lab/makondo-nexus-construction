@@ -29,8 +29,14 @@ const swatches = [
   { name: "charcoal-800", className: "bg-charcoal-800", hex: "#26282C", use: "Cards on dark" },
   { name: "concrete-50", className: "bg-concrete-50", hex: "#F7F6F3", use: "Light background" },
   { name: "steel-400", className: "bg-steel-400", hex: "#A8A9AD", use: "Secondary text on dark" },
-  { name: "orange-500", className: "bg-orange-500", hex: "#F26B1D", use: "Actions and accents" },
-  { name: "orange-700", className: "bg-orange-700", hex: "#C2410C", use: "Orange text on light" },
+  {
+    name: "green-500",
+    className: "bg-green-500",
+    hex: "#3DBB7E",
+    use: "Buttons, rules and markers",
+  },
+  { name: "blue-400", className: "bg-blue-400", hex: "#6AA6F2", use: "Labels and icons on dark" },
+  { name: "blue-700", className: "bg-blue-700", hex: "#1A4F9E", use: "Labels and links on light" },
 ] as const;
 
 const typeScale = [
@@ -166,7 +172,7 @@ export default function StyleguidePage() {
         </dl>
         <dl className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {spacing.map((s) => (
-            <div key={s.token} className="border-l-2 border-orange-500 pl-4">
+            <div key={s.token} className="border-l-2 border-green-500 pl-4">
               <dt className="font-mono text-xs tracking-widest text-charcoal-600 uppercase">
                 {s.token}
               </dt>
@@ -206,7 +212,7 @@ export default function StyleguidePage() {
               <TextLink tone="dark" href="/styleguide#actions-dark">
                 inline text link
               </TextLink>{" "}
-              that turns orange on hover.
+              that turns blue on hover.
             </p>
           </div>
           <div>

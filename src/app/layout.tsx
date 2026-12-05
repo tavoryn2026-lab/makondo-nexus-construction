@@ -3,6 +3,7 @@ import { Archivo, IBM_Plex_Mono, Inter } from "next/font/google";
 import { PreviewBanner } from "@/components/layout/PreviewBanner";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { MobileContactBar } from "@/components/layout/MobileContactBar";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { brand } from "@/config/brand";
 import { site } from "@/content/site";
@@ -47,12 +48,16 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-ZA" className={`${archivo.variable} ${inter.variable} ${plexMono.variable}`}>
-      <body id="top" className="flex min-h-dvh flex-col">
+      <body
+        id="top"
+        className="flex min-h-dvh flex-col pb-[calc(3.5rem+env(safe-area-inset-bottom))] lg:pb-0"
+      >
         <SkipLink />
         <PreviewBanner />
         <Header />
         <div className="flex flex-1 flex-col">{children}</div>
         <Footer />
+        <MobileContactBar />
       </body>
     </html>
   );

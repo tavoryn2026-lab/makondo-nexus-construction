@@ -56,7 +56,7 @@ export default function AboutPage() {
             <ul className="mt-4 grid gap-px border border-concrete-200 bg-concrete-200 sm:grid-cols-2">
               {director.education.map((item) => (
                 <li key={item.title} className="flex gap-3 bg-white p-5">
-                  <GraduationCap aria-hidden="true" className="size-5 shrink-0 text-orange-700" />
+                  <GraduationCap aria-hidden="true" className="size-5 shrink-0 text-blue-700" />
                   <span>
                     <span className="block font-semibold">{item.title}</span>
                     <span className="text-sm text-charcoal-600">{item.detail}</span>
@@ -64,7 +64,7 @@ export default function AboutPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 border-l-4 border-orange-500 bg-concrete-50 p-4 text-sm text-charcoal-600">
+            <p className="mt-6 border-l-4 border-green-500 bg-concrete-50 p-4 text-sm text-charcoal-600">
               {director.note}
             </p>
           </div>

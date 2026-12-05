@@ -15,14 +15,14 @@ const contactIcons: Record<keyof typeof site.contact, ComponentType<SVGProps<SVG
 };
 
 const linkClasses =
-  "inline-flex min-h-10 items-center text-sm text-steel-300 transition-colors duration-200 hover:text-orange-500 focus-visible:text-orange-500";
+  "inline-flex min-h-10 items-center text-sm text-steel-300 transition-colors duration-200 hover:text-blue-400 focus-visible:text-blue-400";
 
 function ContactRow({ id, item }: { id: keyof typeof site.contact; item: ContactChannel }) {
   const Icon = contactIcons[id];
   const external = item.href?.startsWith("https://");
   return (
     <li className="flex gap-3">
-      <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-orange-500" />
+      <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-blue-400" />
       <div>
         <p className="font-mono text-xs tracking-widest text-steel-400 uppercase">{item.label}</p>
         {item.href ? (
@@ -89,7 +89,7 @@ export function Footer() {
             </p>
             <a
               href="#top"
-              className="inline-flex min-h-10 items-center gap-2 self-start text-steel-300 transition-colors duration-200 hover:text-orange-500 focus-visible:text-orange-500 sm:self-auto"
+              className="inline-flex min-h-10 items-center gap-2 self-start text-steel-300 transition-colors duration-200 hover:text-blue-400 focus-visible:text-blue-400 sm:self-auto"
             >
               Back to top
               <ArrowUp aria-hidden="true" className="size-4" />

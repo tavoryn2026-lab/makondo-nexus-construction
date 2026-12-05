@@ -101,11 +101,11 @@ test.describe("links and calls to action", () => {
     await expect(page.getByLabel(/What do you need help with/)).toHaveValue("standard-pricing");
   });
 
-  test("the BOQ example's arithmetic is correct", async ({ page }) => {
+  test("the BOQ line check starts from the illustrative figures", async ({ page }) => {
     await page.goto("/tender-pricing");
-    const figure = page.getByRole("figure");
-    await expect(figure).toContainText("R 10 200");
-    await expect(figure).toContainText("Amount understated by R 9 180");
+    const figure = page.getByRole("figure", { name: /Try a BOQ line check/ });
+    await expect(figure).toContainText("R\u00a010\u00a0200,00");
+    await expect(figure).toContainText("Amount understated by R\u00a09\u00a0180,00");
   });
 });
 
@@ -129,6 +129,82 @@ test.describe("redirects from the live site's addresses", () => {
       expect(new URL(response.headers().location, "http://x").pathname).toBe(to);
     });
   }
+});
+
+test.describe("BOQ line check", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/tender-pricing");
+    await page.waitForLoadState("networkidle");
+  });
+
+  test("recalculates as figures change, with cents and either decimal style", async ({ page }) => {
+    const figure = page.getByRole("figure", { name: /Try a BOQ line check/ });
+    const verdict = figure.locator('[aria-live="polite"]');
+    await figure.getByLabel("Rate (R)").fill("85,50");
+    await expect(figure).toContainText("R\u00a010\u00a0260,00");
+    await figure.getByLabel("Entered amount (R)").fill("10 260.00");
+    await expect(verdict).toHaveText("The entered amount matches quantity × rate.");
+    await figure.getByLabel("Entered amount (R)").fill("12000");
+    await expect(verdict).toHaveText("Amount overstated by R\u00a01\u00a0740,00.");
+  });
+
+  test("flags a field that is not a number and sends nothing", async ({ page }) => {
+    const requests: string[] = [];
+    page.on("request", (request) => {
+      const url = new URL(request.url());
+      if (!url.searchParams.has("_rsc") && !url.pathname.startsWith("/_next/"))
+        requests.push(request.url());
+    });
+    const figure = page.getByRole("figure", { name: /Try a BOQ line check/ });
+    const quantity = figure.getByLabel(/^Quantity/);
+    await quantity.fill("abc");
+    await expect(quantity).toHaveAttribute("aria-invalid", "true");
+    await expect(figure.locator('[aria-live="polite"]')).toHaveText(
+      "Enter a number in every field to check the line.",
+    );
+    const results = await analyzeAccessibility(page, [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa",
+    ]);
+    expect(results.violations).toEqual([]);
+    expect(requests).toEqual([]);
+  });
+
+  test("the home page has the same check", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("figure", { name: /Try a BOQ line check/ })).toBeVisible();
+  });
+});
+
+test.describe("quick contact bar", () => {
+  test("shows WhatsApp and Call on small screens and never covers the footer", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/about");
+    const bar = page.getByRole("navigation", { name: "Quick contact" });
+    await expect(bar).toBeVisible();
+    await expect(bar.getByRole("link", { name: /WhatsApp/ })).toHaveAttribute(
+      "href",
+      `https://wa.me/${facts.whatsappNumber}`,
+    );
+    await expect(bar.getByRole("link", { name: /Call/ })).toHaveAttribute(
+      "href",
+      `tel:${facts.phoneInternational}`,
+    );
+    // At the very bottom, the last footer link sits above the bar.
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const backToTop = (await page.getByRole("link", { name: "Back to top" }).boundingBox())!;
+    const barBox = (await bar.boundingBox())!;
+    expect(backToTop.y + backToTop.height).toBeLessThanOrEqual(barBox.y);
+  });
+
+  test("is hidden on large screens", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    await expect(page.getByRole("navigation", { name: "Quick contact" })).toBeHidden();
+  });
 });
 
 test.describe("structured data", () => {

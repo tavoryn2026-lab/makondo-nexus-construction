@@ -24,14 +24,14 @@ export function renderSocialCard() {
         background: "#1a1b1e",
         color: "#ffffff",
         padding: "72px 80px",
-        borderTop: "16px solid #f26b1d",
+        borderTop: "16px solid #3dbb7e",
       }}
     >
       <div
         style={{
           display: "flex",
           alignSelf: "flex-start",
-          background: "#f26b1d",
+          background: "#3dbb7e",
           color: "#1a1b1e",
           fontSize: 28,
           fontWeight: 700,
