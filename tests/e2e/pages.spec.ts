@@ -174,6 +174,18 @@ test.describe("demonstration enquiry form", () => {
     // Summary links move focus to the field.
     await summary.getByRole("link", { name: /Select the province/ }).click();
     await expect(page.getByLabel(/^Project province/)).toBeFocused();
+  });
+
+  // Kept apart from the test above: in Firefox, running axe in the same page
+  // straight after Playwright's accessible-description query crashes the
+  // browser tab (a test-tool interaction, reproduced in CI; see
+  // docs/QA-REPORT.md). The page state checked here is the same.
+  test("the error state has no detectable WCAG 2.2 AA violations", async ({ page }) => {
+    await page.getByRole("button", { name: "Check my enquiry" }).click();
+    const summary = page.getByRole("main").getByRole("alert");
+    await expect(summary).toContainText("There are 9 problems with your enquiry");
+    await summary.getByRole("link", { name: /Select the province/ }).click();
+    await expect(page.getByLabel(/^Project province/)).toBeFocused();
     const results = await analyzeAccessibility(page, [
       "wcag2a",
       "wcag2aa",
