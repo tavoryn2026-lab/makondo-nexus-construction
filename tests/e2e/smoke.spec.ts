@@ -46,7 +46,7 @@ test("sitemap lists only implemented, indexable routes", async ({ request }) => 
 
 test("home page shows the fictional company notice", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByText(/fictional company/i)).toBeVisible();
+  await expect(page.getByRole("main").getByText(/fictional company/i)).toBeVisible();
 });
 
 test("rand amounts use South African formatting", async ({ page }) => {

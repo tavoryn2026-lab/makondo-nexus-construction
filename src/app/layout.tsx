@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, Inter } from "next/font/google";
+import { DemoBanner } from "@/components/layout/DemoBanner";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { SkipLink } from "@/components/layout/SkipLink";
 import { brand } from "@/config/brand";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -43,7 +47,13 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-ZA" className={`${archivo.variable} ${inter.variable} ${plexMono.variable}`}>
-      <body className="flex min-h-dvh flex-col">{children}</body>
+      <body id="top" className="flex min-h-dvh flex-col">
+        <SkipLink />
+        <DemoBanner />
+        <Header />
+        <div className="flex flex-1 flex-col">{children}</div>
+        <Footer />
+      </body>
     </html>
   );
 }
