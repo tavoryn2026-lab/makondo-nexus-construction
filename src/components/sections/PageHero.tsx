@@ -45,7 +45,7 @@ export function PageHero({
             className={cn(
               "mt-5 font-bold text-balance",
               size === "large"
-                ? "text-[clamp(2.25rem,1.2rem+4.2vw,4.75rem)] leading-[0.98] font-extrabold uppercase font-stretch-expanded"
+                ? "text-[clamp(1.875rem,1rem+3vw,3.75rem)] leading-[1.02] font-extrabold uppercase font-stretch-expanded hyphens-auto"
                 : "text-h1",
             )}
           >
@@ -58,7 +58,7 @@ export function PageHero({
           >
             {intro}
           </p>
-          {/* Buttons and fictional-company notices are never animated, so they
+          {/* Buttons and preview notices are never animated, so they
               are visible and usable from the first frame. */}
           {children ? <div className="mt-10">{children}</div> : null}
         </div>

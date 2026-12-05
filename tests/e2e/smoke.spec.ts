@@ -1,10 +1,9 @@
 import { analyzeAccessibility } from "./helpers/axe";
 import { expect, test } from "@playwright/test";
-import { projects } from "../../src/content/projects";
+import { sitemapRoutes } from "../../src/app/sitemap";
 
-const pages = ["/", "/about", "/services", "/projects", "/process", "/contact"];
-const caseStudies = projects.map((project) => `/projects/${project.slug}`);
-const routes = [...pages, ...caseStudies, "/styleguide"];
+const pages = sitemapRoutes.map((route) => route.path);
+const routes = [...pages, "/career-support", "/styleguide"];
 
 for (const route of routes) {
   test.describe(`route ${route}`, () => {
@@ -13,7 +12,7 @@ for (const route of routes) {
       expect(response?.status()).toBe(200);
       await expect(page.locator("html")).toHaveAttribute("lang", "en-ZA");
       await expect(page.locator("h1")).toHaveCount(1);
-      await expect(page).toHaveTitle(/Makondo Nexus Construction/);
+      await expect(page).toHaveTitle(/Makondo Nexus/);
     });
 
     test("does not scroll horizontally", async ({ page }) => {
@@ -48,13 +47,14 @@ test("demo site asks search engines not to index", async ({ page, request }) => 
 test("sitemap lists only implemented, indexable routes", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
-  expect(urls).toEqual([...pages, ...caseStudies]);
+  expect(urls).toEqual(pages);
+  expect(urls).not.toContain("/career-support");
   expect(urls).not.toContain("/styleguide");
 });
 
-test("home page shows the fictional company notice", async ({ page }) => {
+test("home page shows the redesign preview notice", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("main").getByText(/fictional company/i)).toBeVisible();
+  await expect(page.getByRole("main").getByText(/Redesign preview\. The current/)).toBeVisible();
 });
 
 test("rand amounts use South African formatting", async ({ page }) => {

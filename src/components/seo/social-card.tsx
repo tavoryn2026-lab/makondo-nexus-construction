@@ -9,8 +9,8 @@ export const socialCardAlt = socialImage.alt;
 
 /**
  * The image shown when a page is shared. Generated at build time with the
- * built-in next/og (no extra dependency) and labelled as fictional, like
- * every other part of the site.
+ * built-in next/og (no extra dependency) and labelled as a redesign
+ * preview until the owner approves a launch.
  */
 export function renderSocialCard() {
   return new ImageResponse(
@@ -39,14 +39,14 @@ export function renderSocialCard() {
           letterSpacing: 1,
         }}
       >
-        FICTIONAL DEMONSTRATION WEBSITE
+        REDESIGN PREVIEW
       </div>
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.05 }}>{site.name}</div>
         <div style={{ fontSize: 36, marginTop: 24, color: "#d4d4d8" }}>{site.tagline}</div>
       </div>
       <div style={{ display: "flex", fontSize: 26, color: "#a1a1aa" }}>
-        Residential and commercial construction, South Africa. Not a real company.
+        Construction tender pricing, BOQ reviews and business records · South Africa
       </div>
     </div>,
     { ...socialCardSize },

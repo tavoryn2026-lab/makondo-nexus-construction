@@ -79,7 +79,19 @@ def earth(d, s):
     L(d, [(560, 380), (680, 250), (780, 300)], s, ORANGE); L(d, [(780, 300), (800, 360)], s, ORANGE)
     for x in range(100, 300, 40): L(d, [(x, 540), (x + 20, 560)], s)
 
-DRAW = dict(house=house, villa=villa, tower=tower, crane=crane, warehouse=warehouse, pipe=pipe, plan=plan, interior=interior, frame=frame, earth=earth)
+def portrait(d, s):
+    cx = 500
+    d.ellipse([(cx - 95) * s[0] + s[2], 120 * s[1] + s[3], (cx + 95) * s[0] + s[2], 330 * s[1] + s[3]], outline=STEEL, width=max(3, int(s[0] * 4)))
+    L(d, [(260, 560), (290, 440), (400, 380), (600, 380), (710, 440), (740, 560)], s)
+    L(d, [(200, 560), (800, 560)], s, ORANGE)
+def document(d, s):
+    R(d, 260, 60, 640, 560, s)
+    for y in range(140, 520, 40): L(d, [(290, y), (610, y)], s)
+    for x in (380, 450, 530): L(d, [(x, 120), (x, 520)], s)
+    R(d, 530, 300, 610, 340, s, ORANGE)
+    R(d, 560, 140, 860, 460, s); L(d, [(600, 200), (820, 200)], s, ORANGE)
+    for y in (250, 290, 330, 370, 410): L(d, [(600, y), (820, y)], s)
+DRAW = dict(portrait=portrait, document=document, house=house, villa=villa, tower=tower, crane=crane, warehouse=warehouse, pipe=pipe, plan=plan, interior=interior, frame=frame, earth=earth)
 
 def make(path, w, h, kind, label):
     im, d = base(w, h)

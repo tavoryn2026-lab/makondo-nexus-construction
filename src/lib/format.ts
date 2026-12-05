@@ -1,5 +1,3 @@
-import type { BudgetBand } from "@/types/content";
-
 const LOCALE = "en-ZA";
 
 /**
@@ -19,24 +17,6 @@ export function formatNumber(value: number): string {
  */
 export function formatZAR(amount: number): string {
   return `R\u00a0${formatNumber(Math.round(amount))}`;
-}
-
-/** Short form for large figures, e.g. 12400000 → "R12,4 million". */
-export function formatZARCompact(amount: number): string {
-  if (amount >= 1_000_000) {
-    // One decimal place at most, with a decimal comma: 12400000 → "12,4".
-    const millions = Math.round(amount / 100_000) / 10;
-    return `R${String(millions).replace(".", ",")} million`;
-  }
-  return formatZAR(amount);
-}
-
-/** Human label for a budget band, e.g. "R 500 000 to R 2 000 000". */
-export function formatBudgetBand(band: BudgetBand): string {
-  if (band.min === undefined && band.max === undefined) return "Not sure yet";
-  if (band.min === undefined) return `Under ${formatZAR(band.max!)}`;
-  if (band.max === undefined) return `Over ${formatZAR(band.min)}`;
-  return `${formatZAR(band.min)} to ${formatZAR(band.max)}`;
 }
 
 const dateFormatter = new Intl.DateTimeFormat(LOCALE, {

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, Inter } from "next/font/google";
-import { DemoBanner } from "@/components/layout/DemoBanner";
+import { PreviewBanner } from "@/components/layout/PreviewBanner";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SkipLink } from "@/components/layout/SkipLink";
@@ -32,7 +32,7 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Construction in South Africa`,
+    default: `${site.name} | Construction Tender Pricing and BOQ Reviews`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -49,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en-ZA" className={`${archivo.variable} ${inter.variable} ${plexMono.variable}`}>
       <body id="top" className="flex min-h-dvh flex-col">
         <SkipLink />
-        <DemoBanner />
+        <PreviewBanner />
         <Header />
         <div className="flex flex-1 flex-col">{children}</div>
         <Footer />

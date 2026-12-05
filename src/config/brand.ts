@@ -17,7 +17,7 @@ export const brand = {
   },
   wordmark: {
     primary: "Makondo Nexus",
-    secondary: "Construction",
+    secondary: "Tender pricing",
   },
   /** Default social sharing image (1200 × 630). Generated in code until replaced. */
   ogImage: "/opengraph-image",

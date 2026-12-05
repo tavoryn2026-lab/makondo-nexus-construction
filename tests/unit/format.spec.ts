@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { formatNumber, formatZAR, formatZARCompact } from "../../src/lib/format";
+import { formatNumber, formatZAR } from "../../src/lib/format";
 
 /**
  * The site formats numbers by hand so every browser shows the same text
@@ -23,12 +23,4 @@ test("formatZAR matches the en-ZA rand format", () => {
     minimumFractionDigits: 0,
   });
   for (const value of values) expect(formatZAR(value)).toBe(intl.format(value));
-});
-
-test("formatZARCompact uses a decimal comma and at most one decimal place", () => {
-  expect(formatZARCompact(12_400_000)).toBe("R12,4 million");
-  expect(formatZARCompact(3_000_000)).toBe("R3 million");
-  expect(formatZARCompact(1_250_000)).toBe("R1,3 million");
-  expect(formatZARCompact(2_950_000)).toBe("R3 million");
-  expect(formatZARCompact(850_000)).toBe("R 850 000");
 });

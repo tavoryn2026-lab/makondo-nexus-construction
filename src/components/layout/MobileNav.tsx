@@ -5,16 +5,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { Logo } from "@/components/brand/Logo";
-import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { cn } from "@/lib/cn";
-import type { CallToAction, ContactPlaceholder, NavItem } from "@/types/content";
+import type { CallToAction, ContactChannel, NavItem } from "@/types/content";
 import { isActivePath } from "./nav";
 
 interface MobileNavProps {
   items: NavItem[];
   cta: CallToAction;
-  contacts: ContactPlaceholder[];
+  contacts: ContactChannel[];
   notice: string;
 }
 
@@ -122,11 +121,27 @@ export function MobileNav({ items, cta, contacts, notice }: MobileNavProps) {
             <dl className="grid gap-3 text-sm sm:grid-cols-2">
               {contacts.map((c) => (
                 <div key={c.label}>
-                  <dt className="flex items-center gap-2 font-mono text-xs tracking-widest text-steel-400 uppercase">
+                  <dt className="font-mono text-xs tracking-widest text-steel-400 uppercase">
                     {c.label}
-                    {c.isPlaceholder ? <Badge variant="placeholder" /> : null}
                   </dt>
-                  <dd className="mt-1 text-steel-300">{c.value}</dd>
+                  <dd className="mt-1 text-steel-300">
+                    {c.href ? (
+                      <a
+                        href={c.href}
+                        {...(c.href.startsWith("https://")
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                        className="inline-flex min-h-10 items-center text-white underline decoration-orange-500 underline-offset-4"
+                      >
+                        {c.value}
+                        {c.href.startsWith("https://") ? (
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        ) : null}
+                      </a>
+                    ) : (
+                      c.value
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>

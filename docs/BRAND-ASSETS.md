@@ -1,7 +1,9 @@
 # Swapping in real brand assets
 
-The site ships with a coded text wordmark and free-licence placeholder
-photography. Real assets can replace them without editing components.
+The site ships with a coded text wordmark and generated placeholder images.
+The company's real logo (a blue and green "MN" mark) and director photo can
+replace them without editing components, once the owner supplies the files
+and confirms permission to use them.
 
 ## Logo
 

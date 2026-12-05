@@ -1,20 +1,24 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 import { about } from "../../src/content/about";
+import { businessRecords } from "../../src/content/business-records";
+import { careerSupport } from "../../src/content/career-support";
 import { contact } from "../../src/content/contact";
+import { facts } from "../../src/content/facts";
 import { home } from "../../src/content/home";
 import { images } from "../../src/content/images";
-import { processPage, processSteps } from "../../src/content/process";
-import { projects, projectsPage } from "../../src/content/projects";
-import { services, servicesPage } from "../../src/content/services";
+import { privacy } from "../../src/content/privacy";
+import { processSteps, serviceLines, tenderTiers } from "../../src/content/services";
 import { site } from "../../src/content/site";
+import { tenderPricing } from "../../src/content/tender-pricing";
 import type { ImageAsset } from "../../src/types/content";
 
 /**
- * Content rules from the project brief, checked on every run:
- * fictional labelling, no invented credentials, South African English,
- * and every image present, described and credited.
+ * Content rules for the real company, checked on every run: facts come only
+ * from src/content/facts.ts (what the company publishes), nothing invented,
+ * no leftovers from the fictional demonstration, South African English, and
+ * every image present and described.
  */
 
 // Pure data checks: run once, not per browser project.
@@ -24,13 +28,14 @@ const allContent = {
   site,
   home,
   about,
-  services,
-  servicesPage,
-  projects,
-  projectsPage,
-  processSteps,
-  processPage,
+  tenderPricing,
+  businessRecords,
   contact,
+  careerSupport,
+  privacy,
+  serviceLines,
+  tenderTiers,
+  processSteps,
 };
 
 function collectStrings(value: unknown, out: string[] = []): string[] {
@@ -43,37 +48,68 @@ function collectStrings(value: unknown, out: string[] = []): string[] {
 
 const copy = collectStrings(allContent);
 
-test("every project is flagged fictional and well formed", () => {
-  expect(projects).toHaveLength(6);
-  const slugs = new Set<string>();
-  const serviceSlugs = new Set(services.map((s) => s.slug));
-  for (const project of projects) {
-    expect(project.isFictional, project.slug).toBe(true);
-    expect(slugs.has(project.slug), `duplicate slug ${project.slug}`).toBe(false);
-    slugs.add(project.slug);
-    expect(project.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
-    expect(project.specs.budgetZAR).toBeGreaterThan(0);
-    expect(Number.isInteger(project.specs.budgetZAR)).toBe(true);
-    for (const s of project.specs.services)
-      expect(serviceSlugs.has(s), `${project.slug}: ${s}`).toBe(true);
-  }
-  expect(new Set(projects.map((p) => p.sector))).toEqual(
-    new Set(["residential", "commercial", "civil"]),
-  );
+/** Every source file under src, for checks on code as well as content. */
+function sourceFiles(dir = "src"): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const file = path.join(dir, name);
+    return statSync(file).isDirectory() ? sourceFiles(file) : [file];
+  });
+}
+
+test("tender fees and limits match the published facts", () => {
+  const { readinessReview, smallPricing, standardPricing } = facts.tenderTiers;
+  expect(tenderTiers.map((tier) => tier.fromZAR)).toEqual([
+    readinessReview.fromZAR,
+    smallPricing.fromZAR,
+    standardPricing.fromZAR,
+  ]);
+  expect(tenderTiers[0].limits).toContain(`Up to ${readinessReview.maxHours} hours`);
+  expect(tenderTiers[1].limits).toContain(`Up to ${smallPricing.maxHours} hours`);
+  expect(tenderTiers[2].limits).toContain(`Up to ${standardPricing.maxHours} hours`);
 });
 
-test("projects page states that all projects are fictional", () => {
-  expect(projectsPage.notice).toMatch(/fictional demonstration/i);
-  expect(projectsPage.notice).toMatch(/do not show work by this company/i);
+test("contact details are the company's published ones", () => {
+  expect(site.contact.email.href).toBe(`mailto:${facts.email}`);
+  expect(site.contact.phone.href).toBe(`tel:${facts.phoneInternational}`);
+  expect(site.contact.whatsapp.href).toBe(`https://wa.me/${facts.whatsappNumber}`);
+  expect(site.contact.address.value).toBe(facts.registeredOffice);
+  expect(site.legalName).toBe(facts.legalName);
+  expect(site.registrationNumber).toBe(facts.registrationNumber);
+});
+
+test("every rand amount and email address in the copy is a published one", () => {
+  const published = new Set(Object.values(facts.tenderTiers).map((tier) => tier.fromZAR as number));
+  for (const text of copy) {
+    for (const match of text.matchAll(/R[\s ]?(\d[\d\s ]*)/g)) {
+      const amount = Number(match[1].replace(/[\s ]/g, ""));
+      expect(published.has(amount), text).toBe(true);
+    }
+    for (const email of text.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) ?? []) {
+      expect(email, text).toBe(facts.email);
+    }
+  }
 });
 
 test("copy makes no invented credentials, awards, testimonials or statistics", () => {
   const banned =
-    /\b(award(s|-winning)?|testimonials?|accredit(ed|ation)|certified|ISO ?\d{3,5}|CIDB|NHBRC|trusted by|years of experience|industry[- ]leading|leading|number one|#1|guarantee[ds]?|satisfied clients|happy clients)\b/i;
-  const offenders = copy.filter((text) => banned.test(text));
-  expect(offenders).toEqual([]);
+    /\b(award-winning|testimonials?|accredit(ed|ation)|certified|ISO ?\d{3,5}|CIDB|NHBRC|trusted by|years of experience|industry[- ]leading|leading|number one|#1|satisfied clients|happy clients)\b/i;
+  expect(copy.filter((text) => banned.test(text))).toEqual([]);
+  // Awards and guarantees may appear only as something that is not offered.
+  for (const text of copy.filter((t) => /guarantee|award/i.test(t))) {
+    expect(text, text).toMatch(/\b(no|not|nobody|can still lose|guarantees of)\b|^Guarantee /i);
+  }
   // No percentages or "N+ projects" style statistics.
   expect(copy.filter((text) => /\d+\s?%|\d+\+\s?(projects|clients|years)/i.test(text))).toEqual([]);
+});
+
+test("nothing from the fictional demonstration remains", () => {
+  const leftovers =
+    /Makondo Nexus Construction|fictional (company|demonstration|project)|hello@example\.com|Placeholder address|residential construction|commercial construction/i;
+  const offenders = sourceFiles().filter((file) => {
+    if (!/\.(tsx?|css|md)$/.test(file)) return false;
+    return leftovers.test(readFileSync(file, "utf8"));
+  });
+  expect(offenders).toEqual([]);
 });
 
 test("copy uses South African (British) English spellings", () => {
@@ -82,26 +118,11 @@ test("copy uses South African (British) English spellings", () => {
   expect(copy.filter((text) => american.test(text))).toEqual([]);
 });
 
-test("every image exists, is described and is either a labelled placeholder or credited", () => {
-  const credits = readFileSync(path.join("public", "images", "CREDITS.md"), "utf8");
+test("every image exists, is described and placeholders say so", () => {
   for (const [key, image] of Object.entries(images) as [string, ImageAsset][]) {
     const file = path.join("public", image.src);
     expect(existsSync(file), `${key}: missing ${file}`).toBe(true);
     expect(image.alt.length, `${key}: alt text`).toBeGreaterThan(15);
-    if (image.isPlaceholder) {
-      expect(image.alt, `${key}: placeholder alt`).toMatch(/^Placeholder /);
-    } else {
-      expect(image.credit, `${key}: photographs need a credit`).toBeDefined();
-      expect(credits, `${key}: CREDITS.md entry`).toContain(image.src.replace(/^\//, ""));
-      expect(credits).toContain(image.credit!.sourceUrl);
-    }
-  }
-});
-
-test("project images are labelled fictional while they are placeholders", () => {
-  for (const project of projects) {
-    for (const image of [project.coverImage, ...project.gallery]) {
-      if (image.isPlaceholder) expect(image.alt, project.slug).toMatch(/\(fictional\)$/);
-    }
+    if (image.isPlaceholder) expect(image.alt, `${key}: placeholder alt`).toMatch(/^Placeholder /);
   }
 });

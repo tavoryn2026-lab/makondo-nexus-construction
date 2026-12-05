@@ -1,19 +1,27 @@
 import type { SiteConfig } from "@/types/content";
 import { SITE_NO_INDEX } from "@/config/indexing";
 import { resolveSiteUrl } from "@/lib/site-url";
+import { facts } from "./facts";
 
 const noIndex = SITE_NO_INDEX;
 
+/** Opens WhatsApp with a prefilled message to the company's number. */
+export function whatsappLink(message?: string): string {
+  const base = `https://wa.me/${facts.whatsappNumber}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
+
 /**
- * Site-wide content. Makondo Nexus Construction is a fictional company: all
- * contact details below are placeholders and are tagged as such on screen.
+ * Site-wide content. Every business detail comes from src/content/facts.ts,
+ * which records what the company publishes on its live website.
  */
 export const site: SiteConfig = {
-  name: "Makondo Nexus Construction",
-  legalName: "Makondo Nexus Construction (fictional demonstration company)",
-  tagline: "Building with precision. Delivering with integrity.",
+  name: facts.tradingName,
+  legalName: facts.legalName,
+  registrationNumber: facts.registrationNumber,
+  tagline: "Clear scope. Written outputs. Useful next steps.",
   description:
-    "Makondo Nexus Construction is a fictional South African construction company: a demonstration website for residential and commercial building and civil works.",
+    "Construction tender pricing, BOQ reviews and business records support for South African contractors and small businesses.",
   // Used for canonical URLs, the sitemap and Open Graph tags. Falls back to
   // localhost only while the site is noindex.
   url: resolveSiteUrl({
@@ -23,40 +31,41 @@ export const site: SiteConfig = {
   }),
   locale: "en-ZA",
   noIndex,
-  demoNotice: "Demonstration website: Makondo Nexus Construction is a fictional company.",
-  disclaimer:
-    "Makondo Nexus Construction is a fictional company created for demonstration purposes. All projects, people, contact details and figures on this website are fictional placeholders and do not represent real work, credentials or clients.",
+  liveSiteUrl: facts.sourceUrl,
+  previewNotice: "Redesign preview. The current Makondo Nexus website is makondonexus.co.za.",
+  disclaimer: `This is a redesign preview of the Makondo Nexus website, built from information the company publishes at makondonexus.co.za (read on ${facts.readOn}). Placeholder images are labelled. Confirm current fees and details with Makondo Nexus before relying on them.`,
   nav: [
     { label: "Home", href: "/" },
+    { label: "Tender pricing", href: "/tender-pricing" },
+    { label: "Business records", href: "/business-records" },
     { label: "About", href: "/about" },
-    { label: "Services", href: "/services" },
-    { label: "Projects", href: "/projects" },
-    { label: "Process", href: "/process" },
     { label: "Contact", href: "/contact" },
   ],
-  primaryCta: { label: "Request a quote", href: "/contact" },
+  footerNav: [
+    { label: "Career Support (preview)", href: "/career-support" },
+    { label: "Privacy", href: "/privacy" },
+  ],
+  primaryCta: { label: "Talk to Nexus", href: "/contact" },
   contact: {
+    whatsapp: {
+      label: "WhatsApp",
+      value: facts.phoneDisplay,
+      href: whatsappLink(),
+    },
     phone: {
       label: "Phone",
-      value: "+27 (0)00 000 0000",
-      isPlaceholder: true,
+      value: facts.phoneDisplay,
+      href: `tel:${facts.phoneInternational}`,
     },
     email: {
       label: "Email",
-      value: "hello@example.com",
-      href: "mailto:hello@example.com",
-      isPlaceholder: true,
+      value: facts.email,
+      href: `mailto:${facts.email}`,
     },
     address: {
-      label: "Office",
-      value: "Placeholder address, Johannesburg, Gauteng",
-      isPlaceholder: true,
-    },
-    hours: {
-      label: "Office hours",
-      value: "Monday to Friday, 08:00 to 17:00",
-      isPlaceholder: true,
+      label: "Registered office",
+      value: facts.registeredOffice,
     },
   },
-  serviceAreas: ["Gauteng", "Western Cape", "KwaZulu-Natal"],
+  serviceArea: facts.serviceArea,
 };
