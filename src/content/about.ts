@@ -1,109 +1,83 @@
 import type { AboutContent } from "@/types/content";
+import { facts } from "./facts";
 import { images } from "./images";
 
-/**
- * About page content. Makondo Nexus Construction is fictional: this page
- * describes intentions and commitments only. It must not claim history,
- * certifications, registrations, awards, client lists or statistics.
- */
+const { director } = facts;
+
 export const about: AboutContent = {
   hero: {
-    eyebrow: "About",
-    title: "A construction partner built on planning, safety and trust",
+    eyebrow: "About Makondo Nexus",
+    title: "Site experience. Commercial clarity. Practical support.",
     intro:
-      "Makondo Nexus Construction is a fictional South African construction company, created to demonstrate how a modern contractor could present itself online.",
-    image: images.aboutHero,
+      "A South African business focused on construction tender pricing and practical business records, based in Brits and working remotely across the country.",
   },
-  overview: {
-    eyebrow: "Company overview",
-    title: "Building and civil engineering for homes, businesses and communities",
+  director: {
+    eyebrow: "Meet the director",
+    name: director.name,
+    role: director.role,
+    title: "Civil engineering experience. Practical commercial judgement.",
     body: [
-      "The company is presented as a general building and civil engineering contractor serving residential and commercial clients. Its services cover new homes, extensions and renovations, commercial buildings, civil works, project management and design-and-build coordination.",
-      "The idea behind the business is simple: most construction problems come from poor planning and poor communication. Makondo Nexus is designed around doing both well, so clients get the building they expected, on the timeline and budget they agreed.",
-      "All people, projects and details on this website are fictional placeholders.",
+      `${director.name} has worked as a ${director.roles.join(", ").replace(/, ([^,]*)$/, " and $1")} on roads, municipal water and sewer infrastructure, power station civil works, landfill works and tailings storage facilities.`,
+      "That work covered tender reviews, estimating and pricing, measurement and valuations, cost monitoring, contract administration and contractual notices, as well as coordinating teams and subcontractors and working with clients and engineers.",
     ],
-    image: images.aboutOverview,
+    education: [
+      {
+        title: director.diploma,
+        detail: `${director.diplomaInstitution}, ${director.diplomaYear}`,
+      },
+      {
+        title: "Bachelor of Laws (LLB)",
+        detail: "University of South Africa (UNISA), in progress",
+      },
+    ],
+    note: `This is ${director.name}'s personal career history. Makondo Nexus was registered in ${facts.registeredYear}. Legal services are not offered.`,
+    photo: images.directorPortrait,
   },
-  mission: {
-    title: "Mission",
-    body: "To plan and build safe, durable and well-made spaces for South African homes and businesses, with honest pricing and clear communication at every stage.",
-  },
-  vision: {
-    title: "Vision",
-    body: "To be the construction partner clients recommend because the experience was as good as the building: well planned, respectful and free of surprises.",
-  },
-  values: {
-    eyebrow: "Values",
-    title: "What guides our work",
-    intro: "Five values shape how the company is designed to plan, build and work with people.",
+  company: {
+    eyebrow: "Company information",
+    title: "Based in Brits. Working across South Africa.",
     items: [
       {
-        title: "Safety",
-        description:
-          "Every person on site goes home safely. Risks are identified and managed before work starts, not after something goes wrong.",
+        title: "Legal identity",
+        description: `${facts.legalName}, registration number ${facts.registrationNumber}, registered in South Africa in ${facts.registeredYear}.`,
       },
+      { title: "Registered office", description: facts.registeredOffice },
+      { title: "Service area", description: facts.serviceArea },
       {
-        title: "Integrity",
+        title: "Company documents",
         description:
-          "We say what we will do and do what we say. Prices, programmes and problems are communicated honestly.",
-      },
-      {
-        title: "Craftsmanship",
-        description:
-          "Attention to detail in every phase, from setting out to the final coat of paint.",
-      },
-      {
-        title: "Sustainability",
-        description:
-          "Sensible material choices, less waste on site and designs that are ready for solar power and water saving.",
-      },
-      {
-        title: "Community",
-        description:
-          "Respect for neighbours and local communities, with tidy sites, agreed working hours and local suppliers where practical.",
+          "Registration documents are available on request. Tax compliance status is checked when a client needs it.",
       },
     ],
   },
-  commitments: {
-    eyebrow: "Safety and quality",
-    title: "Our commitments on safety and quality",
-    intro:
-      "These are commitments a real contractor would make and be able to evidence. As a fictional company, Makondo Nexus holds no certifications or registrations.",
+  howWeWork: {
+    eyebrow: "How we work",
+    title: "Clarity is part of the deliverable.",
     items: [
       {
-        title: "Site-specific safety plans",
-        description:
-          "A health and safety plan for each site, in line with the Construction Regulations, with daily briefings and regular inspections.",
+        title: "Agree the work",
+        description: "Scope, deliverables, inputs, fees and timing are confirmed in writing.",
       },
       {
-        title: "Stage inspections",
+        title: "Preserve the record",
         description:
-          "Quality checks at critical stages such as foundations, structure, roof and services, before work is covered up.",
+          "Originals you send are kept, and assumptions and substantive changes are explained.",
       },
       {
-        title: "Qualified subcontractors",
-        description:
-          "Specialist trades such as electrical and plumbing work carried out by appropriately qualified and registered people.",
+        title: "Make it usable",
+        description: "Reports, workbooks and documents are built to support real decisions.",
       },
       {
-        title: "Complete handover",
-        description:
-          "Compliance certificates, warranties and maintenance information collected and handed over at completion.",
+        title: "Keep decisions clear",
+        description: "No guaranteed tender awards, employment outcomes or profits.",
       },
     ],
-  },
-  areas: {
-    eyebrow: "Where we work",
-    title: "Service areas",
-    intro:
-      "The provinces listed are placeholders for demonstration. A real company would list the areas it serves.",
   },
   cta: {
-    eyebrow: "Work with us",
-    title: "Start a conversation",
-    description:
-      "Whether your project is a single room or a new building, we would like to hear about it.",
-    primary: { label: "Start a conversation", href: "/contact" },
-    secondary: { label: "View our services", href: "/services" },
+    eyebrow: "Next step",
+    title: "Start with the task in front of you.",
+    description: "Tell us what needs checking, pricing or organising, and any deadline.",
+    primary: { label: "Talk to Nexus", href: "/contact" },
+    secondary: { label: "See tender pricing", href: "/tender-pricing" },
   },
 };

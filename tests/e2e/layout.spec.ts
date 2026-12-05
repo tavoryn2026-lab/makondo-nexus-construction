@@ -4,23 +4,26 @@ import { expect, test } from "@playwright/test";
 const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 test.describe("site shell", () => {
-  test("shows the demonstration banner, header and footer disclaimer", async ({ page }) => {
+  test("shows the preview banner, header and footer company details", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("note", { name: "Demonstration notice" })).toContainText(
-      "fictional company",
+    await expect(page.getByRole("note", { name: "Preview notice" })).toContainText(
+      "Redesign preview",
     );
     await expect(page.getByRole("banner")).toBeVisible();
     const footer = page.getByRole("contentinfo");
-    await expect(footer).toContainText("Fictional demonstration");
-    await expect(footer).toContainText("fictional company created for demonstration purposes");
-    // Every contact detail is visibly marked as a placeholder.
-    await expect(footer.getByText("Placeholder", { exact: true })).toHaveCount(5);
+    await expect(footer).toContainText("Redesign preview");
+    await expect(footer).toContainText("Makondo Nexus (Pty) Ltd");
+    await expect(footer).toContainText("2026/880706/07");
+    await expect(footer.getByRole("link", { name: "proud@makondonexus.co.za" })).toHaveAttribute(
+      "href",
+      "mailto:proud@makondonexus.co.za",
+    );
   });
 
   test("logo links home with an accessible name", async ({ page }) => {
     await page.goto("/styleguide");
     await page
-      .getByRole("link", { name: /^Makondo Nexus Construction home page$/ })
+      .getByRole("link", { name: /^Makondo Nexus Tender pricing home page$/ })
       .first()
       .click();
     await expect(page).toHaveURL(/\/$/);
@@ -54,12 +57,12 @@ test.describe("desktop navigation", () => {
   }) => {
     await page.goto("/");
     const nav = page.getByRole("navigation", { name: "Primary" });
-    await expect(nav.getByRole("link")).toHaveCount(6);
+    await expect(nav.getByRole("link")).toHaveCount(5);
     await expect(nav.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
     await expect(nav.getByRole("link", { name: "About" })).not.toHaveAttribute("aria-current");
     await expect(page.getByRole("button", { name: "Open menu" })).toBeHidden();
     await expect(
-      page.getByRole("banner").getByRole("link", { name: "Request a quote" }),
+      page.getByRole("banner").getByRole("link", { name: "Talk to Nexus" }),
     ).toBeVisible();
   });
 
@@ -135,12 +138,12 @@ test.describe("responsive layout", () => {
       await page.setViewportSize({ width, height: 900 });
       for (const route of [
         "/",
+        "/tender-pricing",
+        "/business-records",
         "/about",
-        "/services",
-        "/projects",
-        "/projects/marula-junction-retail-centre",
-        "/process",
         "/contact",
+        "/career-support",
+        "/privacy",
         "/styleguide",
         "/missing-page",
       ]) {

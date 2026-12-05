@@ -8,13 +8,13 @@ placeholder**, not a photograph. They were created for this project by
 "Image placeholder" label and is marked `isPlaceholder: true` in
 `src/content/images.ts`.
 
-Free-licence photography (Unsplash) was planned, but automated downloads were
-blocked, so photographs will be added in a later phase.
+Real images of Makondo Nexus (logo, director photo) will replace them once the
+company supplies the files and confirms permission to use them.
 
 ## Photographs
 
-When a photograph replaces a placeholder, add a row here and a `credit` in
-`src/content/images.ts`. The content tests fail if a photograph has no credit.
+When a photograph replaces a placeholder, add a row here saying who took it
+and who gave permission to use it.
 
 | File | Photographer | Source | Licence |
 | ---- | ------------ | ------ | ------- |

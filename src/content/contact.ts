@@ -1,27 +1,42 @@
 import type { ContactPageContent } from "@/types/content";
-import { images } from "./images";
+import { facts } from "./facts";
 
-/**
- * Contact page content. The enquiry form is demonstration-only: it validates
- * in the browser and sends, logs and stores nothing.
- */
 export const contact: ContactPageContent = {
   hero: {
     eyebrow: "Contact",
-    title: "Tell us about your project",
+    title: "Tell us the task. We'll clarify the next step.",
     intro:
-      "Share a few details and we will explain the next steps. This is a demonstration website, so no message is sent.",
-    image: images.processHero,
+      "WhatsApp is the quickest way to start. A conversation starts in writing, and scope, fee and delivery are confirmed before any work begins.",
   },
-  form: {
-    title: "Project enquiry",
-    intro: "Fields marked with an asterisk (*) are required.",
-    demoNotice:
-      "Demonstration form: your details stay in your browser. Nothing is sent, saved or shared.",
-    successTitle: "Thank you. This was a demonstration.",
-    successBody:
-      "Your enquiry passed validation, but because this is a demonstration website nothing was sent or saved. The form has been cleared.",
+  channels: {
+    title: "Contact details",
+    intro: facts.serviceArea,
   },
-  consent:
-    "I understand that this is a demonstration form and that a real company would use my details only to respond to my enquiry, in line with the Protection of Personal Information Act (POPIA).",
+  send: {
+    title: "Helpful in a first message",
+    items: [
+      "What you need: a review, pricing or a records setup",
+      "The tender reference and closing date, if there is one",
+      "What needs checking, and any deadline",
+    ],
+  },
+  doNotSend: {
+    title: "Please don't send in a first message",
+    items: ["ID copies", "Bank details", "Private client documents"],
+  },
+  terms: [
+    "Sending an enquiry is not an accepted quotation or booking.",
+    "Agree secure document handling before sharing confidential files.",
+    "Invoices and banking details are sent privately once scope is agreed.",
+  ],
+  builder: {
+    title: "Prepare your message",
+    intro:
+      "Answer a few questions and we'll write a clear first message for you to send on WhatsApp or by email.",
+    privacyNote:
+      "This page does not send or store anything you type. Your message goes only when you choose to send it from WhatsApp or your email app.",
+    readyTitle: "Your message is ready",
+    readyBody:
+      "Check it, then open WhatsApp or your email app to send it. Nothing has been sent yet.",
+  },
 };

@@ -1,195 +1,114 @@
 import { expect, test } from "@playwright/test";
-import { budgetBands, clientTypes, provinces, timelines } from "../../src/content/forms";
-import { services } from "../../src/content/services";
+import { facts } from "../../src/content/facts";
+import { tenderTiers } from "../../src/content/services";
 import {
+  composeEnquiry,
+  emailEnquiryLink,
   enquiryFields,
   enquiryLimits,
-  enquirySchema,
-  normalisePhone,
   serviceFromQuery,
   serviceOptions,
   validateEnquiry,
-  type EnquiryField,
+  whatsappEnquiryLink,
+  type EnquiryValues,
 } from "../../src/lib/validation";
 
-/** A complete, valid enquiry. Each test changes one field. */
-const valid: Record<EnquiryField, string> = {
+/** The contact page's message helper: validation and composition only, no sending. */
+
+const valid: EnquiryValues = {
   name: "Thandi Mokoena",
-  email: "thandi@example.co.za",
-  phone: "",
-  clientType: "residential",
-  service: "renovations-and-extensions",
-  province: "Gauteng",
-  budget: "500k-2m",
-  timeline: "3-6-months",
-  message: "A kitchen extension and a new covered patio.",
-  consent: "yes",
+  business: "",
+  service: "small-pricing",
+  tenderReference: "",
+  closingDate: "",
+  message: "Please check the BOQ arithmetic before we submit.",
 };
 
-const empty = Object.fromEntries(enquiryFields.map((field) => [field, ""])) as Record<
-  EnquiryField,
-  string
->;
-
-test.describe("enquiry validation", () => {
-  test("accepts a complete enquiry", () => {
-    expect(validateEnquiry(valid)).toEqual({});
-  });
-
-  test("an empty form fails every required field but not the optional phone", () => {
-    const errors = validateEnquiry(empty);
-    expect(Object.keys(errors).sort()).toEqual(enquiryFields.filter((f) => f !== "phone").sort());
-  });
-
-  test("the field list matches the schema", () => {
-    expect([...enquiryFields].sort()).toEqual(Object.keys(enquirySchema.shape).sort());
-  });
-
-  test("names are trimmed and need at least two characters", () => {
-    expect(validateEnquiry({ ...valid, name: "  A  " }).name).toBe("Enter your full name");
-    expect(validateEnquiry({ ...valid, name: "Jo" }).name).toBeUndefined();
-    expect(validateEnquiry({ ...valid, name: "Nomvula O’Neill-Dlamini" }).name).toBeUndefined();
-    expect(validateEnquiry({ ...valid, name: "x".repeat(enquiryLimits.name + 1) }).name).toMatch(
-      /100 characters or fewer/,
-    );
-  });
-
-  for (const email of [
-    "thandi@example.co.za",
-    "  info@example.com  ",
-    "a.b+site@sub.example.org",
-  ]) {
-    test(`accepts email ${JSON.stringify(email)}`, () => {
-      expect(validateEnquiry({ ...valid, email }).email).toBeUndefined();
-    });
-  }
-
-  for (const email of ["thandi", "thandi@", "@example.com", "thandi@example", "a b@example.com"]) {
-    test(`rejects email ${JSON.stringify(email)}`, () => {
-      expect(validateEnquiry({ ...valid, email }).email).toMatch(/correct format/);
-    });
-  }
-
-  test("asks for an email address when it is empty", () => {
-    expect(validateEnquiry({ ...valid, email: "   " }).email).toBe("Enter your email address");
-  });
+test("a complete message is valid", () => {
+  expect(validateEnquiry(valid)).toEqual({});
 });
 
-test.describe("South African phone numbers", () => {
-  const accepted = [
-    "082 123 4567",
-    "0821234567",
-    "011 555 0123",
-    "+27 82 123 4567",
-    "+27821234567",
-    "+27 (0)82 123-4567",
-    "(011) 555-0123",
-  ];
-  const rejected = [
-    "12345",
-    "082 123 456",
-    "082 123 45678",
-    "0021234567",
-    "+44 20 7946 0958",
-    "+27 0821234567",
-    "082-ABC-4567",
-  ];
-
-  for (const phone of accepted) {
-    test(`accepts ${phone}`, () => {
-      expect(validateEnquiry({ ...valid, phone }).phone).toBeUndefined();
-    });
-  }
-
-  for (const phone of rejected) {
-    test(`rejects ${phone}`, () => {
-      expect(validateEnquiry({ ...valid, phone }).phone).toMatch(/South African phone number/);
-    });
-  }
-
-  test("normalises spacing, brackets, hyphens and the (0) trunk prefix", () => {
-    expect(normalisePhone("+27 (0)82 123-4567")).toBe("+27821234567");
-    expect(normalisePhone("(011) 555-0123")).toBe("0115550123");
+test("name, service and message are required; the rest is optional", () => {
+  const errors = validateEnquiry({
+    name: "",
+    business: "",
+    service: "",
+    tenderReference: "",
+    closingDate: "",
+    message: "",
   });
-
-  test("phone is optional", () => {
-    expect(validateEnquiry({ ...valid, phone: "   " }).phone).toBeUndefined();
-  });
+  expect(Object.keys(errors).sort()).toEqual(["message", "name", "service"]);
 });
 
-test.describe("choices", () => {
-  test("only listed options are accepted", () => {
-    const errors = validateEnquiry({
-      ...valid,
-      clientType: "industrial",
-      service: "plumbing",
-      province: "Gauteng ",
-      budget: "1m",
-      timeline: "tomorrow",
-    });
-    expect(Object.keys(errors).sort()).toEqual(
-      ["budget", "clientType", "province", "service", "timeline"].sort(),
-    );
-  });
-
-  test("every option offered in the form is valid", () => {
-    for (const { value } of clientTypes)
-      expect(validateEnquiry({ ...valid, clientType: value })).toEqual({});
-    for (const { value } of serviceOptions)
-      expect(validateEnquiry({ ...valid, service: value })).toEqual({});
-    for (const province of provinces) expect(validateEnquiry({ ...valid, province })).toEqual({});
-    for (const { value } of budgetBands)
-      expect(validateEnquiry({ ...valid, budget: value })).toEqual({});
-    for (const { value } of timelines)
-      expect(validateEnquiry({ ...valid, timeline: value })).toEqual({});
-  });
-
-  test("service options stay in step with the services content", () => {
-    expect(serviceOptions.map((option) => option.value)).toEqual([
-      ...services.map((service) => service.slug),
-      "not-sure",
-    ]);
-  });
-
-  test("all nine provinces are offered", () => {
-    expect(provinces).toHaveLength(9);
-  });
+test("unknown services are rejected", () => {
+  expect(validateEnquiry({ ...valid, service: "residential-construction" }).service).toBeDefined();
 });
 
-test.describe("project details and consent", () => {
-  test("project details need 20 to 2 000 characters", () => {
-    expect(validateEnquiry({ ...valid, message: "Too short" }).message).toMatch(/at least 20/);
-    expect(
-      validateEnquiry({ ...valid, message: "x".repeat(enquiryLimits.message) }).message,
-    ).toBeUndefined();
-    expect(
-      validateEnquiry({ ...valid, message: "x".repeat(enquiryLimits.message + 1) }).message,
-    ).toBe("Project details must be 2 000 characters or fewer");
-  });
-
-  test("consent must be ticked", () => {
-    expect(validateEnquiry({ ...valid, consent: "" }).consent).toMatch(/demonstration form/);
-    expect(validateEnquiry({ ...valid, consent: "on" }).consent).toMatch(/demonstration form/);
-  });
-});
-
-test.describe("service pre-selection from the URL", () => {
-  test("pre-selects a known service", () => {
-    expect(serviceFromQuery("?service=civil-and-structural-works")).toBe(
-      "civil-and-structural-works",
-    );
-  });
-
-  for (const search of [
-    "",
-    "?service=",
-    "?service=not-sure",
-    "?service=plumbing",
-    "?service=%3Cscript%3E",
-    "?other=1",
-  ]) {
-    test(`ignores ${JSON.stringify(search)}`, () => {
-      expect(serviceFromQuery(search)).toBeUndefined();
-    });
+test("every tender tier is an option, priced from facts", () => {
+  for (const tier of tenderTiers) {
+    const option = serviceOptions.find((o) => o.value === tier.slug);
+    expect(option, tier.slug).toBeDefined();
   }
+  expect(serviceOptions.find((o) => o.value === "readiness-review")?.label).toContain(
+    `R ${facts.tenderTiers.readinessReview.fromZAR}`,
+  );
+});
+
+test("closing date must be a real date when given", () => {
+  expect(validateEnquiry({ ...valid, closingDate: "2027-01-31" })).toEqual({});
+  expect(validateEnquiry({ ...valid, closingDate: "2027-02-30" }).closingDate).toBeDefined();
+  expect(validateEnquiry({ ...valid, closingDate: "31/01/2027" }).closingDate).toBeDefined();
+});
+
+test("length limits match the schema", () => {
+  const long = (n: number) => "a".repeat(n + 1);
+  expect(validateEnquiry({ ...valid, name: long(enquiryLimits.name) }).name).toBeDefined();
+  expect(validateEnquiry({ ...valid, message: long(enquiryLimits.message) }).message).toBeDefined();
+  expect(
+    validateEnquiry({ ...valid, tenderReference: long(enquiryLimits.tenderReference) })
+      .tenderReference,
+  ).toBeDefined();
+});
+
+test("field order covers every field once", () => {
+  expect(new Set(enquiryFields).size).toBe(enquiryFields.length);
+  expect(enquiryFields).toHaveLength(6);
+});
+
+test("?service= pre-selects only known options", () => {
+  expect(serviceFromQuery("?service=standard-pricing")).toBe("standard-pricing");
+  expect(serviceFromQuery("?service=business-records")).toBe("business-records");
+  expect(serviceFromQuery("?service=nope")).toBeUndefined();
+  expect(serviceFromQuery("")).toBeUndefined();
+});
+
+test("the composed message leaves out empty optional fields", () => {
+  const text = composeEnquiry(valid);
+  expect(text).toContain("Name: Thandi Mokoena");
+  expect(text).toContain("Help needed: Small Tender Pricing");
+  expect(text).not.toContain("Business:");
+  expect(text).not.toContain("Closing date:");
+  expect(text.endsWith(valid.message)).toBe(true);
+});
+
+test("the composed message includes tender details and a readable date", () => {
+  const text = composeEnquiry({
+    ...valid,
+    business: "Mokoena Civils",
+    tenderReference: "BID-2027-014",
+    closingDate: "2027-01-31",
+  });
+  expect(text).toContain("Business: Mokoena Civils");
+  expect(text).toContain("Tender reference: BID-2027-014");
+  expect(text).toContain("Closing date: 31 January 2027");
+});
+
+test("send links go only to the company's published WhatsApp number and email", () => {
+  const text = composeEnquiry(valid);
+  const wa = new URL(whatsappEnquiryLink(text));
+  expect(wa.origin + wa.pathname).toBe(`https://wa.me/${facts.whatsappNumber}`);
+  expect(wa.searchParams.get("text")).toBe(text);
+  const mail = emailEnquiryLink(text, valid);
+  expect(mail.startsWith(`mailto:${facts.email}?`)).toBe(true);
+  expect(decodeURIComponent(mail)).toContain("Enquiry: Small Tender Pricing");
 });

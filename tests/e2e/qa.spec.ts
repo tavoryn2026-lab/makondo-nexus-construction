@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { projects } from "../../src/content/projects";
+import { facts } from "../../src/content/facts";
 
 /**
  * Phase 7: production-readiness checks against the production build.
@@ -8,9 +8,9 @@ import { projects } from "../../src/content/projects";
  * browser engine the suite is run with (Chromium, Firefox and WebKit in CI).
  */
 
-const pages = ["/", "/about", "/services", "/projects", "/process", "/contact"];
-const caseStudies = projects.map((project) => `/projects/${project.slug}`);
-const routes = [...pages, ...caseStudies];
+const pages = ["/", "/tender-pricing", "/business-records", "/about", "/contact", "/privacy"];
+/** Every implemented route, including the noindex Career Support preview. */
+const routes = [...pages, "/career-support"];
 
 /** Collect CSP violations reported by the browser, from the first script on. */
 async function watchCspViolations(page: Page) {
@@ -28,7 +28,7 @@ async function watchCspViolations(page: Page) {
 test.describe("security headers", () => {
   test.skip(({ isMobile }) => isMobile, "Header checks run once per engine");
 
-  for (const path of ["/", "/contact", caseStudies[0], "/missing-page", "/opengraph-image"]) {
+  for (const path of ["/", "/contact", "/tender-pricing", "/missing-page", "/opengraph-image"]) {
     test(`${path} sends the security headers and no framework banner`, async ({ request }) => {
       const response = await request.get(path);
       const headers = response.headers();
@@ -82,23 +82,10 @@ test.describe("Content-Security-Policy in the browser", () => {
   test("interactive features run without any CSP violation", async ({ page, isMobile }) => {
     const violations = await watchCspViolations(page);
 
-    // Project filter and client-side navigation to a case study.
-    await page.goto("/projects");
-    await page.getByRole("button", { name: "Commercial" }).click();
-    await page
-      .getByRole("link", { name: /Marula Junction/ })
-      .first()
-      .click();
-    await expect(page.locator("h1:visible")).toContainText("Marula Junction");
-
-    // Lightbox.
-    await page
-      .getByRole("link", { name: /view full size/ })
-      .first()
-      .click();
-    await expect(page.getByRole("dialog", { name: "Image viewer" })).toBeVisible();
-    await page.keyboard.press("ArrowRight");
-    await page.keyboard.press("Escape");
+    // Client-side navigation from a tier card to the contact page.
+    await page.goto("/tender-pricing");
+    await page.getByRole("link", { name: /Discuss a review/ }).click();
+    await expect(page.locator("h1:visible")).toContainText("Tell us the task");
 
     // Mobile menu.
     if (isMobile) {
@@ -107,26 +94,18 @@ test.describe("Content-Security-Policy in the browser", () => {
     }
 
     // FAQ.
-    await page.goto("/services");
+    await page.goto("/tender-pricing");
     await page.locator("summary").first().click();
 
-    // The enquiry form, with errors and then a valid demonstration submit.
+    // The message helper, with errors and then a valid message.
     await page.goto("/contact");
-    await page.getByRole("button", { name: "Check my enquiry" }).click();
+    await page.getByRole("button", { name: "Write my message" }).click();
     await expect(page.getByRole("alert").first()).toBeVisible();
-    await page.getByLabel(/^Full name/).fill("Test Visitor");
-    await page.getByLabel(/^Email address/).fill("visitor@example.co.za");
-    await page.getByLabel("Residential (home owner)").check();
-    await page.getByLabel(/^Service needed/).selectOption("renovations-and-extensions");
-    await page.getByLabel(/^Project province/).selectOption("Gauteng");
-    await page.getByLabel(/^Indicative budget/).selectOption("500k-2m");
-    await page.getByLabel(/^Preferred start/).selectOption("3-6-months");
-    await page.getByLabel(/^Project details/).fill("A second-storey extension with two bedrooms.");
-    await page.getByRole("checkbox").check();
-    await page.getByRole("button", { name: "Check my enquiry" }).click();
-    await expect(
-      page.getByRole("status").filter({ hasText: "This was a demonstration" }),
-    ).toBeVisible();
+    await page.getByLabel(/^Your name/).fill("Test Visitor");
+    await page.getByLabel(/What do you need help with/).selectOption("readiness-review");
+    await page.getByLabel(/What needs checking/).fill("Please check the BOQ before we submit.");
+    await page.getByRole("button", { name: "Write my message" }).click();
+    await expect(page.getByRole("region", { name: "Your message is ready" })).toBeVisible();
 
     expect(await violations()).toEqual([]);
   });
@@ -193,11 +172,12 @@ test.describe("indexing safeguards", () => {
     expect(text).not.toMatch(/Sitemap:/i);
   });
 
-  test("every sitemap URL resolves and the style guide is left out", async ({ request }) => {
+  test("every sitemap URL resolves; preview and style guide are left out", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     const paths = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
-    expect(paths).toHaveLength(routes.length);
+    expect(paths).toEqual(pages);
     expect(paths).not.toContain("/styleguide");
+    expect(paths).not.toContain("/career-support");
     for (const path of paths) {
       expect((await request.get(path)).status(), path).toBe(200);
     }
@@ -218,7 +198,7 @@ test.describe("share images and structured data", () => {
       }
       await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
         "content",
-        /fictional/i,
+        /redesign preview/i,
       );
       await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute(
         "content",
@@ -238,26 +218,18 @@ test.describe("share images and structured data", () => {
     expect(png.readUInt32BE(20)).toBe(630);
   });
 
-  test("structured data is valid JSON and says the company is fictional", async ({ page }) => {
+  test("structured data is valid JSON with only verified facts", async ({ page }) => {
     await page.goto("/");
     const home = await page
       .locator('script[type="application/ld+json"]')
       .evaluateAll((nodes) => nodes.map((node) => JSON.parse(node.textContent ?? "")));
     expect(home).toHaveLength(1);
-    expect(home[0]["@type"]).toBe("Organization");
-    expect(home[0].description).toMatch(/fictional/i);
-    for (const key of ["telephone", "address", "aggregateRating", "review", "award"]) {
+    expect(home[0]["@type"]).toBe("ProfessionalService");
+    expect(home[0].legalName).toBe(facts.legalName);
+    expect(home[0].address.postalCode).toBe("0250");
+    for (const key of ["aggregateRating", "review", "award", "openingHours", "foundingDate"]) {
       expect(home[0]).not.toHaveProperty(key);
     }
-
-    await page.goto(caseStudies[0]);
-    const study = await page
-      .locator('script[type="application/ld+json"]')
-      .evaluateAll((nodes) => nodes.map((node) => JSON.parse(node.textContent ?? "")));
-    const breadcrumbs = study.find((item) => item["@type"] === "BreadcrumbList");
-    expect(breadcrumbs.itemListElement.map((item: { position: number }) => item.position)).toEqual([
-      1, 2, 3,
-    ]);
   });
 });
 
@@ -266,10 +238,11 @@ test.describe("404 handling", () => {
 
   for (const path of [
     "/missing-page",
-    "/projects/not-a-project",
-    "/services/extra",
+    "/projects",
+    "/services",
+    "/process",
     "/about/team",
-    "/projects/kestrel-lane-family-home-extension/extra",
+    "/tender-pricing/extra",
   ]) {
     test(`${path} returns a real 404 with a way back`, async ({ page }) => {
       const response = await page.goto(path);
@@ -281,7 +254,7 @@ test.describe("404 handling", () => {
 });
 
 test.describe("WCAG 2.2 target size (2.5.8)", () => {
-  for (const route of [...pages, caseStudies[0], "/missing-page"]) {
+  for (const route of [...routes, "/missing-page"]) {
     test(`${route}: every control is at least 24 by 24 px`, async ({ page }) => {
       await page.goto(route);
       const small = await page.evaluate(() =>
@@ -351,7 +324,7 @@ test.describe("WCAG 2.2 non-text contrast (1.4.11)", () => {
         };
       });
     });
-    expect(ratios.length).toBeGreaterThan(5);
+    expect(ratios.length).toBeGreaterThanOrEqual(6);
     for (const { name, ratio } of ratios) expect(ratio, String(name)).toBeGreaterThanOrEqual(3);
   });
 });
@@ -371,8 +344,8 @@ test.describe("console", () => {
     }
     // The form's character counter renders on the server and in the browser.
     await page.goto("/contact");
-    await page.getByLabel(/^Project details/).fill("x".repeat(1850));
-    await expect(page.getByText("1 850 of 2 000 characters")).toBeVisible();
+    await page.getByLabel(/What needs checking/).fill("x".repeat(925));
+    await expect(page.getByText("925 of 1 000 characters")).toBeVisible();
     expect(messages).toEqual([]);
   });
 });

@@ -10,7 +10,7 @@ export const socialImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: `${site.name}: fictional demonstration website for a South African construction company`,
+  alt: `${site.name}: construction tender pricing, BOQ reviews and business records (redesign preview)`,
 };
 
 interface PageMetadataInput {

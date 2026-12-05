@@ -8,7 +8,7 @@ import { MobileNav } from "./MobileNav";
 
 /** Sticky site header: logo, primary navigation, call to action and mobile menu. */
 export function Header() {
-  const contacts = [site.contact.phone, site.contact.email];
+  const contacts = [site.contact.whatsapp, site.contact.email];
   return (
     <HeaderShell>
       <Container className="flex h-full items-center justify-between gap-6">
@@ -24,7 +24,7 @@ export function Header() {
             items={site.nav}
             cta={site.primaryCta}
             contacts={contacts}
-            notice={site.demoNotice}
+            notice={site.previewNotice}
           />
         </div>
       </Container>

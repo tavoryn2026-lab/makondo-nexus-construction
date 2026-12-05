@@ -8,6 +8,20 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Don't advertise the framework in every response.
   poweredByHeader: false,
+  // The live site's addresses (makondonexus.co.za) keep working if this site
+  // replaces it: old .html pages and /business-support move permanently.
+  async redirects() {
+    return [
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/tender-pricing.html", destination: "/tender-pricing", permanent: true },
+      { source: "/business-support.html", destination: "/business-records", permanent: true },
+      { source: "/business-support", destination: "/business-records", permanent: true },
+      { source: "/career-support.html", destination: "/career-support", permanent: true },
+      { source: "/about.html", destination: "/about", permanent: true },
+      { source: "/contact.html", destination: "/contact", permanent: true },
+      { source: "/privacy.html", destination: "/privacy", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

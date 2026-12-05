@@ -22,8 +22,20 @@ export async function settleAnimations(page: Page) {
   });
 }
 
-/** Run axe with the WCAG 2.2 A/AA rules once animations have settled. */
+/**
+ * Run axe with the WCAG 2.2 A/AA rules once animations have settled.
+ *
+ * Scroll reveals are shown in their resting (fully visible) state first: a
+ * card that is only partly scrolled into view is mid-fade, and axe would
+ * measure its blended colours. motion.spec.ts checks separately that every
+ * reveal rests fully visible.
+ */
 export async function analyzeAccessibility(page: Page, tags: string[] = WCAG_TAGS) {
   await settleAnimations(page);
-  return new AxeBuilder({ page }).withTags(tags).analyze();
+  const style = await page.addStyleTag({
+    content: "[data-reveal] { animation: none !important; }",
+  });
+  const results = await new AxeBuilder({ page }).withTags(tags).analyze();
+  await style.evaluate((element) => (element as HTMLStyleElement).remove());
+  return results;
 }

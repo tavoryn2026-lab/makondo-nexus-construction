@@ -9,8 +9,7 @@ import {
   SectionHeading,
   TextLink,
 } from "@/components/ui";
-import { budgetBands } from "@/content/forms";
-import { formatBudgetBand, formatZAR, formatZARCompact } from "@/lib/format";
+import { formatZAR } from "@/lib/format";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -38,23 +37,23 @@ const typeScale = [
   {
     token: "text-display",
     className: "font-display text-display font-stretch-expanded font-extrabold uppercase",
-    sample: "Built to last",
+    sample: "See the cost",
   },
   {
     token: "text-h1",
     className: "font-display text-h1 font-bold",
-    sample: "Residential and commercial construction",
+    sample: "Tender pricing and BOQ reviews",
   },
-  { token: "text-h2", className: "font-display text-h2 font-bold", sample: "Our services" },
+  { token: "text-h2", className: "font-display text-h2 font-bold", sample: "Choose your scope" },
   {
     token: "text-h3",
     className: "font-display text-h3 font-semibold",
-    sample: "Renovations and extensions",
+    sample: "Small Tender Pricing",
   },
   {
     token: "text-lead",
     className: "text-lead",
-    sample: "Clear programmes, honest costing and careful workmanship.",
+    sample: "Clear scope. Written outputs. Useful next steps.",
   },
   {
     token: "text-base",
@@ -64,7 +63,7 @@ const typeScale = [
   {
     token: "text-eyebrow (mono)",
     className: "font-mono text-eyebrow uppercase tracking-[0.2em]",
-    sample: "Step 01 · Site assessment",
+    sample: "Step 01 · Send the current pack",
   },
 ] as const;
 
@@ -79,13 +78,13 @@ const spacing = [
 const sampleFaq = [
   {
     id: "faq-1",
-    title: "Do you work on both homes and commercial buildings?",
-    content: "Sample answer text. Final FAQ content is written in Phase 3.",
+    title: "Sample question one?",
+    content: "Sample answer text for the accordion component.",
   },
   {
     id: "faq-2",
-    title: "Which areas do you cover?",
-    content: "Sample answer text. Service areas shown on this site are placeholders.",
+    title: "Sample question two?",
+    content: "Only one answer is open at a time.",
   },
 ];
 
@@ -213,10 +212,10 @@ export default function StyleguidePage() {
           <div>
             <Label>Badges</Label>
             <div className="flex flex-wrap gap-3">
-              <Badge variant="fictional" />
+              <Badge variant="preview" />
               <Badge variant="placeholder" />
-              <Badge variant="accent">Commercial</Badge>
-              <Badge>Residential</Badge>
+              <Badge variant="accent">From R 750</Badge>
+              <Badge>Tender pricing</Badge>
             </div>
           </div>
         </div>
@@ -231,7 +230,7 @@ export default function StyleguidePage() {
         <div className="mt-10 space-y-8">
           <div className="flex flex-wrap items-center gap-4">
             <ButtonLink href="/styleguide#actions-light" size="lg" arrow>
-              Discuss your project
+              Talk to Nexus
             </ButtonLink>
             <ButtonLink href="/styleguide#actions-light" variant="outline" size="lg">
               Outline
@@ -245,9 +244,9 @@ export default function StyleguidePage() {
             for light backgrounds.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Badge variant="fictional" />
+            <Badge variant="preview" />
             <Badge variant="placeholder" />
-            <Badge>Civil</Badge>
+            <Badge>Business records</Badge>
           </div>
           <div>
             <Label>Accordion (native details, one open at a time)</Label>
@@ -260,12 +259,7 @@ export default function StyleguidePage() {
         <SectionHeading id="money" eyebrow="Formatting" title="Rand formatting" />
         <ul className="mt-8 space-y-2 font-mono text-sm">
           <li>formatZAR(2500000) → {formatZAR(2_500_000)}</li>
-          <li>formatZARCompact(12400000) → {formatZARCompact(12_400_000)}</li>
-          {budgetBands.map((band) => (
-            <li key={band.value}>
-              {band.value} → {formatBudgetBand(band)}
-            </li>
-          ))}
+          <li>formatZAR(4500) → {formatZAR(4_500)}</li>
         </ul>
       </Section>
     </main>

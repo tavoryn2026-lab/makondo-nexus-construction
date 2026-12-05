@@ -1,45 +1,24 @@
 /**
  * Content model for the site. All page content lives in src/content and must
  * satisfy these types, so missing or mislabelled data fails the type check.
+ *
+ * Every business fact comes from the company's own live website
+ * (makondonexus.co.za, read on 5 December 2026) and is listed in
+ * src/content/facts.ts. Nothing here may add facts that are not there.
  */
 
-export type ClientType = "residential" | "commercial";
-
-export type ProjectSector = "residential" | "commercial" | "civil";
-
-export type SouthAfricanProvince =
-  | "Eastern Cape"
-  | "Free State"
-  | "Gauteng"
-  | "KwaZulu-Natal"
-  | "Limpopo"
-  | "Mpumalanga"
-  | "North West"
-  | "Northern Cape"
-  | "Western Cape";
-
 export interface ImageAsset {
-  /** Path under /public, e.g. "/images/projects/example/hero.jpg". */
+  /** Path under /public, e.g. "/images/placeholders/director.jpg". */
   src: string;
   /** Descriptive alternative text. Required: every image must be described. */
   alt: string;
   width: number;
   height: number;
-  /** Photographer attribution; every photograph we did not create needs one. */
-  credit?: ImageCredit;
   /**
-   * True for the generated line-drawing placeholders used until real
-   * photography is supplied. Placeholders show an "Image placeholder" label.
+   * True for generated placeholders used until the company supplies real
+   * images. Placeholders show a visible "Placeholder" label.
    */
   isPlaceholder?: boolean;
-}
-
-export interface ImageCredit {
-  photographer: string;
-  /** Photographer's profile or the photo page on the source site. */
-  sourceUrl: string;
-  source: "Unsplash";
-  licence: "Unsplash License";
 }
 
 export interface NavItem {
@@ -52,110 +31,48 @@ export interface CallToAction {
   href: string;
 }
 
-export interface Service {
-  slug: string;
-  title: string;
-  summary: string;
-  description: string[];
-  audience: ClientType[];
-  inclusions: string[];
-  deliverables: string[];
-  icon: ServiceIcon;
-  image: ImageAsset;
-}
-
-/** lucide-react icon names used for services. */
-export type ServiceIcon =
-  "Home" | "Building2" | "Hammer" | "Construction" | "ClipboardList" | "PencilRuler";
-
-export interface Project {
-  slug: string;
-  title: string;
-  /**
-   * Every portfolio project is a fictional demonstration. The literal `true`
-   * type means a project cannot be added without this flag.
-   */
-  isFictional: true;
-  sector: ProjectSector;
-  location: { town: string; province: SouthAfricanProvince };
-  summary: string;
-  brief: string;
-  solution: string[];
-  specs: {
-    /** Gross floor or site area in square metres. */
-    areaM2?: number;
-    /** Fictional budget in rand (whole rands, no cents). */
-    budgetZAR: number;
-    durationMonths: number;
-    /** Slugs of the services involved. */
-    services: string[];
-  };
-  coverImage: ImageAsset;
-  gallery: ImageAsset[];
-  featured?: boolean;
-}
-
-export interface ProcessStep {
-  number: number;
-  title: string;
-  summary: string;
-  details: string[];
-  clientProvides: string[];
-}
-
-export interface Value {
-  title: string;
-  description: string;
-}
-
-export interface FaqItem {
-  question: string;
-  answer: string;
-}
-
-export interface BudgetBand {
-  value: string;
-  /** Inclusive lower bound in rand; undefined for "not sure yet". */
-  min?: number;
-  /** Exclusive upper bound in rand; undefined means no upper limit. */
-  max?: number;
-}
-
-export interface ContactPlaceholder {
+/** A contact channel. `href` is the link (tel:, mailto:, https://wa.me/...). */
+export interface ContactChannel {
   label: string;
   value: string;
   href?: string;
-  /** True while the value is a placeholder, shown with a visible tag. */
-  isPlaceholder: boolean;
 }
 
 export interface SiteConfig {
+  /** Trading name, as the company uses it. */
   name: string;
   legalName: string;
+  registrationNumber: string;
   tagline: string;
   description: string;
   url: string;
   locale: "en-ZA";
-  /** Keeps search engines out while the site is a demonstration. */
+  /** Keeps search engines out until the owner approves a launch. */
   noIndex: boolean;
-  demoNotice: string;
+  /** Address of the company's current live website. */
+  liveSiteUrl: string;
+  /** Short site-wide notice that this is a redesign preview. */
+  previewNotice: string;
+  /** Longer notice for the footer. */
   disclaimer: string;
   nav: NavItem[];
+  /** Links shown only in the footer. */
+  footerNav: NavItem[];
   primaryCta: CallToAction;
   contact: {
-    phone: ContactPlaceholder;
-    email: ContactPlaceholder;
-    address: ContactPlaceholder;
-    hours: ContactPlaceholder;
+    whatsapp: ContactChannel & { href: string };
+    phone: ContactChannel & { href: string };
+    email: ContactChannel & { href: string };
+    address: ContactChannel;
   };
-  serviceAreas: SouthAfricanProvince[];
+  serviceArea: string;
 }
 
 export interface PageHeroContent {
   eyebrow: string;
   title: string;
   intro: string;
-  image: ImageAsset;
+  image?: ImageAsset;
 }
 
 export interface Principle {
@@ -163,13 +80,9 @@ export interface Principle {
   description: string;
 }
 
-export interface AudiencePanel {
-  audience: ClientType;
-  title: string;
-  description: string;
-  points: string[];
-  cta: CallToAction;
-  image: ImageAsset;
+export interface FaqItem {
+  question: string;
+  answer: string;
 }
 
 export interface CtaBandContent {
@@ -180,54 +93,121 @@ export interface CtaBandContent {
   secondary?: CallToAction;
 }
 
+/** One priced service tier, such as a tender review. */
+export interface ServiceTier {
+  slug: string;
+  title: string;
+  /** Starting fee in whole rand; undefined means priced by written quotation. */
+  fromZAR?: number;
+  summary: string;
+  limits: string[];
+  enquiryLabel: string;
+}
+
+/** A service line with its own page. */
+export interface ServiceLine {
+  slug: "tender-pricing" | "business-records";
+  href: string;
+  eyebrow: string;
+  title: string;
+  summary: string;
+  /** Short items for cards and teasers. */
+  highlights: string[];
+  /** Prefilled WhatsApp message for this service. */
+  whatsappMessage: string;
+}
+
+export interface ProcessStep {
+  number: number;
+  title: string;
+  summary: string;
+}
+
 export interface HomeContent {
   hero: PageHeroContent & { primaryCta: CallToAction; secondaryCta: CallToAction };
-  intro: { eyebrow: string; title: string; body: string[]; image: ImageAsset; cta: CallToAction };
-  audiences: AudiencePanel[];
-  services: { eyebrow: string; title: string; intro: string };
-  projects: { eyebrow: string; title: string; intro: string };
+  keyFacts: { label: string; value: string }[];
+  tenders: { eyebrow: string; title: string; intro: string };
+  records: { eyebrow: string; title: string; intro: string; points: string[] };
   process: { eyebrow: string; title: string; intro: string };
-  principles: { eyebrow: string; title: string; intro: string; items: Principle[] };
+  director: { eyebrow: string; title: string; body: string[]; cta: CallToAction };
+  boundaries: { eyebrow: string; title: string; intro: string; items: Principle[] };
+  cta: CtaBandContent;
+}
+
+export interface TenderPricingContent {
+  hero: PageHeroContent;
+  tiers: { eyebrow: string; title: string; intro: string; note: string };
+  inputs: { eyebrow: string; title: string; intro: string; items: string[] };
+  example: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    quantity: number;
+    unit: string;
+    rateZAR: number;
+    enteredZAR: number;
+    disclaimer: string;
+  };
+  process: { eyebrow: string; title: string };
+  boundaries: { eyebrow: string; title: string; items: string[] };
+  faq: { eyebrow: string; title: string; items: FaqItem[] };
+  cta: CtaBandContent;
+}
+
+export interface BusinessRecordsContent {
+  hero: PageHeroContent;
+  setup: { eyebrow: string; title: string; items: Principle[] };
+  needs: { eyebrow: string; title: string; items: Principle[] };
+  delivery: {
+    eyebrow: string;
+    title: string;
+    body: string[];
+    steps: string[];
+    excluded: { title: string; items: string[] };
+  };
   cta: CtaBandContent;
 }
 
 export interface AboutContent {
   hero: PageHeroContent;
-  overview: { eyebrow: string; title: string; body: string[]; image: ImageAsset };
-  mission: { title: string; body: string };
-  vision: { title: string; body: string };
-  values: { eyebrow: string; title: string; intro: string; items: Value[] };
-  commitments: { eyebrow: string; title: string; intro: string; items: Principle[] };
-  areas: { eyebrow: string; title: string; intro: string };
-  cta: CtaBandContent;
-}
-
-export interface ServicesPageContent {
-  hero: PageHeroContent;
-  faq: { eyebrow: string; title: string; items: FaqItem[] };
-  cta: CtaBandContent;
-}
-
-export interface ProjectsPageContent {
-  hero: PageHeroContent;
-  notice: string;
-  cta: CtaBandContent;
-}
-
-export interface ProcessPageContent {
-  hero: PageHeroContent;
-  communication: { eyebrow: string; title: string; intro: string; items: Principle[] };
+  director: {
+    eyebrow: string;
+    name: string;
+    role: string;
+    title: string;
+    body: string[];
+    education: { title: string; detail: string }[];
+    note: string;
+    photo: ImageAsset;
+  };
+  company: { eyebrow: string; title: string; items: Principle[] };
+  howWeWork: { eyebrow: string; title: string; items: Principle[] };
   cta: CtaBandContent;
 }
 
 export interface ContactPageContent {
   hero: PageHeroContent;
-  form: {
+  channels: { title: string; intro: string };
+  send: { title: string; items: string[] };
+  doNotSend: { title: string; items: string[] };
+  terms: string[];
+  builder: {
     title: string;
     intro: string;
-    demoNotice: string;
-    successTitle: string;
-    successBody: string;
+    privacyNote: string;
+    readyTitle: string;
+    readyBody: string;
   };
-  consent: string;
+}
+
+export interface CareerSupportContent {
+  hero: PageHeroContent;
+  status: { title: string; body: string[] };
+  boundaries: { title: string; items: string[] };
+}
+
+export interface PrivacyContent {
+  hero: PageHeroContent;
+  updated: string;
+  sections: { title: string; body: string[] }[];
 }

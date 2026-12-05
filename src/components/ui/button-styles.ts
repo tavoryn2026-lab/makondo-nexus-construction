@@ -12,7 +12,7 @@ export type ButtonSize = "md" | "lg";
  * All variants share one timing (200 ms) and press down 1 px when activated.
  */
 const base =
-  "group/button relative inline-flex items-center justify-center gap-3 font-semibold tracking-tight whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out-expo active:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50";
+  "group/button relative inline-flex items-center justify-center gap-3 max-w-full text-center font-semibold tracking-tight sm:whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out-expo active:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
@@ -28,7 +28,7 @@ const variants: Record<ButtonVariant, string> = {
 const sizes: Record<ButtonSize, string> = {
   // Minimum 44 px target height (WCAG 2.5.8 recommends at least 24 px).
   md: "min-h-11 px-5 text-sm",
-  lg: "min-h-14 px-7 text-base",
+  lg: "min-h-14 px-5 text-base sm:px-7",
 };
 
 export function buttonClasses({

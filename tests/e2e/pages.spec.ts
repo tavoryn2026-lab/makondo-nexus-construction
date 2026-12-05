@@ -1,14 +1,23 @@
 import { analyzeAccessibility } from "./helpers/axe";
 import { expect, test, type Page } from "@playwright/test";
-import { projects } from "../../src/content/projects";
-import { services } from "../../src/content/services";
+import { facts } from "../../src/content/facts";
+import { tenderTiers } from "../../src/content/services";
 
 /**
- * Phase 4 behaviour: working links and calls to action, visible fictional
- * notices, the project filter and the demonstration-only enquiry form.
+ * Behaviour: working links and calls to action, real contact links, the
+ * tender tiers, redirects from the live site's addresses and the contact
+ * page's message helper (which sends nothing itself).
  */
 
-const pages = ["/", "/about", "/services", "/projects", "/process", "/contact"];
+const pages = [
+  "/",
+  "/tender-pricing",
+  "/business-records",
+  "/about",
+  "/contact",
+  "/career-support",
+  "/privacy",
+];
 
 /** Internal links on the page, split into paths and same-page anchors. */
 async function internalLinks(page: Page) {
@@ -24,168 +33,153 @@ test.describe("links and calls to action", () => {
 
   test("every internal link and anchor on every page resolves", async ({ page, request }) => {
     const checked = new Map<string, number>();
-    for (const route of [...pages, `/projects/${projects[0].slug}`]) {
+    for (const route of pages) {
       await page.goto(route);
       for (const href of await internalLinks(page)) {
         const [path, hash] = href.split("#");
-        const target = path || route;
+        const target = (path || route).split("?")[0];
         if (!checked.has(target)) {
           checked.set(target, (await request.get(target)).status());
         }
         expect(checked.get(target), `${href} on ${route}`).toBe(200);
         if (hash && hash !== "top") {
-          // Anchors must point at an element that exists on the target page.
           if (target !== route) await page.goto(target);
           await expect(page.locator(`#${hash}`), `${href} on ${route}`).toHaveCount(1);
           if (target !== route) await page.goto(route);
         }
       }
     }
-    expect(checked.size).toBeGreaterThan(10);
+    expect(checked.size).toBeGreaterThanOrEqual(pages.length);
   });
 
-  test("primary calls to action lead to the contact page", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("main").getByRole("link", { name: "Request a quote" }).first().click();
-    await expect(page).toHaveURL(/\/contact$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tell us about your project");
-  });
-
-  test("service cards link to their section on the services page", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("link", { name: /Learn more about civil and structural works/i }).click();
-    await expect(page).toHaveURL(/\/services#civil-and-structural-works$/);
-    await expect(
-      page.getByRole("heading", { level: 2, name: "Civil and structural works" }),
-    ).toBeInViewport();
-  });
-
-  test("every service has its own section with inclusions", async ({ page }) => {
-    await page.goto("/services");
-    for (const service of services) {
-      const section = page.locator(`article#${service.slug}`);
-      await expect(section.getByRole("heading", { level: 2 })).toHaveText(service.title);
-      await expect(
-        section.getByRole("listitem").filter({ hasText: service.inclusions[0] }),
-      ).toHaveCount(1);
+  test("external links go only to the company's own WhatsApp, phone and email", async ({
+    page,
+  }) => {
+    for (const route of pages) {
+      await page.goto(route);
+      const hrefs = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLAnchorElement>("a[href]")]
+          .map((a) => a.getAttribute("href")!)
+          .filter((href) => !href.startsWith("/") && !href.startsWith("#")),
+      );
+      for (const href of hrefs) {
+        const ok =
+          href.startsWith(`https://wa.me/${facts.whatsappNumber}`) ||
+          href === `tel:${facts.phoneInternational}` ||
+          href.startsWith(`mailto:${facts.email}`);
+        expect(ok, `${href} on ${route}`).toBe(true);
+      }
     }
+  });
+
+  test("new-tab links are announced and isolated", async ({ page }) => {
+    await page.goto("/contact");
+    for (const link of await page.locator('a[target="_blank"]').all()) {
+      await expect(link).toHaveAttribute("rel", /noopener/);
+      await expect(link).toContainText("opens in a new tab");
+    }
+  });
+
+  test("the hero call to action leads to the contact page", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("main").getByRole("link", { name: "Request a pricing quote" }).click();
+    await expect(page).toHaveURL(/\/contact$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Tell us the task. We'll clarify the next step.",
+    );
+  });
+
+  test("tender tiers show published fees and pre-select the service", async ({ page }) => {
+    await page.goto("/tender-pricing");
+    for (const tier of tenderTiers) {
+      const card = page.locator(`li#${tier.slug}`);
+      await expect(card.getByRole("heading", { level: 3 })).toHaveText(tier.title);
+      await expect(card).toContainText(`R ${tier.fromZAR!.toLocaleString("en-ZA")}`);
+    }
+    await page.getByRole("link", { name: /Discuss standard pricing/ }).click();
+    await expect(page).toHaveURL(/\/contact\?service=standard-pricing$/);
+    await expect(page.getByLabel(/What do you need help with/)).toHaveValue("standard-pricing");
+  });
+
+  test("the BOQ example's arithmetic is correct", async ({ page }) => {
+    await page.goto("/tender-pricing");
+    const figure = page.getByRole("figure");
+    await expect(figure).toContainText("R 10 200");
+    await expect(figure).toContainText("Amount understated by R 9 180");
   });
 });
 
-test.describe("fictional projects", () => {
-  test("projects page shows the notice and labels every project", async ({ page }) => {
-    await page.goto("/projects");
-    const main = page.getByRole("main");
-    await expect(
-      main.getByRole("complementary", { name: "Fictional projects notice" }),
-    ).toBeVisible();
-    const cards = main.getByRole("article");
-    await expect(cards).toHaveCount(projects.length);
-    for (const card of await cards.all()) {
-      await expect(card.getByText("Fictional demonstration")).toBeVisible();
-    }
-  });
+test.describe("redirects from the live site's addresses", () => {
+  test.skip(({ isMobile }) => isMobile, "Redirect checks run once");
 
-  test("filter shows only the chosen sector and announces the count", async ({ page }) => {
-    await page.goto("/projects");
-    const group = page.getByRole("group", { name: "Filter projects by sector" });
-    const commercial = group.getByRole("button", { name: /^Commercial/ });
-    await commercial.click();
-    await expect(commercial).toHaveAttribute("aria-pressed", "true");
-    const expected = projects.filter((project) => project.sector === "commercial");
-    await expect(page.getByRole("main").getByRole("article")).toHaveCount(expected.length);
-    await expect(
-      page.getByText(`Showing ${expected.length} of ${projects.length} fictional projects`),
-    ).toBeVisible();
-    await group.getByRole("button", { name: /^All projects/ }).click();
-    await expect(page.getByRole("main").getByRole("article")).toHaveCount(projects.length);
-  });
-
-  test("project cards open their case study", async ({ page }) => {
-    await page.goto("/projects");
-    await page.getByRole("link", { name: projects[2].title }).click();
-    await expect(page).toHaveURL(new RegExp(`/projects/${projects[2].slug}$`));
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(projects[2].title);
-  });
-
-  test("home page featured projects keep the fictional notice", async ({ page }) => {
-    await page.goto("/");
-    await expect(
-      page.getByRole("complementary", { name: "Fictional projects notice" }),
-    ).toBeVisible();
-  });
-
-  for (const project of projects) {
-    test(`case study ${project.slug} is labelled fictional with rand figures`, async ({ page }) => {
-      await page.goto(`/projects/${project.slug}`);
-      const main = page.getByRole("main");
-      await expect(main.getByRole("heading", { level: 1 })).toHaveText(project.title);
-      await expect(main.getByText("Fictional demonstration").first()).toBeVisible();
-      await expect(
-        main.getByRole("complementary", { name: "Fictional projects notice" }),
-      ).toBeVisible();
-      await expect(main.getByText("All figures are fictional")).toBeVisible();
-      // en-ZA currency: "R" then groups separated by non-breaking spaces.
-      await expect(main.getByText(/^R \d{1,3}( \d{3})+$/)).toBeVisible();
-      await expect(page).toHaveTitle(/fictional project/);
-      const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
-      expect(JSON.parse(jsonLd!)["@type"]).toBe("BreadcrumbList");
+  const redirects: [string, string][] = [
+    ["/index.html", "/"],
+    ["/tender-pricing.html", "/tender-pricing"],
+    ["/business-support.html", "/business-records"],
+    ["/business-support", "/business-records"],
+    ["/career-support.html", "/career-support"],
+    ["/about.html", "/about"],
+    ["/contact.html", "/contact"],
+    ["/privacy.html", "/privacy"],
+  ];
+  for (const [from, to] of redirects) {
+    test(`${from} moves permanently to ${to}`, async ({ request }) => {
+      const response = await request.get(from, { maxRedirects: 0 });
+      expect(response.status()).toBe(308);
+      expect(new URL(response.headers().location, "http://x").pathname).toBe(to);
     });
   }
+});
 
-  test("unknown project returns the 404 page with a 404 status", async ({ page }) => {
-    // Twice: the first request must not be a "soft 404" with a 200 status.
-    for (const slug of ["not-a-real-project", "not-a-real-project"]) {
-      expect((await page.goto(`/projects/${slug}`))?.status()).toBe(404);
-    }
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("isn’t on the plans");
-  });
-
-  test("structured data makes no review, rating or credential claims", async ({ page }) => {
+test.describe("structured data", () => {
+  test("states only verified facts, with no review, rating or credential claims", async ({
+    page,
+  }) => {
     await page.goto("/");
-    const data = await page.locator('script[type="application/ld+json"]').textContent();
-    expect(data).toMatch(/fictional/i);
-    expect(data).not.toMatch(/aggregateRating|review|award|hasCredential/i);
+    const data = JSON.parse(
+      (await page.locator('script[type="application/ld+json"]').textContent())!,
+    );
+    expect(data["@type"]).toBe("ProfessionalService");
+    expect(data.legalName).toBe(facts.legalName);
+    expect(data.email).toBe(facts.email);
+    expect(data.telephone).toBe(facts.phoneInternational);
+    for (const key of ["aggregateRating", "review", "award", "hasCredential", "openingHours"]) {
+      expect(data).not.toHaveProperty(key);
+    }
   });
 });
 
-test.describe("demonstration enquiry form", () => {
+test.describe("message helper", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/contact");
     await page.waitForLoadState("networkidle");
   });
 
-  test("shows that the form is demonstration-only", async ({ page }) => {
-    await expect(page.getByText(/Nothing is sent, saved or shared/)).toBeVisible();
+  test("says that nothing is sent, and cannot submit anywhere", async ({ page }) => {
+    await expect(page.getByText(/does not send or store anything you type/)).toBeVisible();
     await expect(page.locator("form")).toHaveAttribute("method", "dialog");
     await expect(page.locator("form")).not.toHaveAttribute("action");
   });
 
   test("empty submit lists errors and focuses the first invalid field", async ({ page }) => {
-    await page.getByRole("button", { name: "Check my enquiry" }).click();
+    await page.getByRole("button", { name: "Write my message" }).click();
     const summary = page.getByRole("main").getByRole("alert");
-    await expect(summary).toContainText("There are 9 problems with your enquiry");
-    const name = page.getByLabel(/^Full name/);
+    await expect(summary).toContainText("There are 3 problems with your message");
+    const name = page.getByLabel(/^Your name/);
     await expect(name).toBeFocused();
     await expect(name).toHaveAttribute("aria-invalid", "true");
-    await expect(name).toHaveAccessibleDescription(/Enter your full name/);
-    // Optional phone is not an error when empty.
-    await expect(page.getByLabel(/^Phone number/)).not.toHaveAttribute("aria-invalid");
-    // Summary links move focus to the field.
-    await summary.getByRole("link", { name: /Select the province/ }).click();
-    await expect(page.getByLabel(/^Project province/)).toBeFocused();
+    await expect(name).toHaveAccessibleDescription(/Enter your name/);
+    await expect(page.getByLabel(/^Business name/)).not.toHaveAttribute("aria-invalid");
+    await summary.getByRole("link", { name: /Select what you need help with/ }).click();
+    await expect(page.getByLabel(/What do you need help with/)).toBeFocused();
   });
 
   // Kept apart from the test above, and without a focus assertion: in
-  // Firefox, running axe straight after Playwright's toBeFocused() on the
-  // focused select crashes the browser tab (narrowed down in CI; see
-  // docs/QA-REPORT.md). The page state is the same, and focus is asserted in
-  // the test above.
+  // Firefox, running axe straight after Playwright's toBeFocused() on a
+  // focused select crashes the browser tab (see docs/QA-REPORT.md).
   test("the error state has no detectable WCAG 2.2 AA violations", async ({ page }) => {
-    await page.getByRole("button", { name: "Check my enquiry" }).click();
-    const summary = page.getByRole("main").getByRole("alert");
-    await expect(summary).toContainText("There are 9 problems with your enquiry");
-    await summary.getByRole("link", { name: /Select the province/ }).click();
+    await page.getByRole("button", { name: "Write my message" }).click();
+    await expect(page.getByRole("main").getByRole("alert")).toContainText("3 problems");
     const results = await analyzeAccessibility(page, [
       "wcag2a",
       "wcag2aa",
@@ -196,25 +190,9 @@ test.describe("demonstration enquiry form", () => {
     expect(results.violations).toEqual([]);
   });
 
-  test("checks email and South African phone formats, and clears fixed errors", async ({
-    page,
-  }) => {
-    await page.getByLabel(/^Email address/).fill("not-an-email");
-    await page.getByLabel(/^Phone number/).fill("12345");
-    await page.getByRole("button", { name: "Check my enquiry" }).click();
-    await expect(
-      page.getByText("Enter an email address in the correct format").first(),
-    ).toBeVisible();
-    await expect(page.getByText("Enter a South African phone number").first()).toBeVisible();
-    await page.getByLabel(/^Phone number/).fill("+27 (0)82 123-4567");
-    await expect(page.getByLabel(/^Phone number/)).not.toHaveAttribute("aria-invalid");
-  });
-
-  test("a valid enquiry shows the confirmation and sends nothing", async ({ page }) => {
-    // Record every request after the page has loaded. Next.js may prefetch
-    // other pages as their links scroll into view (GET ?_rsc= requests) and
-    // load static assets; those carry no form data. Anything else, such as a
-    // POST, a third-party call or a reload of /contact, would mean the form sent data.
+  test("a valid message is shown with send links, and nothing is sent", async ({ page }) => {
+    // Record every request after the page has loaded, except same-origin
+    // prefetches and static assets, which carry no form data.
     const requests: string[] = [];
     page.on("request", (request) => {
       const url = new URL(request.url());
@@ -225,33 +203,35 @@ test.describe("demonstration enquiry form", () => {
       if (!isPrefetchOrAsset) requests.push(`${request.method()} ${request.url()}`);
     });
 
-    await page.getByLabel(/^Full name/).fill("Test Visitor");
-    await page.getByLabel(/^Email address/).fill("visitor@example.co.za");
-    await page.getByLabel(/^Phone number/).fill("082 123 4567");
-    await page.getByLabel("Residential (home owner)").check();
-    await page.getByLabel(/^Service needed/).selectOption("renovations-and-extensions");
-    await page.getByLabel(/^Project province/).selectOption("Gauteng");
-    await page.getByLabel(/^Indicative budget/).selectOption("500k-2m");
-    await page.getByLabel(/^Preferred start/).selectOption("3-6-months");
-    await page.getByLabel(/^Project details/).fill("A second-storey extension with two bedrooms.");
-    await page.getByRole("checkbox").check();
-    await page.getByRole("button", { name: "Check my enquiry" }).click();
+    await page.getByLabel(/^Your name/).fill("Test Visitor");
+    await page.getByLabel(/What do you need help with/).selectOption("readiness-review");
+    await page.getByLabel(/^Tender reference/).fill("BID-2027-014");
+    await page.getByLabel(/^Closing date/).fill("2027-01-31");
+    await page.getByLabel(/What needs checking/).fill("Please check the BOQ before we submit.");
+    await page.getByRole("button", { name: "Write my message" }).click();
 
-    const status = page.getByRole("status").filter({ hasText: "This was a demonstration" });
-    await expect(status).toBeVisible();
-    await expect(status).toBeFocused();
+    const ready = page.getByRole("region", { name: "Your message is ready" });
+    await expect(ready).toBeVisible();
+    await expect(ready).toBeFocused();
+    await expect(ready.getByLabel("Your message")).toContainText("Closing date: 31 January 2027");
+    const wa = await ready.getByRole("link", { name: /Open in WhatsApp/ }).getAttribute("href");
+    expect(wa).toMatch(new RegExp(`^https://wa\\.me/${facts.whatsappNumber}\\?text=`));
+    const mail = await ready
+      .getByRole("link", { name: /Open in my email app/ })
+      .getAttribute("href");
+    expect(mail).toMatch(new RegExp(`^mailto:${facts.email}\\?`));
     await expect(page).toHaveURL(/\/contact$/);
     expect(requests).toEqual([]);
 
-    await page.getByRole("button", { name: "Start a new enquiry" }).click();
-    await expect(page.getByLabel(/^Full name/)).toBeFocused();
-    await expect(page.getByLabel(/^Full name/)).toHaveValue("");
+    await page.getByRole("button", { name: "Edit my message" }).click();
+    await expect(page.getByLabel(/What needs checking/)).toBeFocused();
+    await expect(page.getByLabel(/^Your name/)).toHaveValue("Test Visitor");
     expect(requests).toEqual([]);
   });
 
   test("nothing is written to browser storage", async ({ page }) => {
-    await page.getByLabel(/^Full name/).fill("Test Visitor");
-    await page.getByRole("button", { name: "Check my enquiry" }).click();
+    await page.getByLabel(/^Your name/).fill("Test Visitor");
+    await page.getByRole("button", { name: "Write my message" }).click();
     const stored = await page.evaluate(() => localStorage.length + sessionStorage.length);
     expect(stored).toBe(0);
     expect(await page.context().cookies()).toEqual([]);

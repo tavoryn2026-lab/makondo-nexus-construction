@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Makondo Nexus Construction design tokens.
+ * Makondo Nexus design tokens.
  *
  * Every brand colour, font and motion value lives here. A rebrand is a change
  * to this block only. Contrast ratios (WCAG 2.2) were checked for each pairing
@@ -88,15 +88,6 @@
 @keyframes fade-in {
   from {
     opacity: 0;
-  }
-}
-
-@keyframes grow-y {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
   }
 }
 
@@ -191,27 +182,7 @@ html:has(dialog[open]) {
     transform-origin: top right;
   }
 
-  /* Lightbox: backdrop fades, image eases up from 96%. */
-  .lightbox[open] .lightbox-content {
-    transition:
-      opacity 200ms var(--ease-out-expo),
-      transform 200ms var(--ease-out-expo);
-
-    @starting-style {
-      opacity: 0;
-      transform: scale(0.96);
-    }
-  }
-
-  .lightbox[open]::backdrop {
-    transition: opacity 200ms ease-out;
-
-    @starting-style {
-      opacity: 0;
-    }
-  }
-
-  /* Form success panel and error summary. */
+  /* Message panel and error summary. */
   .motion-fade-in {
     animation: fade-in 200ms ease-out both;
   }
@@ -222,8 +193,7 @@ html:has(dialog[open]) {
     animation-delay: calc(80ms + var(--item-index, 0) * 30ms);
   }
 
-  /* Scroll reveal and the process timeline line: CSS scroll-driven
-     animations, no JavaScript. */
+  /* Scroll reveal: CSS scroll-driven animations, no JavaScript. */
   @supports (animation-timeline: view()) {
     [data-reveal] {
       animation: reveal linear both;
@@ -245,12 +215,6 @@ html:has(dialog[open]) {
 
     [data-reveal="4"] {
       animation-range: entry 32% entry 100%;
-    }
-
-    .timeline-progress {
-      animation: grow-y linear both;
-      animation-timeline: view();
-      animation-range: entry 60% cover 55%;
     }
   }
 
@@ -276,30 +240,6 @@ html:has(dialog[open]) {
       opacity: 1;
     }
   }
-
-  /* View transitions (React <ViewTransition>): the page itself swaps
-     instantly; only named elements animate (project cards when filtering,
-     and the card image that becomes the case-study cover). */
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
-  }
-
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation-duration: 250ms;
-    animation-timing-function: var(--ease-out-expo);
-  }
-
-  ::view-transition-group(.morph) {
-    animation-duration: 350ms;
-  }
-}
-
-/* The process timeline line rests at full length. */
-.timeline-progress {
-  transform-origin: top;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -313,12 +253,5 @@ html:has(dialog[open]) {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  /* No animated page or filter transitions: changes are instant. */
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
   }
 }

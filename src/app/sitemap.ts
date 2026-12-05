@@ -1,24 +1,22 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 
 /**
- * Only implemented routes belong here: the six main pages and one case study
- * per project. /styleguide is intentionally excluded: it is an internal page
- * marked noindex.
+ * Only implemented, indexable routes belong here. /career-support (a
+ * preview, noindex like on the live site) and /styleguide (internal) are
+ * intentionally left out.
  */
-const routes: { path: string; priority: number }[] = [
+export const sitemapRoutes: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
-  { path: "/about", priority: 0.8 },
-  { path: "/services", priority: 0.9 },
-  { path: "/projects", priority: 0.8 },
-  { path: "/process", priority: 0.7 },
+  { path: "/tender-pricing", priority: 0.9 },
+  { path: "/business-records", priority: 0.8 },
+  { path: "/about", priority: 0.7 },
   { path: "/contact", priority: 0.9 },
-  ...projects.map((project) => ({ path: `/projects/${project.slug}`, priority: 0.6 })),
+  { path: "/privacy", priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map(({ path, priority }) => ({
+  return sitemapRoutes.map(({ path, priority }) => ({
     url: `${site.url}${path === "/" ? "" : path}`,
     changeFrequency: "monthly",
     priority,

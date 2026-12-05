@@ -1,38 +1,47 @@
-import { AudienceSplit } from "@/components/sections/AudienceSplit";
+import { ProcessSteps } from "@/components/process/ProcessSteps";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { FeatureGrid } from "@/components/sections/FeatureGrid";
-import { IntroSplit } from "@/components/sections/IntroSplit";
 import { PageHero } from "@/components/sections/PageHero";
-import { ServicesGrid } from "@/components/sections/ServicesGrid";
-import { ProcessTeaser } from "@/components/process/ProcessTeaser";
-import { FictionalNotice } from "@/components/projects/FictionalNotice";
-import { ProjectCard } from "@/components/projects/ProjectCard";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ServiceLineCards } from "@/components/services/ServiceLineCards";
+import { TierCards } from "@/components/services/TierCards";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { facts } from "@/content/facts";
 import { home } from "@/content/home";
-import { processSteps } from "@/content/process";
-import { featuredProjects, projectsPage } from "@/content/projects";
-import { services } from "@/content/services";
+import { processSteps, serviceLines, tenderTiers } from "@/content/services";
 import { site } from "@/content/site";
 import { buildMetadata } from "@/lib/seo";
+import { Check } from "lucide-react";
 
 export const metadata = buildMetadata({ path: "/" });
 
 /**
- * Organization structured data. It states plainly that the company is
- * fictional and deliberately includes no address, phone, ratings or reviews.
+ * Structured data with only verified facts (src/content/facts.ts): name,
+ * legal name, registered office and published contact details. No ratings,
+ * reviews or opening hours.
  */
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "ProfessionalService",
   name: site.name,
+  legalName: site.legalName,
   url: site.url,
-  description: site.disclaimer,
-  slogan: site.tagline,
+  description: site.description,
+  email: facts.email,
+  telephone: facts.phoneInternational,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "20 Sweet Thorn Crescent, Ngwenya River Estate",
+    addressLocality: "Brits",
+    addressRegion: "North West",
+    postalCode: "0250",
+    addressCountry: "ZA",
+  },
   areaServed: { "@type": "Country", name: "South Africa" },
+  founder: { "@type": "Person", name: facts.director.name, jobTitle: facts.director.role },
 };
 
 export default function HomePage() {
@@ -55,79 +64,109 @@ export default function HomePage() {
             {hero.secondaryCta.label}
           </ButtonLink>
         </div>
-        <p className="mt-8 flex flex-wrap items-center gap-3 text-sm text-steel-400">
-          <Badge variant="fictional" />
-          {site.demoNotice}
-        </p>
+        <dl className="mt-10 grid grid-cols-2 gap-px bg-white/10 sm:grid-cols-4">
+          {home.keyFacts.map((fact) => (
+            <div key={fact.label} className="bg-charcoal-950 p-4">
+              <dt className="text-xs text-steel-400">{fact.label}</dt>
+              <dd className="mt-1 font-display font-semibold text-white">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
       </PageHero>
 
-      <Section tone="white" aria-labelledby="intro-heading">
-        <IntroSplit
-          eyebrow={home.intro.eyebrow}
-          title={home.intro.title}
-          titleId="intro-heading"
-          body={home.intro.body}
-          image={home.intro.image}
-          cta={home.intro.cta}
-        />
-      </Section>
-
-      <Section aria-labelledby="audiences-heading">
-        <h2 id="audiences-heading" className="sr-only">
-          Who we work with
-        </h2>
-        <AudienceSplit panels={home.audiences} />
-      </Section>
-
       <Section tone="white" aria-labelledby="services-heading">
+        <SectionHeading
+          id="services-heading"
+          eyebrow="Services"
+          title="Two services, one way of working"
+          intro={site.description}
+        />
+        <div className="mt-12">
+          <ServiceLineCards lines={serviceLines} />
+        </div>
+      </Section>
+
+      <Section aria-labelledby="tenders-heading">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading id="services-heading" {...home.services} />
-          <ButtonLink href="/services" variant="outline" arrow className="self-start md:self-auto">
-            View all services
+          <SectionHeading id="tenders-heading" {...home.tenders} />
+          <ButtonLink
+            href="/tender-pricing"
+            variant="outline"
+            arrow
+            className="self-start md:self-auto"
+          >
+            Tender pricing in full
           </ButtonLink>
         </div>
         <div className="mt-12">
-          <ServicesGrid services={services} />
+          <TierCards tiers={tenderTiers} />
         </div>
-      </Section>
-
-      <Section aria-labelledby="projects-heading">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading id="projects-heading" {...home.projects} />
-          <ButtonLink href="/projects" variant="outline" arrow className="self-start md:self-auto">
-            View all projects
-          </ButtonLink>
-        </div>
-        <FictionalNotice className="mt-10">{projectsPage.notice}</FictionalNotice>
-        <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredProjects.map((project) => (
-            <li key={project.slug}>
-              <ProjectCard project={project} />
-            </li>
-          ))}
-        </ul>
+        <p className="mt-6 text-sm text-charcoal-600">Prices are in rand. VAT is not charged.</p>
       </Section>
 
       <Section tone="dark" aria-labelledby="process-heading">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading id="process-heading" tone="dark" {...home.process} />
-          <ButtonLink href="/process" variant="secondary" arrow className="self-start md:self-auto">
-            View our process
-          </ButtonLink>
-        </div>
+        <SectionHeading id="process-heading" tone="dark" {...home.process} />
         <div className="mt-12">
-          <ProcessTeaser steps={processSteps} />
+          <ProcessSteps steps={processSteps} />
         </div>
       </Section>
 
-      <Section tone="white" aria-labelledby="principles-heading">
+      <Section tone="white" aria-labelledby="records-heading">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <SectionHeading
+            id="records-heading"
+            eyebrow={home.records.eyebrow}
+            title={home.records.title}
+            intro={home.records.intro}
+            className="lg:col-span-6"
+          />
+          <div className="lg:col-span-6">
+            <ul className="space-y-3">
+              {home.records.points.map((point) => (
+                <li key={point} className="flex gap-3">
+                  <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-orange-700" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <ButtonLink href="/business-records" variant="outline" arrow className="mt-8">
+              Business records in full
+            </ButtonLink>
+          </div>
+        </div>
+      </Section>
+
+      <Section aria-labelledby="director-heading">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <SectionHeading
+            id="director-heading"
+            eyebrow={home.director.eyebrow}
+            title={home.director.title}
+            className="lg:col-span-5"
+          />
+          <div className="space-y-4 text-lead text-charcoal-600 lg:col-span-7">
+            {home.director.body.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <ButtonLink href={home.director.cta.href} variant="outline" arrow className="mt-4">
+              {home.director.cta.label}
+            </ButtonLink>
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="white" aria-labelledby="boundaries-heading">
         <SectionHeading
-          id="principles-heading"
-          eyebrow={home.principles.eyebrow}
-          title={home.principles.title}
-          intro={home.principles.intro}
+          id="boundaries-heading"
+          eyebrow={home.boundaries.eyebrow}
+          title={home.boundaries.title}
+          intro={home.boundaries.intro}
         />
-        <FeatureGrid items={home.principles.items} className="mt-12 border border-concrete-200" />
+        <FeatureGrid items={home.boundaries.items} className="mt-12 border border-concrete-200" />
+        <p className="mt-8 flex flex-wrap items-center gap-3 text-sm text-charcoal-600">
+          <Badge variant="preview" />
+          {site.previewNotice}
+        </p>
       </Section>
 
       <CtaBand content={home.cta} />
