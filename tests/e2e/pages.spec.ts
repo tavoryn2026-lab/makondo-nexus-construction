@@ -194,10 +194,19 @@ test.describe("quick contact bar", () => {
       `tel:${facts.phoneInternational}`,
     );
     // At the very bottom, the last footer link sits above the bar.
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    const backToTop = (await page.getByRole("link", { name: "Back to top" }).boundingBox())!;
-    const barBox = (await bar.boundingBox())!;
-    expect(backToTop.y + backToTop.height).toBeLessThanOrEqual(barBox.y);
+    // "instant": the site uses smooth scrolling, and the boxes are measured
+    // relative to the viewport, so the scroll must have finished.
+    await page.evaluate(() =>
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
+    );
+    const backToTop = page.getByRole("link", { name: "Back to top" });
+    await expect
+      .poll(async () => {
+        const link = (await backToTop.boundingBox())!;
+        const barBox = (await bar.boundingBox())!;
+        return barBox.y - (link.y + link.height);
+      })
+      .toBeGreaterThanOrEqual(0);
   });
 
   test("is hidden on large screens", async ({ page }) => {
