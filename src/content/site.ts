@@ -1,4 +1,8 @@
 import type { SiteConfig } from "@/types/content";
+import { SITE_NO_INDEX } from "@/config/indexing";
+import { resolveSiteUrl } from "@/lib/site-url";
+
+const noIndex = SITE_NO_INDEX;
 
 /**
  * Site-wide content. Makondo Nexus Construction is a fictional company: all
@@ -10,10 +14,15 @@ export const site: SiteConfig = {
   tagline: "Building with precision. Delivering with integrity.",
   description:
     "Makondo Nexus Construction is a fictional South African construction company: a demonstration website for residential and commercial building and civil works.",
-  // Placeholder domain until a real one is chosen. Used for canonical URLs.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // Used for canonical URLs, the sitemap and Open Graph tags. Falls back to
+  // localhost only while the site is noindex.
+  url: resolveSiteUrl({
+    envUrl: process.env.NEXT_PUBLIC_SITE_URL,
+    noIndex,
+    isProduction: process.env.NODE_ENV === "production",
+  }),
   locale: "en-ZA",
-  noIndex: true,
+  noIndex,
   demoNotice: "Demonstration website: Makondo Nexus Construction is a fictional company.",
   disclaimer:
     "Makondo Nexus Construction is a fictional company created for demonstration purposes. All projects, people, contact details and figures on this website are fictional placeholders and do not represent real work, credentials or clients.",

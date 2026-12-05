@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import { analyzeAccessibility } from "./helpers/axe";
 import { expect, test, type Page } from "@playwright/test";
 
 /**
@@ -11,7 +11,7 @@ import { expect, test, type Page } from "@playwright/test";
 const wcag = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 async function expectNoAxeViolations(page: Page) {
-  const results = await new AxeBuilder({ page }).withTags(wcag).analyze();
+  const results = await analyzeAccessibility(page, wcag);
   expect(results.violations).toEqual([]);
 }
 

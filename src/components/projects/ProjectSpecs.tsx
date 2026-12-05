@@ -2,7 +2,7 @@ import { Calendar, MapPin, Ruler, Wallet } from "lucide-react";
 import Link from "next/link";
 import { sectorLabels } from "@/content/projects";
 import { getService } from "@/content/services";
-import { formatZAR } from "@/lib/format";
+import { formatNumber, formatZAR } from "@/lib/format";
 import type { Project } from "@/types/content";
 
 /** Key facts for a case study. Every figure is fictional and says so. */
@@ -11,7 +11,7 @@ export function ProjectSpecs({ project }: { project: Project }) {
   const rows = [
     { icon: MapPin, label: "Location", value: `${location.town}, ${location.province}` },
     ...(specs.areaM2
-      ? [{ icon: Ruler, label: "Area", value: `${specs.areaM2.toLocaleString("en-ZA")} m²` }]
+      ? [{ icon: Ruler, label: "Area", value: `${formatNumber(specs.areaM2)} m²` }]
       : []),
     { icon: Wallet, label: "Indicative budget", value: formatZAR(specs.budgetZAR) },
     {

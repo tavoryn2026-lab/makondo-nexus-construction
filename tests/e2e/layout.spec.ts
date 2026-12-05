@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import { analyzeAccessibility } from "./helpers/axe";
 import { expect, test } from "@playwright/test";
 
 const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -41,7 +41,7 @@ test.describe("site shell", () => {
     expect(response?.status()).toBe(404);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("isn’t on the plans");
     await expect(page.getByRole("main").getByRole("link", { name: "Back to home" })).toBeVisible();
-    const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
+    const results = await analyzeAccessibility(page, AXE_TAGS);
     expect(results.violations).toEqual([]);
   });
 });
@@ -118,7 +118,7 @@ test.describe("mobile menu", () => {
     const dialog = page.getByRole("dialog", { name: "Site menu" });
     await expect(dialog).toBeVisible();
     await page.waitForTimeout(400); // let the entry transition finish before measuring contrast
-    const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
+    const results = await analyzeAccessibility(page, AXE_TAGS);
     expect(results.violations).toEqual([]);
 
     await dialog.getByRole("link", { name: /Home/ }).click();
@@ -130,7 +130,7 @@ test.describe("mobile menu", () => {
 test.describe("responsive layout", () => {
   test.skip(({ isMobile }) => isMobile, "Viewport sizes set explicitly");
 
-  for (const width of [360, 768, 1024, 1440]) {
+  for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
     test(`no horizontal scroll and correct navigation at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       for (const route of [

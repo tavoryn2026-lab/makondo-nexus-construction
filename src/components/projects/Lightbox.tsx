@@ -59,8 +59,11 @@ export function Lightbox({ images }: { images: ImageAsset[] }) {
         triggerRef.current?.focus();
       }}
       onClick={(event) => {
-        // A click on the backdrop (the dialog itself, outside the content) closes it.
-        if (event.target === event.currentTarget) close();
+        // A click on the backdrop closes the viewer: the dialog itself, or the
+        // empty space around the image (elements marked data-backdrop). Clicks
+        // on the image, caption and buttons do not.
+        const target = event.target as HTMLElement;
+        if (target === event.currentTarget || target.hasAttribute("data-backdrop")) close();
       }}
       onKeyDown={(event) => {
         if (count < 2) return;
@@ -75,8 +78,8 @@ export function Lightbox({ images }: { images: ImageAsset[] }) {
       className="lightbox m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 text-white backdrop:bg-charcoal-950/95"
     >
       {image ? (
-        <div className="lightbox-content flex h-full flex-col px-4 py-4 sm:px-8">
-          <div className="flex items-center justify-between gap-4">
+        <div data-backdrop="" className="lightbox-content flex h-full flex-col px-4 py-4 sm:px-8">
+          <div data-backdrop="" className="flex items-center justify-between gap-4">
             <p
               aria-live="polite"
               className="font-mono text-xs tracking-widest text-steel-300 uppercase"
@@ -94,10 +97,8 @@ export function Lightbox({ images }: { images: ImageAsset[] }) {
             </button>
           </div>
           <figure
+            data-backdrop=""
             className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 py-4"
-            onClick={(event) => {
-              if (event.target === event.currentTarget) close();
-            }}
           >
             <Image
               key={image.src}
@@ -113,7 +114,7 @@ export function Lightbox({ images }: { images: ImageAsset[] }) {
             </figcaption>
           </figure>
           {count > 1 ? (
-            <div className="flex items-center justify-center gap-4">
+            <div data-backdrop="" className="flex items-center justify-center gap-4">
               <button
                 type="button"
                 onClick={() => step(-1)}

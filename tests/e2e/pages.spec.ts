@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import { analyzeAccessibility } from "./helpers/axe";
 import { expect, test, type Page } from "@playwright/test";
 import { projects } from "../../src/content/projects";
 import { services } from "../../src/content/services";
@@ -174,9 +174,25 @@ test.describe("demonstration enquiry form", () => {
     // Summary links move focus to the field.
     await summary.getByRole("link", { name: /Select the province/ }).click();
     await expect(page.getByLabel(/^Project province/)).toBeFocused();
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-      .analyze();
+  });
+
+  // Kept apart from the test above, and without a focus assertion: in
+  // Firefox, running axe straight after Playwright's toBeFocused() on the
+  // focused select crashes the browser tab (narrowed down in CI; see
+  // docs/QA-REPORT.md). The page state is the same, and focus is asserted in
+  // the test above.
+  test("the error state has no detectable WCAG 2.2 AA violations", async ({ page }) => {
+    await page.getByRole("button", { name: "Check my enquiry" }).click();
+    const summary = page.getByRole("main").getByRole("alert");
+    await expect(summary).toContainText("There are 9 problems with your enquiry");
+    await summary.getByRole("link", { name: /Select the province/ }).click();
+    const results = await analyzeAccessibility(page, [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa",
+    ]);
     expect(results.violations).toEqual([]);
   });
 

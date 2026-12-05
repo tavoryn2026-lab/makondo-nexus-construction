@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import { analyzeAccessibility, settleAnimations } from "./helpers/axe";
 import { expect, test, type Page } from "@playwright/test";
 import { projects } from "../../src/content/projects";
 
@@ -198,7 +198,13 @@ test.describe("filter interaction", () => {
 
 test.describe("layout stability", () => {
   for (const route of routes) {
-    test(`${route} has no layout shift while loading and scrolling`, async ({ page }) => {
+    test(`${route} has no layout shift while loading and scrolling`, async ({
+      page,
+      browserName,
+    }) => {
+      // Only Chromium has the Layout Instability API. Elsewhere the observer
+      // records nothing, so the test would pass without measuring anything.
+      test.skip(browserName !== "chromium", "Layout Instability API is Chromium-only");
       await page.addInitScript(() => {
         (window as unknown as { __cls: number }).__cls = 0;
         new PerformanceObserver((list) => {
@@ -258,7 +264,7 @@ test.describe("gallery lightbox", () => {
     await expect(dialog.getByText("Image 2 of 2")).toBeVisible();
     await expect(dialog.getByRole("img")).toHaveAttribute("alt", projects[2].gallery[0].alt);
 
-    const results = await new AxeBuilder({ page }).withTags(wcag).analyze();
+    const results = await analyzeAccessibility(page, wcag);
     expect(results.violations).toEqual([]);
 
     await page.keyboard.press("Escape");
@@ -274,6 +280,9 @@ test.describe("gallery lightbox", () => {
     await page.keyboard.press("Enter");
     const dialog = page.getByRole("dialog", { name: "Image viewer" });
     await expect(dialog.getByText("Image 2 of 2")).toBeVisible();
+    // Click the empty margin beside the image once the opening transition has
+    // finished, so the layout is the resting one in every browser.
+    await settleAnimations(page);
     await page.mouse.click(5, 300);
     await expect(dialog).toBeHidden();
     await expect(galleryLink).toBeFocused();

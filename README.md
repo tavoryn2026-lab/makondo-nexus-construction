@@ -29,16 +29,35 @@ pnpm dev          # http://localhost:3000
 
 ## Scripts
 
-| Command                             | What it does                                                                                                                          |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`                          | Development server                                                                                                                    |
-| `pnpm build` / `pnpm start`         | Production build and server                                                                                                           |
-| `pnpm lint`                         | ESLint                                                                                                                                |
-| `pnpm typecheck`                    | TypeScript check                                                                                                                      |
-| `pnpm format` / `pnpm format:check` | Prettier                                                                                                                              |
-| `pnpm test:e2e`                     | Playwright smoke and accessibility tests (run `pnpm build` first; install browsers once with `pnpm exec playwright install chromium`) |
-| `pnpm test:unit`                    | Fast unit tests for form validation (no browser or server needed)                                                                     |
-| `pnpm check`                        | Lint, type check, format check, unit tests and build                                                                                  |
+| Command                             | What it does                                                                                                                      |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                          | Development server                                                                                                                |
+| `pnpm build` / `pnpm start`         | Production build and server                                                                                                       |
+| `pnpm lint`                         | ESLint                                                                                                                            |
+| `pnpm typecheck`                    | TypeScript check                                                                                                                  |
+| `pnpm format` / `pnpm format:check` | Prettier                                                                                                                          |
+| `pnpm test:e2e`                     | Playwright browser tests in Chromium (run `pnpm build` first; install browsers once with `pnpm exec playwright install chromium`) |
+| `pnpm test:unit`                    | Fast unit tests for form validation (no browser or server needed)                                                                 |
+| `pnpm check`                        | Lint, type check, format check, unit tests and build                                                                              |
+
+## Configuration and safeguards
+
+- **Indexing.** The site is a demonstration and stays out of search engines:
+  `SITE_NO_INDEX` in `src/config/indexing.ts` drives the robots meta tag,
+  `robots.txt` and the `X-Robots-Tag` header. A unit test fails if it is
+  turned off.
+- **`NEXT_PUBLIC_SITE_URL`** (optional) is the public address used for
+  canonical links, the sitemap and share tags. Without it the site uses
+  `http://localhost:3000`, which is only allowed while the site is noindex:
+  an indexable production build without an https address stops with an error.
+- **Security headers** (Content-Security-Policy and others) are defined in
+  `src/config/security-headers.ts` and applied in `next.config.ts`.
+- **Other browsers.** `E2E_BROWSERS=chromium,firefox,webkit pnpm test:e2e`
+  runs the suite in more engines (install them first with
+  `pnpm exec playwright install firefox webkit`). CI runs each engine on every
+  pull request (`.github/workflows/ci.yml`).
+- **Quality report.** [docs/QA-REPORT.md](docs/QA-REPORT.md) records the
+  Phase 7 audit: Lighthouse, browsers, accessibility, security and privacy.
 
 ## Project structure
 
