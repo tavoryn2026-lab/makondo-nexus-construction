@@ -94,6 +94,16 @@
   }
 }
 
+/* Blueprint scene: the frame and crane draw themselves once on load. */
+@keyframes scene-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -143,6 +153,78 @@
   background-size: 48px 48px;
 }
 
+/*
+ * Nexus glow: the blueprint grid plus soft blue and green light, for dark
+ * bands and heroes. Purely decorative; text contrast is checked against
+ * charcoal-950, and the glow only lightens areas away from the text.
+ */
+@utility nexus-glow {
+  background-image:
+    radial-gradient(56rem 28rem at 88% 0%, rgb(59 130 224 / 0.22), transparent 65%),
+    radial-gradient(44rem 26rem at 0% 100%, rgb(61 187 126 / 0.13), transparent 65%),
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    48px 48px,
+    48px 48px;
+}
+
+/* Blue-to-green text, from the logo. Both ends are at least 6.9:1 on charcoal-950. */
+@utility text-gradient-nexus {
+  background-image: linear-gradient(90deg, var(--color-blue-400), var(--color-green-400));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  @media (forced-colors: active) {
+    color: CanvasText;
+    background-image: none;
+  }
+}
+
+/* Construction-site stripe in the logo green, used as a thin edge marker. */
+@utility hazard-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-green-500) 0 12px,
+    var(--color-charcoal-950) 12px 24px
+  );
+}
+
+/* Faint blueprint grid for light sections. */
+@utility blueprint-light {
+  background-image:
+    linear-gradient(to right, rgb(26 79 158 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(26 79 158 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* A blue-to-green hairline. */
+@utility beam {
+  background-image: linear-gradient(90deg, var(--color-blue-500), var(--color-green-500));
+}
+
+/*
+ * Card beam: a blue-to-green line that draws across the top of a card on
+ * hover or keyboard focus. The card needs position: relative.
+ */
+.card-beam::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background-image: linear-gradient(90deg, var(--color-blue-500), var(--color-green-500));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 400ms var(--ease-out-expo);
+  pointer-events: none;
+}
+.card-beam:hover::before,
+.card-beam:focus-within::before {
+  transform: scaleX(1);
+}
+
 /* Lock page scroll while the mobile menu (a modal dialog) is open. */
 html:has(dialog[open]) {
   overflow: hidden;
@@ -189,6 +271,11 @@ html:has(dialog[open]) {
   [data-enter="corner"] {
     animation: draw-corner 500ms var(--ease-out-expo) 200ms both;
     transform-origin: top right;
+  }
+
+  .scene-draw path {
+    stroke-dasharray: 1;
+    animation: scene-draw 2400ms var(--ease-out-expo) 150ms both;
   }
 
   /* Message panel and error summary. */

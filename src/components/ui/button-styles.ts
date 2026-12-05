@@ -16,7 +16,7 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-green-500 text-charcoal-950 hover:bg-green-400 focus-visible:bg-green-400 active:bg-green-600 shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.18)]",
+    "bg-green-500 text-charcoal-950 hover:bg-green-400 focus-visible:bg-green-400 active:bg-green-600 shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.18)] hover:shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.18),0_0_36px_-6px_rgb(61_187_126/0.65)] focus-visible:shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.18),0_0_36px_-6px_rgb(61_187_126/0.65)]",
   secondary:
     "border border-white/40 text-white hover:border-white hover:bg-white hover:text-charcoal-950 focus-visible:border-white focus-visible:bg-white focus-visible:text-charcoal-950",
   outline:

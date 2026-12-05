@@ -220,12 +220,26 @@ test.describe("quick contact bar", () => {
 });
 
 test.describe("pages without owner-supplied media", () => {
-  test("the home hero shows a labelled illustration, not a photo", async ({ page }) => {
+  test("heroes use the coded blueprint scene, hidden from assistive technology", async ({
+    page,
+  }) => {
+    for (const route of ["/", "/tender-pricing", "/about"]) {
+      await page.goto(route);
+      const hero = page.locator("main section").first();
+      await expect(hero.locator("img"), route).toHaveCount(0);
+      const scenes = hero.locator("svg.scene");
+      expect(await scenes.count(), route).toBeGreaterThan(0);
+      for (const scene of await scenes.all()) {
+        await expect(scene).toHaveAttribute("aria-hidden", "true");
+      }
+    }
+  });
+
+  test("the home stats band shows only verified figures", async ({ page }) => {
     await page.goto("/");
-    const hero = page.locator("main section").first();
-    await expect(hero.locator("img")).toHaveCount(0);
-    await expect(hero.getByText("Illustration", { exact: true })).toBeVisible();
-    await expect(hero.getByText("R 10 200")).toBeVisible();
+    const band = page.getByRole("region", { name: "Key facts" });
+    await expect(band).toContainText("R 750");
+    await expect(band).toContainText(String(facts.businessRecords.targetBusinessDays));
   });
 
   test("the About page shows a verified profile card and no placeholder", async ({ page }) => {

@@ -28,7 +28,7 @@ date (body text needs at least 4.5:1). Fonts are loaded in `src/app/layout.tsx`.
 
 All photographs are listed in one registry, `src/content/images.ts`. It is
 currently empty: the site uses no stock or invented photography. The home hero
-is a coded illustration (`src/components/services/BoqSheetVisual.tsx`) and the
+is a coded blueprint scene (`src/components/brand/ConstructionScene.tsx`) and the
 About page shows a typographic profile card
 (`src/components/sections/DirectorCard.tsx`), both built from verified text.
 

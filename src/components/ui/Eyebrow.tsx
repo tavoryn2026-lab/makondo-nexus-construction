@@ -16,7 +16,7 @@ export function Eyebrow({ tone = "light", className, children, ...props }: Eyebr
       )}
       {...props}
     >
-      <span aria-hidden="true" className="h-px w-8 bg-current" />
+      <span aria-hidden="true" className="h-0.5 w-8 bg-linear-to-r from-current to-green-500" />
       {children}
     </p>
   );
