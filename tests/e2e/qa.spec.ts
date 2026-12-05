@@ -360,7 +360,7 @@ test.describe("WCAG 2.2 non-text contrast (1.4.11)", () => {
 test.describe("console", () => {
   test("no page logs an error or a hydration warning", async ({ page }) => {
     const messages: string[] = [];
-    // WebKit logs an "access control checks" error when a navigation cancels
+    // WebKit reports an "access control checks" error when a navigation cancels
     // one of Next.js's own background route prefetches (`?_rsc=` on this
     // origin). Nothing failed on the page, so only that exact message is
     // ignored; every other error still fails the test.
@@ -372,7 +372,11 @@ test.describe("console", () => {
         messages.push(`${page.url()}: ${message.text().slice(0, 200)}`);
       }
     });
-    page.on("pageerror", (error) => messages.push(`${page.url()}: ${error.message}`));
+    // WebKit can also raise the same cancelled prefetch as a page error.
+    page.on("pageerror", (error) => {
+      if (cancelledPrefetch.test(error.message)) return;
+      messages.push(`${page.url()}: ${error.message}`);
+    });
     for (const route of routes) {
       await page.goto(route);
       await page.waitForLoadState("networkidle");
