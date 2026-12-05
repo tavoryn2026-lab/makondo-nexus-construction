@@ -355,3 +355,24 @@ test.describe("WCAG 2.2 non-text contrast (1.4.11)", () => {
     for (const { name, ratio } of ratios) expect(ratio, String(name)).toBeGreaterThanOrEqual(3);
   });
 });
+
+test.describe("console", () => {
+  test("no page logs an error or a hydration warning", async ({ page }) => {
+    const messages: string[] = [];
+    page.on("console", (message) => {
+      if (message.type() === "error" || /hydrat/i.test(message.text())) {
+        messages.push(`${page.url()}: ${message.text().slice(0, 200)}`);
+      }
+    });
+    page.on("pageerror", (error) => messages.push(`${page.url()}: ${error.message}`));
+    for (const route of routes) {
+      await page.goto(route);
+      await page.waitForLoadState("networkidle");
+    }
+    // The form's character counter renders on the server and in the browser.
+    await page.goto("/contact");
+    await page.getByLabel(/^Project details/).fill("x".repeat(1850));
+    await expect(page.getByText("1 850 of 2 000 characters")).toBeVisible();
+    expect(messages).toEqual([]);
+  });
+});

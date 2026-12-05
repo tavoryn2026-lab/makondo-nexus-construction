@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import { analyzeAccessibility } from "./helpers/axe";
 import { expect, test, type Page } from "@playwright/test";
 import { projects } from "../../src/content/projects";
 import { services } from "../../src/content/services";
@@ -174,9 +174,13 @@ test.describe("demonstration enquiry form", () => {
     // Summary links move focus to the field.
     await summary.getByRole("link", { name: /Select the province/ }).click();
     await expect(page.getByLabel(/^Project province/)).toBeFocused();
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-      .analyze();
+    const results = await analyzeAccessibility(page, [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa",
+    ]);
     expect(results.violations).toEqual([]);
   });
 

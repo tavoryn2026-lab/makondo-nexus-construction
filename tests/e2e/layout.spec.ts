@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import { analyzeAccessibility } from "./helpers/axe";
 import { expect, test } from "@playwright/test";
 
 const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -41,7 +41,7 @@ test.describe("site shell", () => {
     expect(response?.status()).toBe(404);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("isn’t on the plans");
     await expect(page.getByRole("main").getByRole("link", { name: "Back to home" })).toBeVisible();
-    const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
+    const results = await analyzeAccessibility(page, AXE_TAGS);
     expect(results.violations).toEqual([]);
   });
 });
@@ -118,7 +118,7 @@ test.describe("mobile menu", () => {
     const dialog = page.getByRole("dialog", { name: "Site menu" });
     await expect(dialog).toBeVisible();
     await page.waitForTimeout(400); // let the entry transition finish before measuring contrast
-    const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
+    const results = await analyzeAccessibility(page, AXE_TAGS);
     expect(results.violations).toEqual([]);
 
     await dialog.getByRole("link", { name: /Home/ }).click();

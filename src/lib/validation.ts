@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { budgetBands, clientTypes, provinces, timelines } from "@/content/forms";
 import { services } from "@/content/services";
+import { formatNumber } from "@/lib/format";
 
 // Zod 4 probes for eval support with `new Function` to speed up parsing.
 // The site's Content-Security-Policy forbids eval, so the probe would be
@@ -82,7 +83,7 @@ export const enquirySchema = z.object({
     .min(20, "Tell us a little more about your project (at least 20 characters)")
     .max(
       enquiryLimits.message,
-      `Project details must be ${enquiryLimits.message.toLocaleString("en-ZA")} characters or fewer`,
+      `Project details must be ${formatNumber(enquiryLimits.message)} characters or fewer`,
     ),
   consent: z.literal("yes", { error: "Confirm that you understand this is a demonstration form" }),
 });

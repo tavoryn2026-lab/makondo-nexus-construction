@@ -2,27 +2,31 @@ import type { BudgetBand } from "@/types/content";
 
 const LOCALE = "en-ZA";
 
-const zarFormatter = new Intl.NumberFormat(LOCALE, {
-  style: "currency",
-  currency: "ZAR",
-  maximumFractionDigits: 0,
-  minimumFractionDigits: 0,
-});
+/**
+ * Group a whole number in South African style with non-breaking spaces,
+ * e.g. 2000 → "2 000". Done by hand rather than with Intl, because browsers
+ * ship different locale data: WebKit formats en-ZA numbers differently from
+ * Chromium, Firefox and Node, which would change text after hydration.
+ */
+export function formatNumber(value: number): string {
+  return String(Math.trunc(value)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+}
 
 /**
  * Format a whole-rand amount in South African style, e.g. 2500000 → "R 2 500 000".
- * Intl emits non-breaking spaces, so the amount never wraps across lines.
+ * Non-breaking spaces keep the amount on one line. Gives the same text as
+ * Intl's en-ZA currency format in Node, but identically in every browser.
  */
 export function formatZAR(amount: number): string {
-  return zarFormatter.format(amount);
+  return `R\u00a0${formatNumber(Math.round(amount))}`;
 }
 
 /** Short form for large figures, e.g. 12400000 → "R12,4 million". */
 export function formatZARCompact(amount: number): string {
   if (amount >= 1_000_000) {
-    const millions = amount / 1_000_000;
-    const text = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 }).format(millions);
-    return `R${text} million`;
+    // One decimal place at most, with a decimal comma: 12400000 → "12,4".
+    const millions = Math.round(amount / 100_000) / 10;
+    return `R${String(millions).replace(".", ",")} million`;
   }
   return formatZAR(amount);
 }

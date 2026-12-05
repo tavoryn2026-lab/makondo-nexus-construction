@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import { analyzeAccessibility } from "./helpers/axe";
 import { expect, test, type Page } from "@playwright/test";
 import { projects } from "../../src/content/projects";
 
@@ -258,7 +258,7 @@ test.describe("gallery lightbox", () => {
     await expect(dialog.getByText("Image 2 of 2")).toBeVisible();
     await expect(dialog.getByRole("img")).toHaveAttribute("alt", projects[2].gallery[0].alt);
 
-    const results = await new AxeBuilder({ page }).withTags(wcag).analyze();
+    const results = await analyzeAccessibility(page, wcag);
     expect(results.violations).toEqual([]);
 
     await page.keyboard.press("Escape");

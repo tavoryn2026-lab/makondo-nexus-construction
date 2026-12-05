@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { Button } from "@/components/ui/Button";
 import { budgetBands, clientTypes, provinces, timelines } from "@/content/forms";
 import { cn } from "@/lib/cn";
-import { formatBudgetBand } from "@/lib/format";
+import { formatBudgetBand, formatNumber } from "@/lib/format";
 import {
   enquiryFields,
   enquiryLimits,
@@ -395,7 +395,6 @@ function invalidProps(field: EnquiryField, errors: EnquiryErrors, hasHint = fals
 function CharacterCount({ length, limit }: { length: number; limit: number }) {
   const remaining = limit - length;
   const nearLimit = remaining <= limit / 10;
-  const format = (value: number) => value.toLocaleString("en-ZA");
   return (
     <>
       <p
@@ -405,10 +404,10 @@ function CharacterCount({ length, limit }: { length: number; limit: number }) {
           nearLimit ? "font-medium text-red-700" : "text-charcoal-600",
         )}
       >
-        {format(length)} of {format(limit)} characters
+        {formatNumber(length)} of {formatNumber(limit)} characters
       </p>
       <p aria-live="polite" className="sr-only">
-        {nearLimit ? `You have ${format(remaining)} characters remaining` : ""}
+        {nearLimit ? `You have ${formatNumber(remaining)} characters remaining` : ""}
       </p>
     </>
   );
