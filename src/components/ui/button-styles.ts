@@ -5,7 +5,7 @@ export type ButtonSize = "md" | "lg";
 
 /**
  * Shared button styles so <Button> and <ButtonLink> look identical.
- * - primary: orange with charcoal text (5.7:1). Never white text on orange.
+ * - primary: green with charcoal text (7.1:1). Never white text on green.
  * - secondary: white outline, for dark backgrounds.
  * - outline: charcoal outline, for light backgrounds.
  * - ghost: text only, for low-emphasis actions.
@@ -16,13 +16,13 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-orange-500 text-charcoal-950 hover:bg-orange-400 focus-visible:bg-orange-400 active:bg-orange-600 shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.18)]",
+    "bg-green-500 text-charcoal-950 hover:bg-green-400 focus-visible:bg-green-400 active:bg-green-600 shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.18)]",
   secondary:
     "border border-white/40 text-white hover:border-white hover:bg-white hover:text-charcoal-950 focus-visible:border-white focus-visible:bg-white focus-visible:text-charcoal-950",
   outline:
     "border border-charcoal-950/30 text-charcoal-950 hover:border-charcoal-950 hover:bg-charcoal-950 hover:text-white focus-visible:border-charcoal-950 focus-visible:bg-charcoal-950 focus-visible:text-white",
   ghost:
-    "px-0! text-current underline-offset-4 hover:text-orange-700 hover:underline focus-visible:text-orange-700 focus-visible:underline",
+    "px-0! text-current underline-offset-4 hover:text-blue-700 hover:underline focus-visible:text-blue-700 focus-visible:underline",
 };
 
 const sizes: Record<ButtonSize, string> = {

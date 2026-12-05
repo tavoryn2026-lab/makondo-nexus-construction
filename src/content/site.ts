@@ -33,7 +33,7 @@ export const site: SiteConfig = {
   noIndex,
   liveSiteUrl: facts.sourceUrl,
   previewNotice: "Redesign preview. The current Makondo Nexus website is makondonexus.co.za.",
-  disclaimer: `This is a redesign preview of the Makondo Nexus website, built from information the company publishes at makondonexus.co.za (read on ${facts.readOn}). Placeholder images are labelled. Confirm current fees and details with Makondo Nexus before relying on them.`,
+  disclaimer: `This is a redesign preview of the Makondo Nexus website, built from information the company publishes at makondonexus.co.za (read on ${facts.readOn}). Confirm current fees and details with Makondo Nexus before relying on them.`,
   nav: [
     { label: "Home", href: "/" },
     { label: "Tender pricing", href: "/tender-pricing" },

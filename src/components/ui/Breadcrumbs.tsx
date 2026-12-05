@@ -32,7 +32,7 @@ export function Breadcrumbs({
             {item.href ? (
               <Link
                 href={item.href}
-                className="inline-flex min-h-8 items-center underline-offset-4 transition-colors duration-200 hover:text-orange-500 hover:underline focus-visible:text-orange-500 focus-visible:underline"
+                className="inline-flex min-h-8 items-center underline-offset-4 transition-colors duration-200 hover:text-blue-400 hover:underline focus-visible:text-blue-400 focus-visible:underline"
               >
                 {item.label}
               </Link>

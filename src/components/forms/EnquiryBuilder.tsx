@@ -125,11 +125,11 @@ export function EnquiryBuilder({
       </h2>
       <p className="mt-3 text-charcoal-600">{intro}</p>
       <p className="mt-6 flex gap-3 border border-dashed border-steel-500 bg-concrete-50 p-4 text-sm">
-        <ShieldCheck aria-hidden="true" className="size-5 shrink-0 text-orange-700" />
+        <ShieldCheck aria-hidden="true" className="size-5 shrink-0 text-blue-700" />
         <span>{privacyNote}</span>
       </p>
       <noscript>
-        <p className="mt-4 border-l-4 border-orange-500 bg-concrete-50 p-4 text-sm">
+        <p className="mt-4 border-l-4 border-green-500 bg-concrete-50 p-4 text-sm">
           The message helper needs JavaScript. Please use the WhatsApp, phone or email links on this
           page instead.
         </p>
@@ -141,7 +141,7 @@ export function EnquiryBuilder({
           tabIndex={-1}
           role="region"
           aria-labelledby="enquiry-ready-title"
-          className="motion-fade-in mt-8 border border-l-4 border-concrete-200 border-l-orange-500 p-6 sm:p-8"
+          className="motion-fade-in mt-8 border border-l-4 border-concrete-200 border-l-green-500 p-6 sm:p-8"
         >
           <h3 id="enquiry-ready-title" className="text-h3 font-semibold">
             {readyTitle}

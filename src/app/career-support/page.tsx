@@ -20,7 +20,7 @@ export default function CareerSupportPage() {
   return (
     <main id="main">
       <PageHero {...content.hero}>
-        <Badge variant="placeholder">Not open for orders</Badge>
+        <Badge variant="preview">Not open for orders</Badge>
       </PageHero>
       <Section tone="white" aria-labelledby="status-heading">
         <div className="grid gap-10 lg:grid-cols-2">
@@ -37,12 +37,12 @@ export default function CareerSupportPage() {
               Ask a question
             </ButtonLink>
           </div>
-          <div className="border-l-4 border-orange-500 bg-charcoal-950 p-6 text-white sm:p-8">
+          <div className="border-l-4 border-green-500 bg-charcoal-950 p-6 text-white sm:p-8">
             <h2 className="text-h3 font-semibold">{content.boundaries.title}</h2>
             <ul className="mt-5 space-y-2 text-sm text-steel-300">
               {content.boundaries.items.map((item) => (
                 <li key={item} className="flex gap-3">
-                  <X aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-orange-500" />
+                  <X aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-blue-400" />
                   {item}
                 </li>
               ))}

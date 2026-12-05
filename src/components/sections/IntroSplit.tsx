@@ -49,7 +49,7 @@ export function IntroSplit({
       <Reveal className={cn("relative lg:col-span-6", reverse && "lg:order-1")}>
         <div
           aria-hidden="true"
-          className="absolute -bottom-3 -left-3 h-24 w-24 border-b-4 border-l-4 border-orange-500 sm:-bottom-4 sm:-left-4"
+          className="absolute -bottom-3 -left-3 h-24 w-24 border-b-4 border-l-4 border-green-500 sm:-bottom-4 sm:-left-4"
         />
         <Image
           src={image.src}

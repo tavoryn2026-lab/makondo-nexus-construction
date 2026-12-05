@@ -174,11 +174,14 @@ export interface AboutContent {
     eyebrow: string;
     name: string;
     role: string;
+    /** Site roles held before founding Makondo Nexus, for the profile card. */
+    siteRoles: readonly string[];
     title: string;
     body: string[];
     education: { title: string; detail: string }[];
     note: string;
-    photo: ImageAsset;
+    /** Optional until the company supplies a photo and permission to use it. */
+    photo?: ImageAsset;
   };
   company: { eyebrow: string; title: string; items: Principle[] };
   howWeWork: { eyebrow: string; title: string; items: Principle[] };

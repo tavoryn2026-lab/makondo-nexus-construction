@@ -2,7 +2,9 @@ import { ProcessSteps } from "@/components/process/ProcessSteps";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { FeatureGrid } from "@/components/sections/FeatureGrid";
 import { PageHero } from "@/components/sections/PageHero";
+import { BoqSheetVisual } from "@/components/services/BoqSheetVisual";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { BoqLineCheck } from "@/components/services/BoqLineCheck";
 import { ServiceLineCards } from "@/components/services/ServiceLineCards";
 import { TierCards } from "@/components/services/TierCards";
 import { Badge } from "@/components/ui/Badge";
@@ -13,6 +15,7 @@ import { facts } from "@/content/facts";
 import { home } from "@/content/home";
 import { processSteps, serviceLines, tenderTiers } from "@/content/services";
 import { site } from "@/content/site";
+import { tenderPricing } from "@/content/tender-pricing";
 import { buildMetadata } from "@/lib/seo";
 import { Check } from "lucide-react";
 
@@ -53,7 +56,7 @@ export default function HomePage() {
         eyebrow={hero.eyebrow}
         title={hero.title}
         intro={hero.intro}
-        image={hero.image}
+        visual={<BoqSheetVisual />}
         size="large"
       >
         <div className="flex flex-wrap gap-4">
@@ -104,6 +107,21 @@ export default function HomePage() {
         <p className="mt-6 text-sm text-charcoal-600">Prices are in rand. VAT is not charged.</p>
       </Section>
 
+      <Section tone="white" aria-labelledby="boq-heading">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <SectionHeading
+            id="boq-heading"
+            eyebrow={tenderPricing.example.eyebrow}
+            title={tenderPricing.example.title}
+            intro={tenderPricing.example.intro}
+            className="lg:col-span-5"
+          />
+          <div className="min-w-0 lg:col-span-7">
+            <BoqLineCheck {...tenderPricing.example} />
+          </div>
+        </div>
+      </Section>
+
       <Section tone="dark" aria-labelledby="process-heading">
         <SectionHeading id="process-heading" tone="dark" {...home.process} />
         <div className="mt-12">
@@ -124,7 +142,7 @@ export default function HomePage() {
             <ul className="space-y-3">
               {home.records.points.map((point) => (
                 <li key={point} className="flex gap-3">
-                  <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-orange-700" />
+                  <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-blue-700" />
                   {point}
                 </li>
               ))}

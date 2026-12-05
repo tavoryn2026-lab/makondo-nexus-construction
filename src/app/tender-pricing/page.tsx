@@ -1,7 +1,7 @@
 import { ProcessSteps } from "@/components/process/ProcessSteps";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
-import { BoqExample } from "@/components/services/BoqExample";
+import { BoqLineCheck } from "@/components/services/BoqLineCheck";
 import { TierCards } from "@/components/services/TierCards";
 import { Accordion } from "@/components/ui/Accordion";
 import { Section } from "@/components/ui/Section";
@@ -16,6 +16,7 @@ export const metadata = buildMetadata({
   description:
     "Written tender reviews and pricing workbooks for South African construction SMMEs. Published starting fees and a practical scope.",
   path: "/tender-pricing",
+  shareImage: { label: "Tender pricing", title: content.hero.title },
 });
 
 export default function TenderPricingPage() {
@@ -48,7 +49,7 @@ export default function TenderPricingPage() {
           <ul className="grid gap-px self-start border border-concrete-200 bg-concrete-200 sm:grid-cols-2 lg:col-span-7">
             {content.inputs.items.map((item) => (
               <li key={item} className="flex items-center gap-3 bg-white p-4">
-                <FileText aria-hidden="true" className="size-5 shrink-0 text-orange-700" />
+                <FileText aria-hidden="true" className="size-5 shrink-0 text-blue-700" />
                 {item}
               </li>
             ))}
@@ -66,7 +67,7 @@ export default function TenderPricingPage() {
             className="lg:col-span-5"
           />
           <div className="min-w-0 lg:col-span-7">
-            <BoqExample {...content.example} />
+            <BoqLineCheck {...content.example} />
           </div>
         </div>
       </Section>
@@ -97,7 +98,7 @@ export default function TenderPricingPage() {
             <ul className="mt-4 space-y-2 text-sm text-charcoal-600">
               {content.boundaries.items.map((item) => (
                 <li key={item} className="flex gap-3">
-                  <X aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-orange-700" />
+                  <X aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-blue-700" />
                   {item}
                 </li>
               ))}

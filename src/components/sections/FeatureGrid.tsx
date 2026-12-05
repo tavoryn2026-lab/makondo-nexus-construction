@@ -54,7 +54,7 @@ export function FeatureGrid({
               aria-hidden="true"
               className={cn(
                 "font-mono text-xs tracking-widest",
-                tone === "dark" ? "text-orange-500" : "text-orange-700",
+                tone === "dark" ? "text-blue-400" : "text-blue-700",
               )}
             >
               {String(index + 1).padStart(2, "0")}

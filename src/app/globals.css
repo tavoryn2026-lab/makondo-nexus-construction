@@ -5,14 +5,18 @@
  *
  * Every brand colour, font and motion value lives here. A rebrand is a change
  * to this block only. Contrast ratios (WCAG 2.2) were checked for each pairing
- * listed beside the token; orange buttons must use charcoal text, because white
- * on orange-500 is only 3.05:1.
+ * listed beside the token. Green buttons must use charcoal text, because white
+ * on green-500 is only 2.4:1.
+ *
+ * Blue and green follow the company's blue and green "MN" logo. The values
+ * are provisional matches until the owner supplies the logo file; change
+ * them here only.
  */
 @theme {
   /* Charcoal: dark surfaces and body text on light */
   --color-charcoal-950: #1a1b1e; /* 17.2:1 with white */
   --color-charcoal-900: #202125;
-  --color-charcoal-800: #26282c; /* 4.85:1 with orange-500 */
+  --color-charcoal-800: #26282c; /* 6.05:1 with green-500, 5.87:1 with blue-400 */
   --color-charcoal-700: #34373c;
   --color-charcoal-600: #4a4d53;
 
@@ -26,11 +30,16 @@
   --color-steel-400: #a8a9ad; /* 7.3:1 on charcoal-950 */
   --color-steel-500: #7d7f84;
 
-  /* Construction orange: actions and accents */
-  --color-orange-400: #ff8a3d;
-  --color-orange-500: #f26b1d; /* 5.7:1 with charcoal-950 text */
-  --color-orange-600: #d9560c;
-  --color-orange-700: #c2410c; /* 4.8:1 on concrete-50, text on light */
+  /* Nexus green: primary buttons, rules and markers (provisional) */
+  --color-green-400: #5fd39a; /* 9.2:1 on charcoal-950, button hover */
+  --color-green-500: #3dbb7e; /* 7.1:1 with charcoal-950 text */
+  --color-green-600: #22995f;
+
+  /* Nexus blue: labels, icons, links and focus (provisional) */
+  --color-blue-400: #6aa6f2; /* 6.9:1 on charcoal-950, text on dark */
+  --color-blue-500: #3b82e0; /* focus ring: 4.5:1 on charcoal-950, 3.6:1 on concrete-50 */
+  --color-blue-600: #1f62c4;
+  --color-blue-700: #1a4f9e; /* 7.3:1 on concrete-50, text on light */
 
   /* Typography (variables set by next/font in layout.tsx) */
   --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
@@ -118,11 +127,11 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-orange-500;
+    @apply outline-2 outline-offset-2 outline-blue-500;
   }
 
   ::selection {
-    @apply bg-orange-500 text-charcoal-950;
+    @apply bg-green-500 text-charcoal-950;
   }
 }
 
