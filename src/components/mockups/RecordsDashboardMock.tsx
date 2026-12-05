@@ -24,11 +24,7 @@ export function RecordsDashboardMock({
 }) {
   const max = Math.max(...sampleMonths.map((m) => m.invoiced));
   return (
-    <WindowFrame
-      title="Records workbook · Overview"
-      status="Sample month"
-      className={className}
-    >
+    <WindowFrame title="Records workbook · Overview" status="Sample month" className={className}>
       <div className="flex gap-1 overflow-hidden border-b border-white/10 px-3 pt-2">
         {sampleTrackers.slice(0, 5).map((tab, i) => (
           <span
