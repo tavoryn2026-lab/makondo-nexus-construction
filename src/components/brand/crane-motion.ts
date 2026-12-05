@@ -22,8 +22,11 @@ const COUNTER = 2.4; // counter-jib length
 const APEX = 1.1; // tower head height above the jib
 const HALF = MAST.w / 2;
 
-/* Where the hook works: over the tower's top floor, and over a laydown area. */
-const TOWER_CENTRE = { x: (TOWER.x0 + TOWER.x1) / 2, y: (TOWER.y0 + TOWER.y1) / 2 };
+/* Where the hook works: over the top floor, setting a beam between two
+   columns on the third column line, and over a laydown area. */
+const COL_X = TOWER.x0 + ((TOWER.x1 - TOWER.x0) * 2) / 3;
+const COL_SPAN = (TOWER.y1 - TOWER.y0) / 2;
+const TOWER_CENTRE = { x: COL_X, y: TOWER.y0 + COL_SPAN / 2 };
 const LAYDOWN = { x: 3.2, y: 6.0 };
 const polar = (p: { x: number; y: number }) => ({
   theta: Math.atan2(p.y - CY, p.x - CX),
@@ -31,9 +34,19 @@ const polar = (p: { x: number; y: number }) => ({
 });
 const AT_TOWER = polar(TOWER_CENTRE);
 const AT_LAYDOWN = polar(LAYDOWN);
+/* The beam hangs square to the jib; the riggers turn it on its tag lines as it
+   comes down so it lands along the column line (+y). */
+/** The turn (mod a half turn, smallest) that brings a beam hung square to the jib onto `yaw`. */
+const turnTo = (yaw: number, theta: number) => {
+  const d = yaw - (theta + Math.PI / 2);
+  return Math.atan2(Math.sin(2 * d), Math.cos(2 * d)) / 2;
+};
+const TURN = turnTo(Math.PI / 2, AT_TOWER.theta);
+/* Beams in the laydown area lie along the grid (+x), so they read as beams. */
+const PICK_TURN = turnTo(0, AT_LAYDOWN.theta);
 
 /* Load: a steel beam hung from two slings. */
-const BEAM_HALF = 0.95;
+const BEAM_HALF = COL_SPAN / 2;
 const BEAM_H = 0.12;
 const BEAM_W = 0.14;
 const SLING = 0.34; // hook to beam top
@@ -90,10 +103,22 @@ const hookTrack: Track = [
   [26, hookForBeamAt(GROUND_Z)],
 ];
 
+const turnTrack: Track = [
+  [0, PICK_TURN],
+  [3, PICK_TURN],
+  [9.4, 0],
+  [12.6, TURN],
+  [14.6, TURN],
+  [16, PICK_TURN],
+  [26, PICK_TURN],
+];
+
 export interface Choreography {
   theta: number;
   radius: number;
   hookZ: number;
+  /** How far the riggers have turned the hanging beam, in radians. */
+  turn: number;
   /** The beam hangs from the hook (otherwise the hook is empty). */
   carrying: boolean;
   /** Opacity of the beam already set on the tower, and of the next beam waiting. */
@@ -104,13 +129,14 @@ export interface Choreography {
 export function choreography(time: number): Choreography {
   const t = ((time % LOOP_SECONDS) + LOOP_SECONDS) % LOOP_SECONDS;
   const carrying = t < 14.6;
-  // The set beam stays, then fades into the frame while the next one appears.
-  const placed = t < 14.6 ? 0 : t < 17 ? 1 : Math.max(0, 1 - (t - 17) / 6);
+  // The set beam stays, then fades into the frame as the next pick starts.
+  const placed = t < 14.6 ? 0 : t < 22 ? 1 : Math.max(0, 1 - (t - 22) / 3.6);
   const waiting = t < 14.6 ? 0 : t < 17 ? 0 : Math.min(1, (t - 17) / 6);
   return {
     theta: sample(thetaTrack, t),
     radius: sample(radiusTrack, t),
     hookZ: sample(hookTrack, t),
+    turn: sample(turnTrack, t),
     carrying,
     placed,
     waiting,
@@ -169,6 +195,8 @@ function box(
 }
 
 const STEEL = { top: "#2b313a", lit: "#1c2026", shade: "#101216" };
+/** Primed structural steel: the beams being lifted and stacked. */
+const BEAM = { top: "#c3c9d0", lit: "#8e959e", shade: "#5e656e" };
 const LIME = { top: "#c2f14b", lit: "#86b020", shade: "#5f7d16" };
 const CAB = { top: "#2b313a", lit: "#c2f14b", shade: "#86b020" };
 
@@ -187,6 +215,8 @@ export interface CraneFrame {
   placedOpacity: number;
   waitingOpacity: number;
   carrying: boolean;
+  /** Both ends of the hanging beam, at mid-depth, for the riggers' tag lines. */
+  loadEnds: [P3, P3];
 }
 
 /** Hook sway in plan (grid units), from the pendulum. */
@@ -252,22 +282,25 @@ export function craneFrame(time: number, sway: Sway = { x: 0, y: 0 }): CraneFram
 
   // The beam hangs level, aligned with the jib, its slings meeting at the hook.
   const beamTop = beamTopFromHook(k.hookZ);
+  const yaw = k.theta + Math.PI / 2 + k.turn;
   const load = box(
     hookPos,
-    k.theta + Math.PI / 2,
+    yaw,
     -BEAM_HALF,
     BEAM_HALF,
     -BEAM_W / 2,
     BEAM_W / 2,
     beamTop - BEAM_H,
     beamTop,
-    LIME,
+    BEAM,
   );
   const sl = (u: number): P3 => [
-    hookPos.x + u * Math.cos(k.theta + Math.PI / 2),
-    hookPos.y + u * Math.sin(k.theta + Math.PI / 2),
+    hookPos.x + u * Math.cos(yaw),
+    hookPos.y + u * Math.sin(yaw),
     beamTop,
   ];
+  const mid = beamTop - BEAM_H / 2;
+  const end = (u: number): P3 => [...sl(u).slice(0, 2), mid] as P3;
   const slings = [
     seg([hookPos.x, hookPos.y, k.hookZ], sl(-BEAM_HALF * 0.8)),
     seg([hookPos.x, hookPos.y, k.hookZ], sl(BEAM_HALF * 0.8)),
@@ -275,25 +308,25 @@ export function craneFrame(time: number, sway: Sway = { x: 0, y: 0 }): CraneFram
 
   const placed = box(
     TOWER_CENTRE,
-    AT_TOWER.theta + Math.PI / 2,
+    AT_TOWER.theta + Math.PI / 2 + TURN,
     -BEAM_HALF,
     BEAM_HALF,
     -BEAM_W / 2,
     BEAM_W / 2,
     PLACE_Z,
     PLACE_Z + BEAM_H,
-    LIME,
+    BEAM,
   );
   const waiting = box(
     LAYDOWN,
-    AT_LAYDOWN.theta + Math.PI / 2,
+    0,
     -BEAM_HALF,
     BEAM_HALF,
     -BEAM_W / 2,
     BEAM_W / 2,
     GROUND_Z,
     GROUND_Z + BEAM_H,
-    LIME,
+    BEAM,
   );
 
   return {
@@ -310,6 +343,7 @@ export function craneFrame(time: number, sway: Sway = { x: 0, y: 0 }): CraneFram
     placedOpacity: k.placed,
     waitingOpacity: k.waiting,
     carrying: k.carrying,
+    loadEnds: [end(-BEAM_HALF), end(BEAM_HALF)],
   };
 }
 
@@ -330,15 +364,15 @@ export function craneStatic() {
   }
   const stack = [0, 1].flatMap((i) =>
     box(
-      { x: LAYDOWN.x + 0.9, y: LAYDOWN.y + 0.35 },
-      AT_LAYDOWN.theta + Math.PI / 2,
+      { x: LAYDOWN.x + 0.75, y: LAYDOWN.y + 0.4 },
+      0,
       -BEAM_HALF,
       BEAM_HALF,
       -BEAM_W / 2 + i * 0.02,
       BEAM_W / 2 + i * 0.02,
       i * BEAM_H,
       (i + 1) * BEAM_H,
-      { top: "#7c9a2a", lit: "#55701a", shade: "#3d5012" },
+      { top: "#9da4ad", lit: "#727982", shade: "#4d535b" },
     ),
   );
   return { mast: mast.join(""), stack };

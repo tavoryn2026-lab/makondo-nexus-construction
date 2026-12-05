@@ -2,9 +2,10 @@ import { REST_TIME } from "./crane-motion";
 import { HIP, SHOULDER, workerPose, type WorkerPlan } from "./site-workers";
 
 /**
- * One small site worker: hard hat, hi-vis vest, limbs as strokes. Rendered
- * in its rest pose; AnimatedCrane moves it by rewriting the attributes marked
- * with data-k, so no React work happens per frame.
+ * One small site worker: hard hat, hi-vis vest, limbs as strokes, and the
+ * plank or clipboard they carry. Rendered in its rest pose; AnimatedCrane
+ * moves it by rewriting the attributes marked with data-k, so no React work
+ * happens per frame.
  */
 export function SiteWorker({ plan }: { plan: WorkerPlan }) {
   const p = workerPose(plan, REST_TIME);
@@ -15,7 +16,7 @@ export function SiteWorker({ plan }: { plan: WorkerPlan }) {
       <path
         data-k={`${plan.id}-legs`}
         d={p.legs}
-        stroke="#6b7380"
+        stroke="#4f5864"
         strokeWidth="1.9"
         strokeLinecap="round"
       />
@@ -27,6 +28,17 @@ export function SiteWorker({ plan }: { plan: WorkerPlan }) {
           strokeOpacity="0.8"
           strokeWidth="0.7"
         />
+        {plan.prop === "plank" ? (
+          // A length of formwork timber on the shoulder.
+          <path
+            data-k={`${plan.id}-prop`}
+            opacity={p.prop}
+            d={`M-9 ${-SHOULDER - 0.4}L9 ${-SHOULDER - 2.2}`}
+            stroke="#b08a55"
+            strokeWidth="1.8"
+            strokeLinecap="butt"
+          />
+        ) : null}
         <path
           data-k={`${plan.id}-arms`}
           d={p.arms}
@@ -34,6 +46,19 @@ export function SiteWorker({ plan }: { plan: WorkerPlan }) {
           strokeWidth="1.5"
           strokeLinecap="round"
         />
+        {plan.prop === "clipboard" ? (
+          <rect
+            data-k={`${plan.id}-prop`}
+            opacity={p.prop}
+            x="2.3"
+            y={-SHOULDER + 1.2}
+            width="2.6"
+            height="3.4"
+            fill="#e4e7ea"
+            stroke="#6b5a3e"
+            strokeWidth="0.5"
+          />
+        ) : null}
         <circle cx="0.3" cy={-SHOULDER - 2.7} r="1.9" fill="#8d6244" />
         <path
           d={`M-2.2 ${-SHOULDER - 3.1}A2.3 2.3 0 0 1 2.4 ${-SHOULDER - 3.1}L3.2 ${-SHOULDER - 2.9}L-2.6 ${-SHOULDER - 2.9}Z`}

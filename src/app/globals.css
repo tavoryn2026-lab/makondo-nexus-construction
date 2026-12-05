@@ -384,7 +384,7 @@ html:has(dialog[open]) {
 /*
  * HERO TOWER AND INTERFACE MOCK-UPS
  *
- * The wireframe floors draw themselves once on load; the skyline and labels
+ * The steel members draw themselves once on load; the skyline and labels
  * drift a little as the page scrolls (parallax); the mock-up status light
  * pulses three times and stops. The crane and site workers
  * (AnimatedCrane.tsx), clouds and light loop continuously, by the owner's

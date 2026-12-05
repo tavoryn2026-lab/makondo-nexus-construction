@@ -31,7 +31,7 @@ export function seg(a: P3, b: P3) {
   return path([a, b], false);
 }
 
-/* Building: a podium, then solid, glass and wireframe floors. */
+/* Building: a podium, then solid and glass floors, and open structure on top. */
 export const FLOOR = 0.62; // storey height in grid units
 export const PODIUM = { x0: 0, x1: 6.4, y0: 0, y1: 4.4, z0: 0, z1: 1.1 };
 export const ANNEX = { x0: 4.7, x1: 7.1, y0: 3.1, y1: 5.3, z0: 0, z1: 1.5 };

@@ -6,7 +6,6 @@ import { WORKERS } from "./site-workers";
 import {
   ANNEX as BASE_ANNEX,
   FLOOR,
-  FRAME_FLOORS,
   GLASS_FLOORS,
   LEVELS,
   PODIUM as BASE_PODIUM,
@@ -19,15 +18,18 @@ import {
 } from "./tower-geometry";
 
 /**
- * Hero illustration: one building read from drawing to built. The lower
- * floors are solid and lit, the middle floors are a glass curtain wall, and
- * the top floors are still a wireframe frame under a tower crane. Drawn in
+ * Hero illustration: one building under construction. The lower floors are
+ * solid and lit, the middle floors are a glass curtain wall, and the top
+ * floors are open structure: cast concrete columns and slabs, a slab still in
+ * formwork with its rebar, a steel storey being erected by a tower crane, and
+ * a cantilever scaffold along the slab edge. A small crew works the site and
+ * the ground holds a lift zone, material stacks, a site office and a light. Drawn in
  * code with shaded isometric faces, so the site needs no stock photography
  * and shows no real (or invented) project. Decorative only: hidden from
  * assistive technology, and every label says it is an illustration.
  *
  * The geometry is computed on the server and ships as static SVG. Where
- * motion is allowed, the wireframe draws itself once on load and the layers
+ * motion is allowed, the steel members draw themselves once on load and the layers
  * drift a little as the page scrolls (see `.tower-*` in globals.css).
  */
 
@@ -135,34 +137,104 @@ function build() {
     ...mullions(glass, 0.5),
   ];
 
-  // Wireframe floors: columns, perimeter beams and a little bracing.
-  const frame: string[] = [];
-  const pending: string[] = [];
+  // Upper floors, under construction. Two storeys of cast concrete (columns
+  // and slabs), the top slab half poured and half still formwork with rebar,
+  // and a steel storey above with its last column and edge beams to come.
+  const L10 = glassTop + FLOOR;
+  const L11 = glassTop + 2 * FLOOR;
+  const SLAB = 0.09;
+  const POUR_X = TOWER.x0 + ((TOWER.x1 - TOWER.x0) * 2) / 3; // poured / formwork joint
   const cols: [number, number][] = [];
   for (let x = TOWER.x0; x <= TOWER.x1 + 0.01; x += (TOWER.x1 - TOWER.x0) / 3)
     for (let y = TOWER.y0; y <= TOWER.y1 + 0.01; y += (TOWER.y1 - TOWER.y0) / 2) cols.push([x, y]);
-  for (const [x, y] of cols) {
+  const isFront = ([x, y]: [number, number]) => x > TOWER.x1 - 0.1 || y > TOWER.y1 - 0.1;
+
+  const lowerCols = cols.map(([x, y]) => seg([x, y, glassTop], [x, y, L10 - SLAB]));
+  const midCols = cols.map(([x, y]) => seg([x, y, L10], [x, y, L11 - SLAB]));
+  const slab10 = faces({ ...TOWER, z0: L10 - SLAB, z1: L10 });
+  const slab11 = faces({ ...TOWER, x1: POUR_X, z0: L11 - SLAB, z1: L11 });
+  const formwork = faces({ ...TOWER, x0: POUR_X, z0: L11 - SLAB, z1: L11 });
+  // Props (shores) holding the formwork up, and the rebar mat laid on it.
+  const shores: string[] = [];
+  for (let x = POUR_X + 0.25; x < TOWER.x1 - 0.1; x += 0.4)
+    for (let y = TOWER.y0 + 0.3; y < TOWER.y1 - 0.1; y += 0.55)
+      shores.push(seg([x, y, L10], [x, y, L11 - SLAB]));
+  const rebar: string[] = [];
+  for (let x = POUR_X + 0.12; x < TOWER.x1 - 0.05; x += 0.16)
+    rebar.push(seg([x, TOWER.y0 + 0.08, L11 + 0.02], [x, TOWER.y1 - 0.08, L11 + 0.02]));
+  for (let y = TOWER.y0 + 0.12; y < TOWER.y1 - 0.05; y += 0.16)
+    rebar.push(seg([POUR_X + 0.08, y, L11 + 0.02], [TOWER.x1 - 0.08, y, L11 + 0.02]));
+  // Plywood sheet joints on the formwork edge faces.
+  const plyJoints: string[] = [];
+  for (let y = TOWER.y0 + 0.7; y < TOWER.y1 - 0.1; y += 0.7)
+    plyJoints.push(seg([TOWER.x1, y, L11 - SLAB], [TOWER.x1, y, L11]));
+
+  // Steel storey: columns, the back edge beams and bracing are up; the front
+  // beams and one column are still to come (dashed).
+  const steelBack: string[] = [];
+  const steelFront: string[] = [];
+  const pending: string[] = [];
+  for (const c of cols) {
+    const [x, y] = c;
     const last = x > TOWER.x1 - 0.1 && y > TOWER.y1 - 0.1;
-    frame.push(seg([x, y, glassTop], [x, y, last ? frameTop - FLOOR : frameTop]));
-    if (last) pending.push(seg([x, y, frameTop - FLOOR], [x, y, frameTop]));
+    if (last) {
+      pending.push(seg([x, y, L11], [x, y, frameTop]));
+      continue;
+    }
+    (isFront(c) ? steelFront : steelBack).push(seg([x, y, L11], [x, y, frameTop]));
   }
-  for (let i = 1; i <= FRAME_FLOORS; i++) {
-    const z = glassTop + i * FLOOR;
-    const ring = path(
-      [
-        [TOWER.x0, TOWER.y0, z],
-        [TOWER.x1, TOWER.y0, z],
-        [TOWER.x1, TOWER.y1, z],
-        [TOWER.x0, TOWER.y1, z],
-      ],
-      true,
-    );
-    (i === FRAME_FLOORS ? pending : frame).push(ring);
-  }
-  frame.push(
-    seg([TOWER.x0, TOWER.y1, glassTop], [TOWER.x0 + 1.17, TOWER.y1, glassTop + FLOOR]),
-    seg([TOWER.x1, TOWER.y0, glassTop + FLOOR], [TOWER.x1, TOWER.y0 + 1.4, glassTop + 2 * FLOOR]),
+  const { x0, x1, y0, y1 } = TOWER;
+  steelBack.push(
+    seg([x0, y0, frameTop], [x1, y0, frameTop]),
+    seg([x0, y0, frameTop], [x0, y1, frameTop]),
+    seg([x0, y0, L11], [x0, (y0 + y1) / 2, frameTop]),
+    seg([x0 + 1.17, y0, L11], [x0, y0, frameTop]),
   );
+  steelFront.push(seg([x1, y0, frameTop], [x1, (y0 + y1) / 2, frameTop]));
+  pending.push(
+    seg([x1, (y0 + y1) / 2, frameTop], [x1, y1, frameTop]),
+    seg([x0, y1, frameTop], [x1, y1, frameTop]),
+  );
+
+  // Cantilever scaffold along the front face: brackets off the slab below,
+  // standards, ledgers, boards at each working lift, guardrails and bracing.
+  const SC = { yi: TOWER.y1 + 0.12, yo: TOWER.y1 + 0.42, zb: glassTop - FLOOR, zt: L11 + 0.36 };
+  const scX = Array.from({ length: 7 }, (_, i) => x0 - 0.1 + (i * (x1 - x0 + 0.2)) / 6);
+  const lifts = [glassTop, L10, L11];
+  const scBack: string[] = [];
+  const scFront: string[] = [];
+  const boards: string[] = [];
+  for (const x of scX) {
+    scBack.push(
+      seg([x, SC.yi, SC.zb], [x, SC.yi, SC.zt]),
+      seg([x, SC.yo, SC.zb], [x, y1, SC.zb - 0.45]),
+      ...lifts.map((z) => seg([x, y1, z], [x, SC.yo, z])),
+    );
+    scFront.push(seg([x, SC.yo, SC.zb], [x, SC.yo, SC.zt]));
+  }
+  const sx0 = scX[0];
+  const sx1 = scX[scX.length - 1];
+  for (const z of [SC.zb, ...lifts]) {
+    scBack.push(seg([sx0, SC.yi, z], [sx1, SC.yi, z]));
+    scFront.push(seg([sx0, SC.yo, z], [sx1, SC.yo, z]));
+  }
+  for (const z of lifts) {
+    scFront.push(seg([sx0, SC.yo, z + 0.17], [sx1, SC.yo, z + 0.17]));
+    scFront.push(seg([sx0, SC.yo, z + 0.33], [sx1, SC.yo, z + 0.33]));
+    if (z > L10) continue; // the top lift is edge protection for the deck
+    boards.push(
+      path([
+        [sx0, SC.yi - 0.05, z],
+        [sx1, SC.yi - 0.05, z],
+        [sx1, SC.yo + 0.03, z],
+        [sx0, SC.yo + 0.03, z],
+      ]),
+    );
+  }
+  for (let i = 0; i < scX.length - 1; i += 2) {
+    scFront.push(seg([scX[i], SC.yo, SC.zb], [scX[i + 1], SC.yo, glassTop]));
+    scFront.push(seg([scX[i + 1], SC.yo, glassTop], [scX[i + 2] ?? sx1, SC.yo, L10]));
+  }
 
   // The active level: where glazing stops and the frame starts.
   const active = path(
@@ -173,6 +245,63 @@ function build() {
     ],
     false,
   );
+
+  // Site set-up on the ground: lift zone around the laydown area, site office,
+  // timber stacks, a floodlight, and soft shadows cast away from the key light.
+  const liftZone = path([
+    [1.9, 5.45, 0],
+    [5.2, 5.45, 0],
+    [5.2, 6.95, 0],
+    [1.9, 6.95, 0],
+  ]);
+  const office = { x0: 6.2, x1: 7.6, y0: 6.0, y1: 6.6, z0: 0, z1: 0.55 };
+  const site = {
+    office: faces(office),
+    officeWindow: path([
+      [6.45, office.y1, 0.24],
+      [6.95, office.y1, 0.24],
+      [6.95, office.y1, 0.42],
+      [6.45, office.y1, 0.42],
+    ]),
+    officeDoor: path([
+      [office.x1, 6.18, 0],
+      [office.x1, 6.42, 0],
+      [office.x1, 6.42, 0.44],
+      [office.x1, 6.18, 0.44],
+    ]),
+    officeRibs: Array.from({ length: 11 }, (_, i) => {
+      const x = office.x0 + 0.12 * (i + 1);
+      return x > 6.4 && x < 7.0 ? "" : seg([x, office.y1, 0.03], [x, office.y1, office.z1 - 0.03]);
+    }).join(""),
+    timber: faces({ x0: 0.3, x1: 0.9, y0: 5.95, y1: 6.35, z0: 0, z1: 0.14 }),
+    timberLines: [0.05, 0.1].flatMap((z) =>
+      rails({ x0: 0.3, x1: 0.9, y0: 5.95, y1: 6.35, z0: 0, z1: 0.14 }, z),
+    ),
+    drop: faces({ x0: 2.2, x1: 2.8, y0: 4.62, y1: 4.92, z0: 0, z1: 0.07 }),
+    shadows: [
+      path([
+        [PODIUM.x0, PODIUM.y0 + 0.3, 0],
+        [PODIUM.x0 - 1.1, PODIUM.y0 + 0.6, 0],
+        [PODIUM.x0 - 1.1, PODIUM.y1 + 0.3, 0],
+        [PODIUM.x0, PODIUM.y1, 0],
+      ]),
+      path([
+        [office.x0, office.y0, 0],
+        [office.x0 - 0.35, office.y0 + 0.1, 0],
+        [office.x0 - 0.35, office.y1 + 0.1, 0],
+        [office.x0, office.y1, 0],
+      ]),
+      path([
+        [0.3, 5.95, 0],
+        [0.15, 6.0, 0],
+        [0.15, 6.4, 0],
+        [0.3, 6.35, 0],
+      ]),
+    ].join(""),
+    lightPole: seg([8.2, -0.6, 0], [8.2, -0.6, 1.95]),
+    lightHead: iso([8.1, -0.55, 1.95]),
+    lightPool: iso([6.6, 1.2, 0]),
+  };
 
   // Tower crane: the mast and laydown stack are static; the slewing parts
   // are drawn and animated by AnimatedCrane.
@@ -239,8 +368,22 @@ function build() {
     solidBands: windowBands(solid, solidFloors),
     glass: faces(glass),
     glassLines,
-    frame,
+    lowerCols,
+    midCols,
+    slab10,
+    slab11,
+    formwork,
+    shores,
+    rebar,
+    plyJoints,
+    steelBack,
+    steelFront,
     pending,
+    scBack,
+    scFront,
+    boards,
+    liftZone,
+    site,
     active,
     crane,
     skyline,
@@ -319,6 +462,10 @@ export function NexusTower({ id, className, labels = true }: NexusTowerProps) {
             <stop offset="0.6" stopColor="#ffffff" stopOpacity="0.02" />
             <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
           </radialGradient>
+          <radialGradient id={g("pool")} cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor="#ffe2a0" stopOpacity="0.09" />
+            <stop offset="1" stopColor="#ffe2a0" stopOpacity="0" />
+          </radialGradient>
           <filter id={g("glow")} x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="3" />
           </filter>
@@ -328,6 +475,24 @@ export function NexusTower({ id, className, labels = true }: NexusTowerProps) {
         <g className="tower-layer-back">
           <path d={T.plate} fill={url("plate")} />
           <path d={T.grid.join("")} stroke="#ffffff" strokeOpacity="0.06" strokeWidth="1" />
+          {/* Floodlight pool, ground shadows and the marked lift zone */}
+          <ellipse
+            cx={f(T.site.lightPool[0])}
+            cy={f(T.site.lightPool[1])}
+            rx="150"
+            ry="70"
+            fill={url("pool")}
+          />
+          <path d={T.site.shadows} fill="#000000" fillOpacity="0.28" />
+          <path
+            d={T.liftZone}
+            fill="#c2f14b"
+            fillOpacity="0.035"
+            stroke="#c2f14b"
+            strokeOpacity="0.4"
+            strokeDasharray="6 5"
+            strokeWidth="1"
+          />
         </g>
 
         {/* Distant skyline, for depth (drifts slowly with scroll) */}
@@ -383,19 +548,57 @@ export function NexusTower({ id, className, labels = true }: NexusTowerProps) {
             strokeWidth="0.8"
           />
 
-          {/* Crew on the deck, inside the steel frame */}
+          {/* Active level, with a soft glow: where the curtain wall stops */}
+          <path
+            d={T.active}
+            stroke="#c2f14b"
+            strokeWidth="5"
+            strokeOpacity="0.4"
+            filter={url("glow")}
+          />
+          <path d={T.active} stroke="#c2f14b" strokeWidth="1.6" />
+
+          {/* Cast concrete: columns, the L10 slab, then shores and the L11 slab */}
+          <path d={T.lowerCols.join("")} stroke="#8a919b" strokeWidth="3.2" />
+          <path d={T.slab10.side} fill="#4b525c" />
+          <path d={T.slab10.front} fill="#30353d" />
+          <path d={T.slab10.top} fill="#3c424b" stroke="#ffffff" strokeOpacity="0.1" />
+          <path d={T.midCols.join("")} stroke="#8a919b" strokeWidth="3.2" />
+          <path d={T.shores.join("")} stroke="#b59a68" strokeOpacity="0.75" strokeWidth="0.9" />
+          <path d={T.slab11.side} fill="#4b525c" />
+          <path d={T.slab11.front} fill="#30353d" />
+          <path d={T.slab11.top} fill="#3c424b" stroke="#ffffff" strokeOpacity="0.1" />
+          {/* Formwork still to be poured, with its rebar mat */}
+          <path d={T.formwork.side} fill="#8a6c42" />
+          <path d={T.formwork.front} fill="#6b5232" />
+          <path d={T.formwork.top} fill="#7d6440" />
+          <path d={T.plyJoints.join("")} stroke="#4a3a24" strokeWidth="0.6" />
+          <path d={T.rebar.join("")} stroke="#a3653c" strokeOpacity="0.85" strokeWidth="0.6" />
+
+          {/* Steel storey: the members behind the crew */}
+          <g className="tower-draw">
+            <path
+              d={T.steelBack.join("")}
+              pathLength={1}
+              stroke="#c3c9d0"
+              strokeOpacity="0.8"
+              strokeWidth="1.6"
+            />
+          </g>
+
+          {/* Crew on the open deck */}
           {WORKERS.deck.map((plan) => (
             <SiteWorker key={plan.id} plan={plan} />
           ))}
 
-          {/* Wireframe upper floors */}
+          {/* Steel storey: front members, and those still to come */}
           <g className="tower-draw">
             <path
-              d={T.frame.join("")}
+              d={T.steelFront.join("")}
               pathLength={1}
-              stroke="#dcdfe3"
-              strokeOpacity="0.7"
-              strokeWidth="1.1"
+              stroke="#c3c9d0"
+              strokeOpacity="0.85"
+              strokeWidth="1.6"
             />
           </g>
           <path
@@ -406,21 +609,51 @@ export function NexusTower({ id, className, labels = true }: NexusTowerProps) {
             strokeWidth="1"
           />
 
-          {/* Active level, with a soft glow */}
-          <path
-            d={T.active}
-            stroke="#c2f14b"
-            strokeWidth="5"
-            strokeOpacity="0.45"
-            filter={url("glow")}
-          />
-          <path d={T.active} stroke="#c2f14b" strokeWidth="1.6" />
+          {/* Scaffold on the front face, with a worker on the board */}
+          <path d={T.scBack.join("")} stroke="#8d949e" strokeOpacity="0.7" strokeWidth="0.8" />
+          <path d={T.boards.join("")} fill="#8a7352" fillOpacity="0.75" />
+          {WORKERS.scaffold.map((plan) => (
+            <SiteWorker key={plan.id} plan={plan} />
+          ))}
+          <path d={T.scFront.join("")} stroke="#aab1ba" strokeOpacity="0.8" strokeWidth="0.8" />
 
           {/* Annex, in front */}
           <path d={T.annex.side} fill={url("glass-lit")} />
           <path d={T.annex.front} fill={url("glass-shade")} />
           <path d={T.annexLines.join("")} stroke="#cfe0f2" strokeOpacity="0.2" strokeWidth="0.8" />
           <path d={T.annex.top} fill={url("top")} stroke="#ffffff" strokeOpacity="0.14" />
+
+          {/* Site set-up: office, timber stacks and a floodlight */}
+          <path d={T.site.office.side} fill="#4f5762" />
+          <path d={T.site.office.front} fill="#3a414b" />
+          <path d={T.site.office.top} fill="#5d6570" />
+          <path d={T.site.officeRibs} stroke="#ffffff" strokeOpacity="0.08" strokeWidth="0.7" />
+          <path d={T.site.officeWindow} fill="#f2d38a" fillOpacity="0.55" />
+          <path d={T.site.officeDoor} fill="#23272d" />
+          <path d={T.site.timber.side} fill="#8a6a3e" />
+          <path d={T.site.timber.front} fill="#6b5230" />
+          <path d={T.site.timber.top} fill="#b08a55" />
+          <path d={T.site.timberLines.join("")} stroke="#4a3a24" strokeWidth="0.6" />
+          <path d={T.site.drop.side} fill="#8a6a3e" />
+          <path d={T.site.drop.front} fill="#6b5230" />
+          <path d={T.site.drop.top} fill="#b08a55" />
+          <path d={T.site.lightPole} stroke="#9aa0a9" strokeWidth="1.6" />
+          <circle
+            cx={f(T.site.lightHead[0])}
+            cy={f(T.site.lightHead[1])}
+            r="6"
+            fill="#ffe2a0"
+            fillOpacity="0.5"
+            filter={url("glow")}
+          />
+          <rect
+            x={f(T.site.lightHead[0] - 4)}
+            y={f(T.site.lightHead[1] - 2.5)}
+            width="8"
+            height="5"
+            rx="1"
+            fill="#fff1c9"
+          />
         </g>
 
         {/* Slewing jib, trolley, hoist and load: above the building */}

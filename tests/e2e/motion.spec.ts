@@ -212,10 +212,16 @@ test.describe("page titles and descriptions", () => {
 const SCENE_PARTS = [
   ["cable", "d"],
   ["jib", "d"],
-  ["d1", "transform"],
-  ["d2", "transform"],
+  // Every worker's arms are always busy: walking, tying, guiding, writing.
+  ["dA-arms", "d"],
+  ["dB-arms", "d"],
+  ["s1-arms", "d"],
+  ["g1-arms", "d"],
+  ["c1-arms", "d"],
+  ["i1-arms", "d"],
+  // And at least the rigger and the carrier visibly cross the site.
   ["g1", "transform"],
-  ["g2", "transform"],
+  ["c1", "transform"],
 ] as const;
 
 async function sceneState(page: Page) {

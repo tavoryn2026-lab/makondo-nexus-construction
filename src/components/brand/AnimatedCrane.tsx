@@ -12,6 +12,7 @@ import {
 } from "./crane-motion";
 import { SiteWorker } from "./SiteWorker";
 import { WORKERS, workerPose } from "./site-workers";
+import { f, iso } from "./tower-geometry";
 
 /**
  * The crane's moving parts. The server renders the rest frame, which is also
@@ -62,15 +63,30 @@ function apply(refs: Refs, frame: CraneFrame) {
   refs.waitingGroup?.setAttribute("opacity", frame.waitingOpacity.toFixed(3));
 }
 
-const ALL_WORKERS = [...WORKERS.deck, ...WORKERS.ground];
+const ALL_WORKERS = [...WORKERS.deck, ...WORKERS.scaffold, ...WORKERS.ground];
+const RIGGERS = ALL_WORKERS.filter((plan) => plan.tagLine);
 
-function applyWorkers(refs: Refs, time: number) {
+/** A tag line from a worker's hand to the nearer end of the hanging beam, with a little sag. */
+function tagLine(hand: [number, number] | null, frame: CraneFrame) {
+  if (!hand || !frame.carrying) return "";
+  const [a, b] = frame.loadEnds.map(iso);
+  const end =
+    Math.hypot(a[0] - hand[0], a[1] - hand[1]) < Math.hypot(b[0] - hand[0], b[1] - hand[1]) ? a : b;
+  const length = Math.hypot(end[0] - hand[0], end[1] - hand[1]);
+  const mx = (hand[0] + end[0]) / 2;
+  const my = (hand[1] + end[1]) / 2 + Math.min(14, length * 0.12);
+  return `M${f(hand[0])} ${f(hand[1])}Q${f(mx)} ${f(my)} ${f(end[0])} ${f(end[1])}`;
+}
+
+function applyWorkers(refs: Refs, time: number, frame: CraneFrame) {
   for (const plan of ALL_WORKERS) {
     const p = workerPose(plan, time);
     refs[plan.id]?.setAttribute("transform", p.transform);
     refs[`${plan.id}-legs`]?.setAttribute("d", p.legs);
     refs[`${plan.id}-body`]?.setAttribute("transform", p.body);
     refs[`${plan.id}-arms`]?.setAttribute("d", p.arms);
+    refs[`${plan.id}-prop`]?.setAttribute("opacity", String(p.prop));
+    if (plan.tagLine) refs[`${plan.id}-tag`]?.setAttribute("d", tagLine(p.hand, frame));
   }
 }
 
@@ -124,7 +140,7 @@ export function AnimatedCrane() {
         t += h;
         const length = Math.max(0.6, JIB_Z - choreography(t).hookZ);
         const a = accel(t);
-        const wind = 0.05 * Math.sin(t * 0.9) + 0.03 * Math.sin(t * 2.3 + 1);
+        const wind = 0.03 * Math.sin(t * 0.9) + 0.015 * Math.sin(t * 2.3 + 1);
         vx += (-(G / length) * sx - DAMP * vx - a.x + wind) * h;
         vy += (-(G / length) * sy - DAMP * vy - a.y + wind * 0.6) * h;
         sx += vx * h;
@@ -132,8 +148,9 @@ export function AnimatedCrane() {
       }
       if (now - lastDraw >= minFrame) {
         lastDraw = now;
-        apply(els, craneFrame(t, { x: sx, y: sy }));
-        applyWorkers(els, t);
+        const frame = craneFrame(t, { x: sx, y: sy });
+        apply(els, frame);
+        applyWorkers(els, t, frame);
       }
       schedule();
     };
@@ -163,7 +180,7 @@ export function AnimatedCrane() {
       if (reduce.matches) {
         stop();
         apply(els, rest);
-        applyWorkers(els, REST_TIME);
+        applyWorkers(els, REST_TIME, rest);
         t = REST_TIME;
       } else update();
     };
@@ -208,6 +225,16 @@ export function AnimatedCrane() {
         strokeWidth="0.8"
       />
       <FaceGroup name="hook" faces={rest.hook} />
+      {/* Tag lines from the riggers' hands to the beam ends */}
+      <g stroke="#d8b878" strokeOpacity="0.85" strokeWidth="0.8" fill="none">
+        {RIGGERS.map((plan) => (
+          <path
+            key={plan.id}
+            data-k={`${plan.id}-tag`}
+            d={tagLine(workerPose(plan, REST_TIME).hand, rest)}
+          />
+        ))}
+      </g>
       <FaceGroup name="load" faces={rest.load} />
     </g>
   );
