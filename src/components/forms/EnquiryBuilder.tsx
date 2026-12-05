@@ -31,7 +31,7 @@ const fieldId = (field: EnquiryField) => `enquiry-${field}`;
 const errorId = (field: EnquiryField) => `enquiry-${field}-error`;
 
 const controlClasses =
-  "block min-h-12 w-full border border-charcoal-950/60 bg-white px-4 py-3 text-base text-charcoal-950 transition-colors placeholder:text-steel-500 hover:border-charcoal-950/60 focus:border-charcoal-950 aria-invalid:border-red-700 aria-invalid:bg-red-50/40";
+  "block min-h-12 w-full rounded-md border border-steel-500 bg-charcoal-950 px-4 py-3 text-base text-white transition-colors placeholder:text-steel-500 hover:border-steel-400 focus:border-lime-400/80 aria-invalid:border-red-400 aria-invalid:bg-red-400/10";
 
 /** Read every field as a string. */
 function readValues(form: HTMLFormElement): EnquiryValues {
@@ -119,17 +119,17 @@ export function EnquiryBuilder({
   }
 
   return (
-    <div className="border border-concrete-200 bg-white p-6 sm:p-10">
+    <div className="rounded-xl glass p-6 sm:p-10">
       <h2 id="enquiry-title" className="text-h2 font-bold">
         {title}
       </h2>
-      <p className="mt-3 text-charcoal-600">{intro}</p>
-      <p className="mt-6 flex gap-3 border border-dashed border-steel-500 bg-concrete-50 p-4 text-sm">
-        <ShieldCheck aria-hidden="true" className="size-5 shrink-0 text-blue-700" />
+      <p className="mt-3 text-steel-300">{intro}</p>
+      <p className="mt-6 flex gap-3 border border-dashed border-steel-500 bg-charcoal-950 p-4 text-sm">
+        <ShieldCheck aria-hidden="true" className="size-5 shrink-0 text-lime-400" />
         <span>{privacyNote}</span>
       </p>
       <noscript>
-        <p className="mt-4 border-l-4 border-green-500 bg-concrete-50 p-4 text-sm">
+        <p className="mt-4 border-l-4 border-lime-400 bg-charcoal-950 p-4 text-sm">
           The message helper needs JavaScript. Please use the WhatsApp, phone or email links on this
           page instead.
         </p>
@@ -141,15 +141,15 @@ export function EnquiryBuilder({
           tabIndex={-1}
           role="region"
           aria-labelledby="enquiry-ready-title"
-          className="motion-fade-in mt-8 border border-l-4 border-concrete-200 border-l-green-500 p-6 sm:p-8"
+          className="motion-fade-in mt-8 border border-l-4 border-white/10 border-l-lime-400 p-6 sm:p-8"
         >
           <h3 id="enquiry-ready-title" className="text-h3 font-semibold">
             {readyTitle}
           </h3>
-          <p className="mt-2 text-sm text-charcoal-600">{readyBody}</p>
+          <p className="mt-2 text-sm text-steel-300">{readyBody}</p>
           <pre
             aria-label="Your message"
-            className="mt-6 overflow-x-auto border border-concrete-200 bg-concrete-50 p-4 font-sans text-sm whitespace-pre-wrap"
+            className="mt-6 overflow-x-auto border border-white/10 bg-charcoal-950 p-4 font-sans text-sm whitespace-pre-wrap"
           >
             {composed.text}
           </pre>
@@ -185,18 +185,18 @@ export function EnquiryBuilder({
         <div
           role="alert"
           aria-labelledby="enquiry-error-summary"
-          className="motion-fade-in mt-8 border-2 border-red-700 bg-red-50/60 p-5"
+          className="motion-fade-in mt-8 border-2 border-red-400 bg-red-400/10 p-5"
         >
           <h3
             id="enquiry-error-summary"
-            className="flex items-center gap-2 font-sans text-base font-semibold text-red-800"
+            className="flex items-center gap-2 font-sans text-base font-semibold text-red-400"
           >
             <CircleAlert aria-hidden="true" className="size-5" />
             {errorEntries.length === 1
               ? "There is 1 problem with your message"
               : `There are ${errorEntries.length} problems with your message`}
           </h3>
-          <ul className="mt-3 list-disc space-y-1 pl-6 text-sm text-red-800">
+          <ul className="mt-3 list-disc space-y-1 pl-6 text-sm text-red-400">
             {errorEntries.map(({ field, message }) => (
               <li key={field}>
                 <a
@@ -317,7 +317,7 @@ export function EnquiryBuilder({
           <Button type="submit" size="lg" arrow>
             Write my message
           </Button>
-          <p className="text-sm text-charcoal-600">Nothing is sent until you choose to send it.</p>
+          <p className="text-sm text-steel-300">Nothing is sent until you choose to send it.</p>
         </div>
       </form>
     </div>
@@ -353,7 +353,7 @@ function CharacterCount({ length, limit }: { length: number; limit: number }) {
         aria-hidden="true"
         className={cn(
           "mt-2 text-right font-mono text-xs",
-          nearLimit ? "font-medium text-red-700" : "text-charcoal-600",
+          nearLimit ? "font-medium text-red-400" : "text-steel-300",
         )}
       >
         {formatNumber(length)} of {formatNumber(limit)} characters
@@ -368,7 +368,7 @@ function CharacterCount({ length, limit }: { length: number; limit: number }) {
 function RequiredMark() {
   return (
     <>
-      <span aria-hidden="true" className="text-red-700">
+      <span aria-hidden="true" className="text-red-400">
         *
       </span>
       <span className="sr-only">(required)</span>
@@ -379,7 +379,7 @@ function RequiredMark() {
 function ErrorText({ field, error }: { field: EnquiryField; error?: string }) {
   if (!error) return null;
   return (
-    <p id={errorId(field)} className="mt-2 flex items-start gap-2 text-sm font-medium text-red-700">
+    <p id={errorId(field)} className="mt-2 flex items-start gap-2 text-sm font-medium text-red-400">
       <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
       <span>
         <span className="sr-only">Error: </span>
@@ -412,7 +412,7 @@ function Field({
         {label} {required ? <RequiredMark /> : null}
       </label>
       {hint ? (
-        <p id={`${fieldId(field)}-hint`} className="mt-1 text-sm text-charcoal-600">
+        <p id={`${fieldId(field)}-hint`} className="mt-1 text-sm text-steel-300">
           {hint}
         </p>
       ) : null}
@@ -449,7 +449,7 @@ function Select({
       </select>
       <ChevronDown
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2 text-charcoal-600"
+        className="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2 text-steel-300"
       />
     </div>
   );

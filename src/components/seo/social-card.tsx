@@ -21,18 +21,18 @@ export function renderSocialCard(page?: { eyebrow: string; title: string }) {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: "#1a1b1e",
+        background: "#0a0b0d",
         color: "#ffffff",
         padding: "72px 80px",
-        borderTop: "16px solid #3dbb7e",
+        borderTop: "16px solid #c2f14b",
       }}
     >
       <div
         style={{
           display: "flex",
           alignSelf: "flex-start",
-          background: "#3dbb7e",
-          color: "#1a1b1e",
+          background: "#c2f14b",
+          color: "#0a0b0d",
           fontSize: 28,
           fontWeight: 700,
           padding: "10px 20px",
@@ -43,7 +43,7 @@ export function renderSocialCard(page?: { eyebrow: string; title: string }) {
       </div>
       {page ? (
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 30, color: "#6aa6f2", letterSpacing: 2 }}>
+          <div style={{ fontSize: 30, color: "#c2f14b", letterSpacing: 2 }}>
             {page.eyebrow.toUpperCase()}
           </div>
           <div style={{ fontSize: 68, fontWeight: 800, lineHeight: 1.08, marginTop: 20 }}>
@@ -53,10 +53,10 @@ export function renderSocialCard(page?: { eyebrow: string; title: string }) {
       ) : (
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.05 }}>{site.name}</div>
-          <div style={{ fontSize: 36, marginTop: 24, color: "#d4d4d8" }}>{site.tagline}</div>
+          <div style={{ fontSize: 36, marginTop: 24, color: "#dcdfe3" }}>{site.tagline}</div>
         </div>
       )}
-      <div style={{ display: "flex", fontSize: 26, color: "#a1a1aa" }}>
+      <div style={{ display: "flex", fontSize: 26, color: "#9aa0a9" }}>
         {page
           ? `${site.name} · Tender pricing, BOQ reviews and business records`
           : "Construction tender pricing, BOQ reviews and business records · South Africa"}

@@ -35,9 +35,9 @@ export default function AboutPage() {
                   width={director.photo.width}
                   height={director.photo.height}
                   sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 100vw"
-                  className="h-auto w-full border border-concrete-200"
+                  className="h-auto w-full border border-white/10"
                 />
-                <figcaption className="mt-3 text-sm text-charcoal-600">
+                <figcaption className="mt-3 text-sm text-steel-300">
                   {director.name} · {director.role}
                 </figcaption>
               </figure>
@@ -56,7 +56,7 @@ export default function AboutPage() {
               {director.name}
             </h2>
             <p className="mt-3 text-lead font-semibold">{director.title}</p>
-            <div className="mt-6 space-y-4 text-charcoal-600">
+            <div className="mt-6 space-y-4 text-steel-300">
               {director.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -64,18 +64,18 @@ export default function AboutPage() {
             <h3 className="mt-10 font-mono text-xs tracking-widest uppercase">
               Education and current studies
             </h3>
-            <ul className="mt-4 grid gap-px border border-concrete-200 bg-concrete-200 sm:grid-cols-2">
+            <ul className="mt-4 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2">
               {director.education.map((item) => (
-                <li key={item.title} className="flex gap-3 bg-white p-5">
-                  <GraduationCap aria-hidden="true" className="size-5 shrink-0 text-blue-700" />
+                <li key={item.title} className="flex gap-3 bg-charcoal-800 p-5">
+                  <GraduationCap aria-hidden="true" className="size-5 shrink-0 text-lime-400" />
                   <span>
                     <span className="block font-semibold">{item.title}</span>
-                    <span className="text-sm text-charcoal-600">{item.detail}</span>
+                    <span className="text-sm text-steel-300">{item.detail}</span>
                   </span>
                 </li>
               ))}
             </ul>
-            <p className="mt-6 border-l-4 border-green-500 bg-concrete-50 p-4 text-sm text-charcoal-600">
+            <p className="mt-6 border-l-4 border-lime-400 bg-charcoal-950 p-4 text-sm text-steel-300">
               {director.note}
             </p>
           </div>
@@ -88,11 +88,7 @@ export default function AboutPage() {
           eyebrow={about.company.eyebrow}
           title={about.company.title}
         />
-        <FeatureGrid
-          items={about.company.items}
-          numbered={false}
-          className="mt-12 border border-concrete-200"
-        />
+        <FeatureGrid items={about.company.items} numbered={false} className="mt-12" />
       </Section>
 
       <Section tone="dark" aria-labelledby="how-heading">
@@ -102,11 +98,7 @@ export default function AboutPage() {
           eyebrow={about.howWeWork.eyebrow}
           title={about.howWeWork.title}
         />
-        <FeatureGrid
-          tone="dark"
-          items={about.howWeWork.items}
-          className="mt-12 border border-white/10"
-        />
+        <FeatureGrid items={about.howWeWork.items} className="mt-12" />
       </Section>
 
       <CtaBand content={about.cta} />

@@ -14,7 +14,7 @@ export function ServiceLineCards({ lines }: { lines: ServiceLine[] }) {
         <Reveal as="li" key={line.slug} delay={(index % 2) as 0 | 1} className="card-beam relative">
           <Link
             href={line.href}
-            className="group relative flex h-full flex-col overflow-hidden border border-white/10 bg-charcoal-900 p-6 text-white transition-[border-color,transform,box-shadow] duration-300 ease-out-expo hover:-translate-y-1 hover:border-blue-400/50 hover:shadow-[0_30px_60px_-30px_rgb(59_130_224/0.5)] focus-visible:border-blue-400/50 sm:p-10"
+            className="group relative flex h-full flex-col overflow-hidden border border-white/10 bg-charcoal-900 p-6 text-white transition-[border-color,transform,box-shadow] duration-300 ease-out-expo hover:-translate-y-1 hover:border-lime-400/40 hover:shadow-[0_30px_60px_-30px_rgb(194_241_75/0.18)] focus-visible:border-lime-400/40 sm:p-10"
           >
             <ServiceArt kind={index === 0 ? "boq" : "records"} />
             <span
@@ -23,7 +23,7 @@ export function ServiceLineCards({ lines }: { lines: ServiceLine[] }) {
             >
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className="relative font-mono text-xs tracking-widest text-blue-400 uppercase">
+            <span className="relative font-mono text-xs tracking-widest text-lime-400 uppercase">
               {line.eyebrow}
             </span>
             <h3 className="relative mt-4 max-w-sm text-h2 font-bold">{line.title}</h3>
@@ -31,12 +31,12 @@ export function ServiceLineCards({ lines }: { lines: ServiceLine[] }) {
             <ul className="relative mt-6 flex-1 space-y-2 text-sm text-steel-300">
               {line.highlights.map((item) => (
                 <li key={item} className="flex gap-3">
-                  <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-green-400" />
+                  <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-lime-300" />
                   {item}
                 </li>
               ))}
             </ul>
-            <span className="relative mt-8 inline-flex items-center gap-2 text-sm font-semibold text-green-400">
+            <span className="relative mt-8 inline-flex items-center gap-2 text-sm font-semibold text-lime-300">
               Learn more
               <span className="sr-only">about {line.title.toLowerCase()}</span>
               <ArrowRight

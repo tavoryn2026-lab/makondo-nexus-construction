@@ -311,12 +311,13 @@ test.describe("WCAG 2.2 non-text contrast (1.4.11)", () => {
   test("form field borders have at least 3:1 contrast with the page", async ({ page }) => {
     await page.goto("/contact");
     const ratios = await page.evaluate(() => {
-      // Resolve any CSS colour (including oklab with alpha) to sRGB over white.
+      // Resolve any CSS colour (including oklab with alpha) to sRGB, composited
+      // over the dark panel the form sits on.
       const canvas = document.createElement("canvas");
       canvas.width = canvas.height = 1;
       const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
-      const toRgb = (colour: string) => {
-        ctx.fillStyle = "#ffffff";
+      const toRgb = (colour: string, base = getComputedStyle(document.body).backgroundColor) => {
+        ctx.fillStyle = base;
         ctx.fillRect(0, 0, 1, 1);
         ctx.fillStyle = colour;
         ctx.fillRect(0, 0, 1, 1);
@@ -338,12 +339,17 @@ test.describe("WCAG 2.2 non-text contrast (1.4.11)", () => {
         ),
       ];
       return fields.map((field) => {
-        const border = luminance(toRgb(getComputedStyle(field).borderTopColor));
-        const white = 1;
-        return {
-          name: field.getAttribute("name") ?? field.textContent?.trim(),
-          ratio: (Math.max(border, white) + 0.05) / (Math.min(border, white) + 0.05),
-        };
+        // The page is graphite throughout; check against the field's own
+        // fill and the page, and keep the worse of the two.
+        const page = getComputedStyle(document.body).backgroundColor;
+        const border = luminance(toRgb(getComputedStyle(field).borderTopColor, page));
+        const fills = [page, getComputedStyle(field).backgroundColor].map((fill) =>
+          luminance(toRgb(fill, page)),
+        );
+        const ratio = Math.min(
+          ...fills.map((fill) => (Math.max(border, fill) + 0.05) / (Math.min(border, fill) + 0.05)),
+        );
+        return { name: field.getAttribute("name") ?? field.textContent?.trim(), ratio };
       });
     });
     expect(ratios.length).toBeGreaterThanOrEqual(6);

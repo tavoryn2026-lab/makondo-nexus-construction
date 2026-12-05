@@ -34,7 +34,7 @@ export function Wordmark({ tone = "dark", size = "md", className }: WordmarkProp
           className={cn(
             "font-display font-extrabold tracking-tight uppercase font-stretch-expanded",
             s.primary,
-            tone === "dark" ? "text-white" : "text-charcoal-950",
+            tone === "dark" ? "text-white" : "text-white",
           )}
         >
           {brand.wordmark.primary}
@@ -43,7 +43,7 @@ export function Wordmark({ tone = "dark", size = "md", className }: WordmarkProp
           className={cn(
             "mt-1.5 font-mono font-medium tracking-[0.42em] uppercase",
             s.secondary,
-            tone === "dark" ? "text-steel-300" : "text-charcoal-600",
+            tone === "dark" ? "text-steel-300" : "text-steel-300",
           )}
         >
           {brand.wordmark.secondary}

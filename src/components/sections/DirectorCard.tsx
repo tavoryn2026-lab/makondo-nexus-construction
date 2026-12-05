@@ -17,14 +17,14 @@ export function DirectorCard({ name, role, roles, diploma }: DirectorCardProps) 
     .map((part) => part[0])
     .join("");
   return (
-    <div className="relative border border-charcoal-800 bg-charcoal-950 blueprint-grid p-8 text-white sm:p-10">
+    <div className="relative rounded-xl glass p-8 text-white sm:p-10">
       <div
         aria-hidden="true"
-        className="absolute -top-3 -right-3 h-20 w-20 border-t-4 border-r-4 border-green-500"
+        className="absolute -top-2 -right-2 h-16 w-16 rounded-tr-xl border-t-2 border-r-2 border-lime-400"
       />
       <div
         aria-hidden="true"
-        className="flex size-20 items-center justify-center border-2 border-blue-400 font-display text-3xl font-extrabold text-blue-400 font-stretch-expanded"
+        className="flex size-20 items-center justify-center rounded-lg border border-lime-400/60 bg-lime-400/10 font-display text-3xl font-extrabold text-lime-400 font-stretch-expanded"
       >
         {initials}
       </div>

@@ -34,20 +34,12 @@ export function SectionHeading({
   return (
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow ? (
-        <Eyebrow tone={tone} className={cn("mb-4", align === "center" && "justify-center")}>
-          {eyebrow}
-        </Eyebrow>
+        <Eyebrow className={cn("mb-4", align === "center" && "justify-center")}>{eyebrow}</Eyebrow>
       ) : null}
       <Heading id={id} className={cn(sizeByLevel[Heading], tone === "dark" && "text-white")}>
         {title}
       </Heading>
-      {intro ? (
-        <p
-          className={cn("mt-5 text-lead", tone === "dark" ? "text-steel-300" : "text-charcoal-600")}
-        >
-          {intro}
-        </p>
-      ) : null}
+      {intro ? <p className="mt-5 text-lead text-steel-300">{intro}</p> : null}
     </div>
   );
 }

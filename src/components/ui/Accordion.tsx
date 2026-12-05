@@ -26,14 +26,14 @@ export function Accordion({ items, name, className }: AccordionProps) {
     <div className={cn("divide-y divide-current/15 border-y border-current/15", className)}>
       {items.map((item) => (
         <details key={item.id} name={name} className="accordion-item group/accordion">
-          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-5 text-left font-display text-h3 font-semibold transition-colors hover:text-blue-700 [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-5 text-left font-display text-h3 font-semibold transition-colors hover:text-lime-400 [&::-webkit-details-marker]:hidden">
             {item.title}
             <ChevronDown
               aria-hidden="true"
-              className="size-5 shrink-0 text-blue-700 transition-transform duration-300 ease-out-expo group-open/accordion:rotate-180"
+              className="size-5 shrink-0 text-lime-400 transition-transform duration-300 ease-out-expo group-open/accordion:rotate-180"
             />
           </summary>
-          <div className="max-w-3xl pb-6 text-charcoal-600">{item.content}</div>
+          <div className="max-w-3xl pb-6 text-steel-300">{item.content}</div>
         </details>
       ))}
     </div>

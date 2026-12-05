@@ -39,23 +39,23 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           <div className="grid min-w-0 grid-cols-1 gap-10 lg:col-span-8">
             <div className="grid gap-6 sm:grid-cols-2">
-              <div className="border border-concrete-200 bg-white p-6">
+              <div className="rounded-xl glass p-6">
                 <h2 className="text-h3 font-semibold">{contact.send.title}</h2>
                 <ul className="mt-4 space-y-2 text-sm">
                   {contact.send.items.map((item) => (
                     <li key={item} className="flex gap-3">
-                      <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-blue-700" />
+                      <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-lime-400" />
                       {item}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="border border-concrete-200 bg-white p-6">
+              <div className="rounded-xl glass p-6">
                 <h2 className="text-h3 font-semibold">{contact.doNotSend.title}</h2>
                 <ul className="mt-4 space-y-2 text-sm">
                   {contact.doNotSend.items.map((item) => (
                     <li key={item} className="flex gap-3">
-                      <X aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-red-700" />
+                      <X aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-red-400" />
                       {item}
                     </li>
                   ))}
@@ -69,9 +69,9 @@ export default function ContactPage() {
             className="grid min-w-0 grid-cols-1 gap-6 lg:sticky lg:top-28 lg:col-span-4"
           >
             <ContactChannels {...contact.channels} />
-            <ul className="space-y-3 text-sm text-charcoal-600">
+            <ul className="space-y-3 text-sm text-steel-300">
               {contact.terms.map((term) => (
-                <li key={term} className="border-l-2 border-green-500 pl-3">
+                <li key={term} className="border-l-2 border-lime-400 pl-3">
                   {term}
                 </li>
               ))}

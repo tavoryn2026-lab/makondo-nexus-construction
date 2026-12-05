@@ -34,7 +34,7 @@ export function IntroSplit({
     <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
       <div className={cn("lg:col-span-6", reverse && "lg:order-2")}>
         <SectionHeading id={titleId} eyebrow={eyebrow} title={title} />
-        <div className="mt-6 space-y-4 text-charcoal-600">
+        <div className="mt-6 space-y-4 text-steel-300">
           {body.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -49,7 +49,7 @@ export function IntroSplit({
       <Reveal className={cn("relative lg:col-span-6", reverse && "lg:order-1")}>
         <div
           aria-hidden="true"
-          className="absolute -bottom-3 -left-3 h-24 w-24 border-b-4 border-l-4 border-green-500 sm:-bottom-4 sm:-left-4"
+          className="absolute -bottom-3 -left-3 h-24 w-24 border-b-4 border-l-4 border-lime-400 sm:-bottom-4 sm:-left-4"
         />
         <Image
           src={image.src}

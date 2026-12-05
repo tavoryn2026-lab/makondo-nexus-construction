@@ -13,8 +13,8 @@ export function TextLink({ tone = "light", className, ...props }: TextLinkProps)
       className={cn(
         "font-medium underline decoration-1 underline-offset-4 transition-[text-decoration-color,text-decoration-thickness,color] duration-200 hover:decoration-2 focus-visible:decoration-2",
         tone === "dark"
-          ? "text-white decoration-white/40 hover:decoration-green-500 focus-visible:decoration-green-500"
-          : "text-charcoal-950 decoration-charcoal-950/30 hover:text-blue-700 hover:decoration-blue-700 focus-visible:text-blue-700 focus-visible:decoration-blue-700",
+          ? "text-white decoration-white/40 hover:decoration-lime-400 focus-visible:decoration-lime-400"
+          : "text-white decoration-white/30 hover:text-lime-400 hover:decoration-lime-400 focus-visible:text-lime-400 focus-visible:decoration-lime-400",
         className,
       )}
       {...props}

@@ -231,8 +231,8 @@ export function ConstructionScene({
     >
       <defs>
         <linearGradient id={ref("beam")} x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#6aa6f2" />
-          <stop offset="1" stopColor="#5fd39a" />
+          <stop offset="0" stopColor="#9aa0a9" />
+          <stop offset="1" stopColor="#c2f14b" />
         </linearGradient>
         <radialGradient id={ref("fade")} cx="0.55" cy="0.55" r="0.6">
           <stop offset="0.55" stopColor="#fff" />
@@ -247,9 +247,9 @@ export function ConstructionScene({
       </defs>
 
       <g mask={`url(#${ref("mask")})`}>
-        <path d={scene.ground.join("")} stroke="#6aa6f2" strokeOpacity="0.12" strokeWidth="1" />
+        <path d={scene.ground.join("")} stroke="#9aa0a9" strokeOpacity="0.12" strokeWidth="1" />
       </g>
-      <path d={scene.slabs.join("")} fill="#6aa6f2" fillOpacity="0.05" stroke="none" />
+      <path d={scene.slabs.join("")} fill="#9aa0a9" fillOpacity="0.05" stroke="none" />
 
       <g className="scene-draw">
         <path
@@ -269,7 +269,7 @@ export function ConstructionScene({
       </g>
       <path
         d={scene.pending.join("")}
-        stroke="#6aa6f2"
+        stroke="#9aa0a9"
         strokeOpacity="0.6"
         strokeWidth="1.4"
         strokeDasharray="4 6"
@@ -284,27 +284,27 @@ export function ConstructionScene({
       />
       <path d={scene.glow.join("")} stroke={`url(#${ref("beam")})`} strokeWidth="2.2" />
 
-      <g stroke="#6aa6f2" strokeOpacity="0.55" strokeWidth="1">
+      <g stroke="#9aa0a9" strokeOpacity="0.55" strokeWidth="1">
         <path d={scene.dims.join("")} />
       </g>
-      <g fontFamily="ui-monospace, monospace" fontSize="11" fill="#a8a9ad" letterSpacing="1">
+      <g fontFamily="ui-monospace, monospace" fontSize="11" fill="#7c838d" letterSpacing="1">
         {scene.bubbles.map((b) => (
           <g key={b.label}>
-            <circle cx={b.x} cy={b.y} r="11" fill="#1a1b1e" stroke="#6aa6f2" strokeOpacity="0.6" />
-            <text x={b.x} y={b.y + 4} textAnchor="middle" fill="#6aa6f2">
+            <circle cx={b.x} cy={b.y} r="11" fill="#0a0b0d" stroke="#9aa0a9" strokeOpacity="0.6" />
+            <text x={b.x} y={b.y + 4} textAnchor="middle" fill="#9aa0a9">
               {b.label}
             </text>
           </g>
         ))}
         {scene.levels.map((l) => (
           <g key={l.label}>
-            <path d={`M${l.x - 4} ${l.y}h44`} stroke="#5fd39a" strokeOpacity="0.6" />
+            <path d={`M${l.x - 4} ${l.y}h44`} stroke="#c2f14b" strokeOpacity="0.6" />
             <text x={l.x + 48} y={l.y + 4}>
               {l.label}
             </text>
           </g>
         ))}
-        <text x={scene.dimLabel.x} y={scene.dimLabel.y + 18} textAnchor="middle" fill="#6aa6f2">
+        <text x={scene.dimLabel.x} y={scene.dimLabel.y + 18} textAnchor="middle" fill="#9aa0a9">
           GRID A–F
         </text>
       </g>

@@ -16,13 +16,13 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-green-500 text-charcoal-950 hover:bg-green-400 focus-visible:bg-green-400 active:bg-green-600 shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.18)] hover:shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.18),0_0_36px_-6px_rgb(61_187_126/0.65)] focus-visible:shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.18),0_0_36px_-6px_rgb(61_187_126/0.65)]",
+    "bg-lime-400 text-charcoal-950 hover:bg-lime-300 focus-visible:bg-lime-300 active:bg-lime-500 shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.18)] hover:shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.18),0_0_36px_-6px_rgb(194_241_75/0.45)] focus-visible:shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.18),0_0_36px_-6px_rgb(194_241_75/0.45)]",
   secondary:
-    "border border-white/40 text-white hover:border-white hover:bg-white hover:text-charcoal-950 focus-visible:border-white focus-visible:bg-white focus-visible:text-charcoal-950",
+    "border border-white/40 text-white hover:border-white hover:bg-charcoal-800 hover:text-white focus-visible:border-white focus-visible:bg-charcoal-800 focus-visible:text-white",
   outline:
-    "border border-charcoal-950/30 text-charcoal-950 hover:border-charcoal-950 hover:bg-charcoal-950 hover:text-white focus-visible:border-charcoal-950 focus-visible:bg-charcoal-950 focus-visible:text-white",
+    "border border-white/25 text-white hover:border-white/60 hover:bg-charcoal-950 hover:text-white focus-visible:border-white/60 focus-visible:bg-charcoal-950 focus-visible:text-white",
   ghost:
-    "px-0! text-current underline-offset-4 hover:text-blue-700 hover:underline focus-visible:text-blue-700 focus-visible:underline",
+    "px-0! text-current underline-offset-4 hover:text-lime-400 hover:underline focus-visible:text-lime-400 focus-visible:underline",
 };
 
 const sizes: Record<ButtonSize, string> = {

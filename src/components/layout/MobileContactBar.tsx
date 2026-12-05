@@ -19,7 +19,7 @@ export function MobileContactBar() {
         href={whatsapp.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex min-h-14 items-center justify-center gap-2 bg-green-500 font-semibold text-charcoal-950 hover:bg-green-400 focus-visible:bg-green-400"
+        className="flex min-h-14 items-center justify-center gap-2 bg-lime-400 font-semibold text-charcoal-950 hover:bg-lime-300 focus-visible:bg-lime-300"
       >
         <MessageCircle aria-hidden="true" className="size-5" />
         WhatsApp
@@ -27,7 +27,7 @@ export function MobileContactBar() {
       </a>
       <a
         href={phone.href}
-        className="flex min-h-14 items-center justify-center gap-2 font-semibold text-white hover:text-green-400 focus-visible:text-green-400"
+        className="flex min-h-14 items-center justify-center gap-2 font-semibold text-white hover:text-lime-300 focus-visible:text-lime-300"
       >
         <Phone aria-hidden="true" className="size-5" />
         Call

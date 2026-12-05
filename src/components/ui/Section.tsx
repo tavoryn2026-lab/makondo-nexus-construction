@@ -5,8 +5,8 @@ import { Container } from "./Container";
 export type SectionTone = "light" | "white" | "dark";
 
 const toneClasses: Record<SectionTone, string> = {
-  light: "bg-concrete-50 text-charcoal-950 blueprint-light",
-  white: "bg-white text-charcoal-950",
+  light: "bg-charcoal-950 text-white",
+  white: "bg-charcoal-900 text-white",
   dark: "bg-charcoal-950 text-white nexus-glow",
 };
 
@@ -23,7 +23,7 @@ interface SectionProps extends ComponentPropsWithoutRef<"section"> {
   containerClassName?: string;
 }
 
-/** A full-width page band with consistent vertical rhythm and a light or dark theme. */
+/** A full-width page band with consistent vertical rhythm and a graphite tone: base, raised or lit. */
 export function Section({
   tone = "light",
   spacing = "md",

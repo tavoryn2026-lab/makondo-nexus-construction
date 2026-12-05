@@ -18,11 +18,11 @@ export default function PrivacyPage() {
       <PageHero {...privacy.hero} />
       <Section tone="white" aria-label="Privacy notice">
         <div className="max-w-3xl">
-          <p className="text-sm text-charcoal-600">Last updated {privacy.updated}</p>
+          <p className="text-sm text-steel-300">Last updated {privacy.updated}</p>
           {privacy.sections.map((section) => (
             <section key={section.title} className="mt-10">
               <h2 className="text-h3 font-semibold">{section.title}</h2>
-              <div className="mt-4 space-y-4 text-charcoal-600">
+              <div className="mt-4 space-y-4 text-steel-300">
                 {section.body.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -33,14 +33,12 @@ export default function PrivacyPage() {
             <h2 id="privacy-contact-heading" className="text-h3 font-semibold">
               Privacy requests
             </h2>
-            <p className="mt-4 text-charcoal-600">
-              Send privacy requests to {privacyContact.name}:
-            </p>
+            <p className="mt-4 text-steel-300">Send privacy requests to {privacyContact.name}:</p>
             <ul className="mt-4 space-y-2">
               <li>
                 Email:{" "}
                 <a
-                  className="font-semibold [overflow-wrap:anywhere] text-blue-700 underline underline-offset-4 hover:text-charcoal-950"
+                  className="font-semibold [overflow-wrap:anywhere] text-lime-400 underline underline-offset-4 hover:text-white"
                   href={`mailto:${privacyContact.email}?subject=${encodeURIComponent("Privacy request")}`}
                 >
                   {privacyContact.email}
@@ -49,7 +47,7 @@ export default function PrivacyPage() {
               <li>
                 Phone:{" "}
                 <a
-                  className="font-semibold text-blue-700 underline underline-offset-4 hover:text-charcoal-950"
+                  className="font-semibold text-lime-400 underline underline-offset-4 hover:text-white"
                   href={`tel:${privacyContact.phoneInternational}`}
                 >
                   {privacyContact.phoneDisplay}
