@@ -11,16 +11,16 @@ professional company information.
 ## Stack
 
 - [Next.js 16.5](https://nextjs.org) (App Router, React Server Components, TypeScript strict)
-- [Tailwind CSS 4.3](https://tailwindcss.com) with design tokens in `src/app/globals.css`
+- [Tailwind CSS 4.3.5](https://tailwindcss.com) with design tokens in `src/app/globals.css`
 - `next/font` (Archivo, Inter, IBM Plex Mono), `next/image`, `lucide-react`
-- Zod for form validation
+- Zod for form validation (browser-only in this demo: the enquiry form sends and stores nothing)
 - ESLint, Prettier, Playwright with axe-core accessibility checks
 
 No database, CMS, analytics or hosting is configured.
 
 ## Getting started
 
-Requires Node.js 20.9 or later and pnpm 10.
+Requires Node.js 22.12 or later (24 LTS recommended, see `.nvmrc`) and pnpm 10.
 
 ```bash
 pnpm install
