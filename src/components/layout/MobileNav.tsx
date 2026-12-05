@@ -9,6 +9,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { cn } from "@/lib/cn";
 import type { CallToAction, ContactChannel, NavItem } from "@/types/content";
 import { isActivePath } from "./nav";
+import { BreakableText } from "@/components/ui/BreakableText";
 
 interface MobileNavProps {
   items: NavItem[];
@@ -133,7 +134,7 @@ export function MobileNav({ items, cta, contacts, notice }: MobileNavProps) {
                           : {})}
                         className="inline-flex min-h-10 items-center text-white underline decoration-lime-400 underline-offset-4"
                       >
-                        {c.value}
+                        <BreakableText text={c.value} />
                         {c.href.startsWith("https://") ? (
                           <span className="sr-only"> (opens in a new tab)</span>
                         ) : null}

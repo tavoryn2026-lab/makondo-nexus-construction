@@ -3,6 +3,7 @@ import { Section } from "@/components/ui/Section";
 import { facts } from "@/content/facts";
 import { privacy } from "@/content/privacy";
 import { buildMetadata } from "@/lib/seo";
+import { BreakableText } from "@/components/ui/BreakableText";
 
 export const metadata = buildMetadata({
   title: "Privacy",
@@ -41,7 +42,7 @@ export default function PrivacyPage() {
                   className="font-semibold [overflow-wrap:anywhere] text-lime-400 underline underline-offset-4 hover:text-white"
                   href={`mailto:${privacyContact.email}?subject=${encodeURIComponent("Privacy request")}`}
                 >
-                  {privacyContact.email}
+                  <BreakableText text={privacyContact.email} />
                 </a>
               </li>
               <li>

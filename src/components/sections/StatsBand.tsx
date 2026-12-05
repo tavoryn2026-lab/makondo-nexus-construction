@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui/Container";
+import { cn } from "@/lib/cn";
 
 interface Stat {
   value: string;
@@ -21,7 +22,15 @@ export function StatsBand({ stats, label }: { stats: Stat[]; label: string }) {
               className="relative flex flex-col-reverse gap-3 border-white/10 px-5 py-7 sm:px-8 sm:py-9 lg:[&:not(:first-child)]:border-l [&:nth-child(even)]:border-l [&:nth-child(n+3)]:border-t lg:[&:nth-child(n+3)]:border-t-0"
             >
               <dt className="text-sm text-steel-300">{stat.label}</dt>
-              <dd className="font-display text-[clamp(1.375rem,0.9rem+1.8vw,2.375rem)] leading-none font-extrabold [overflow-wrap:anywhere] sm:font-stretch-expanded">
+              <dd
+                className={cn(
+                  "font-display leading-none font-extrabold [overflow-wrap:anywhere]",
+                  // A word (such as "Nationwide") is set narrower so it never breaks mid-word.
+                  stat.value.length > 6
+                    ? "text-[clamp(1.125rem,0.7rem+1.3vw,1.875rem)]"
+                    : "text-[clamp(1.375rem,0.9rem+1.8vw,2.375rem)] sm:font-stretch-expanded",
+                )}
+              >
                 <span className="text-gradient-nexus">{stat.value}</span>
               </dd>
               <span

@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/content/site";
 import type { ContactChannel } from "@/types/content";
+import { BreakableText } from "@/components/ui/BreakableText";
 
 const contactIcons: Record<keyof typeof site.contact, ComponentType<SVGProps<SVGSVGElement>>> = {
   whatsapp: MessageCircle,
@@ -31,7 +32,7 @@ function ContactRow({ id, item }: { id: keyof typeof site.contact; item: Contact
             {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className={linkClasses}
           >
-            {item.value}
+            <BreakableText text={item.value} />
             {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
           </a>
         ) : (

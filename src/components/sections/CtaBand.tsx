@@ -5,6 +5,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/content/site";
 import type { CtaBandContent } from "@/types/content";
+import { BreakableText } from "@/components/ui/BreakableText";
 
 const channels = [
   { key: "whatsapp", Icon: MessageCircle, item: site.contact.whatsapp },
@@ -65,7 +66,7 @@ export function CtaBand({ content }: { content: CtaBandContent }) {
                       {item.label}
                     </span>
                     <span className="mt-0.5 block text-sm font-semibold [overflow-wrap:anywhere] text-white">
-                      {item.value}
+                      <BreakableText text={item.value} />
                     </span>
                     {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
                   </span>

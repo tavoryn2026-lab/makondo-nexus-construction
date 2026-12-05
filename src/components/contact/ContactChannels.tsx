@@ -2,6 +2,7 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 import { site } from "@/content/site";
 import type { ContactChannel } from "@/types/content";
+import { BreakableText } from "@/components/ui/BreakableText";
 
 type ChannelKey = keyof typeof site.contact;
 
@@ -36,7 +37,7 @@ export function ContactChannels({ title, intro }: { title: string; intro: string
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     className="inline-flex min-h-10 items-center [overflow-wrap:anywhere] text-white underline decoration-lime-400 underline-offset-4 hover:text-lime-300"
                   >
-                    {item.value}
+                    <BreakableText text={item.value} />
                     {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
                   </a>
                 ) : (
