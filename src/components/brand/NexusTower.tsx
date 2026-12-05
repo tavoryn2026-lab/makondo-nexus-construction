@@ -1,4 +1,21 @@
 import { cn } from "@/lib/cn";
+import { AnimatedCrane } from "./AnimatedCrane";
+import { MotionToggle } from "./MotionToggle";
+import { craneBounds, craneStatic } from "./crane-motion";
+import {
+  ANNEX as BASE_ANNEX,
+  FLOOR,
+  FRAME_FLOORS,
+  GLASS_FLOORS,
+  LEVELS,
+  PODIUM as BASE_PODIUM,
+  SOLID_FLOORS,
+  TOWER,
+  f,
+  iso,
+  path,
+  seg,
+} from "./tower-geometry";
 
 /**
  * Hero illustration: one building read from drawing to built. The lower
@@ -12,34 +29,6 @@ import { cn } from "@/lib/cn";
  * motion is allowed, the wireframe draws itself once on load and the layers
  * drift a little as the page scrolls (see `.tower-*` in globals.css).
  */
-
-type P3 = [number, number, number];
-
-const S = 46; // pixels per grid unit
-const COS = Math.cos(Math.PI / 6);
-const SIN = Math.sin(Math.PI / 6);
-const FLOOR = 0.62; // storey height in grid units
-
-function iso([x, y, z]: P3): [number, number] {
-  return [(x - y) * COS * S, (x + y) * SIN * S - z * S];
-}
-
-const f = (n: number) => n.toFixed(1);
-
-function path(points: P3[], close = true) {
-  return (
-    points
-      .map((p, i) => {
-        const [x, y] = iso(p);
-        return `${i ? "L" : "M"}${f(x)} ${f(y)}`;
-      })
-      .join("") + (close ? "Z" : "")
-  );
-}
-
-function seg(a: P3, b: P3) {
-  return path([a, b], false);
-}
 
 interface Box {
   x0: number;
@@ -113,18 +102,11 @@ function windowBands(b: Box, floors: number[]) {
   return out;
 }
 
-const PODIUM: Box = { x0: 0, x1: 6.4, y0: 0, y1: 4.4, z0: 0, z1: 1.1 };
-const ANNEX: Box = { x0: 4.7, x1: 7.1, y0: 3.1, y1: 5.3, z0: 0, z1: 1.5 };
-const TOWER = { x0: 1.1, x1: 4.6, y0: 0.6, y1: 3.4 };
-const SOLID_FLOORS = 3;
-const GLASS_FLOORS = 4;
-const FRAME_FLOORS = 3;
+const PODIUM: Box = BASE_PODIUM;
+const ANNEX: Box = BASE_ANNEX;
 
 function build() {
-  const base = PODIUM.z1;
-  const solidTop = base + SOLID_FLOORS * FLOOR;
-  const glassTop = solidTop + GLASS_FLOORS * FLOOR;
-  const frameTop = glassTop + FRAME_FLOORS * FLOOR;
+  const { base, solidTop, glassTop, frameTop } = LEVELS;
 
   const solid: Box = { ...TOWER, z0: base, z1: solidTop };
   const glass: Box = { ...TOWER, z0: solidTop, z1: glassTop };
@@ -191,60 +173,20 @@ function build() {
     false,
   );
 
-  // Tower crane, standing behind the building on the right.
-  const mx = 6.9;
-  const my = 0.2;
-  const w = 0.26;
-  const mastTop = frameTop + 2.1;
-  const crane: string[] = [];
-  const mastCorners: [number, number][] = [
-    [mx, my],
-    [mx + w, my],
-    [mx + w, my + w],
-    [mx, my + w],
-  ];
-  for (const [x, y] of mastCorners) crane.push(seg([x, y, 0], [x, y, mastTop]));
-  for (let z = 0; z < mastTop - 0.01; z += 0.45) {
-    crane.push(seg([mx, my + w, z], [mx + w, my + w, z + 0.45]));
-    crane.push(seg([mx + w, my, z], [mx + w, my + w, z + 0.45]));
-  }
-  const jz = mastTop;
-  const jibEnd = -1.2;
-  const counter = mx + 2.4;
-  crane.push(
-    seg([jibEnd, my, jz], [counter, my, jz]),
-    seg([jibEnd, my + w, jz], [counter, my + w, jz]),
-    seg([jibEnd, my, jz], [jibEnd, my + w, jz]),
-    seg([mx + w / 2, my + w / 2, jz], [mx + w / 2, my + w / 2, jz + 1.1]),
-    seg([mx + w / 2, my + w / 2, jz + 1.1], [jibEnd + 1.2, my + w / 2, jz]),
-    seg([mx + w / 2, my + w / 2, jz + 1.1], [counter, my + w / 2, jz]),
-  );
-  for (let x = jibEnd; x < mx; x += 0.5) crane.push(seg([x, my, jz], [x + 0.5, my + w, jz]));
-  const counterWeight = faces({
-    x0: counter - 0.7,
-    x1: counter,
-    y0: my - 0.05,
-    y1: my + w + 0.05,
-    z0: jz - 0.5,
-    z1: jz,
-  });
-  const cab = faces({ x0: mx + w, x1: mx + w + 0.3, y0: my, y1: my + w, z0: jz - 0.4, z1: jz });
-  const hookX = (TOWER.x0 + TOWER.x1) / 2 + 0.2;
-  const hookTop: P3 = [hookX, my + w / 2, jz];
-  const beamZ = frameTop + 0.75;
-  crane.push(seg(hookTop, [hookX, my + w / 2, beamZ + 0.25]));
-  const load = faces({
-    x0: hookX - 1.1,
-    x1: hookX + 1.1,
-    y0: my + w / 2 - 0.08,
-    y1: my + w / 2 + 0.08,
-    z0: beamZ - 0.12,
-    z1: beamZ,
-  });
-  const slings = [
-    seg([hookX, my + w / 2, beamZ + 0.25], [hookX - 0.9, my + w / 2, beamZ]),
-    seg([hookX, my + w / 2, beamZ + 0.25], [hookX + 0.9, my + w / 2, beamZ]),
-  ];
+  // Tower crane: the mast and laydown stack are static; the slewing parts
+  // are drawn and animated by AnimatedCrane.
+  const crane = craneStatic();
+
+  // Distant skyline for depth: faint, flat blocks far behind the site.
+  const skyline = [
+    { x: -3.4, y: -2.6, w: 1.4, d: 1.2, h: 3.2 },
+    { x: -1.2, y: -4.2, w: 1.6, d: 1.4, h: 5.6 },
+    { x: 1.4, y: -4.6, w: 1.2, d: 1.2, h: 4.2 },
+    { x: 3.4, y: -4.4, w: 1.8, d: 1.4, h: 6.4 },
+    { x: 6.2, y: -4, w: 1.3, d: 1.2, h: 3.6 },
+    { x: 8.4, y: -3.4, w: 1.6, d: 1.4, h: 4.8 },
+    { x: 10.4, y: -2.4, w: 1.2, d: 1.2, h: 2.6 },
+  ].map((b) => faces({ x0: b.x, x1: b.x + b.w, y0: b.y, y1: b.y + b.d, z0: 0, z1: b.h }));
 
   // Level markers on the left, in drawing style.
   const levels = [base, solidTop, glassTop, frameTop].map((z, i) => {
@@ -263,14 +205,15 @@ function build() {
     solid: iso([(TOWER.x0 + TOWER.x1) / 2, TOWER.y1, base + FLOOR]),
   };
 
-  const all = [plate, ...crane].join("");
+  const all = [plate, crane.mast].join("");
   const nums = all.match(/-?\d+(\.\d+)?/g)!.map(Number);
-  const xs = nums.filter((_, i) => i % 2 === 0);
-  const ys = nums.filter((_, i) => i % 2 === 1);
+  const reach = craneBounds();
+  const xs = [...nums.filter((_, i) => i % 2 === 0), ...reach.xs];
+  const ys = [...nums.filter((_, i) => i % 2 === 1), ...reach.ys];
   const pad = 24;
   const box = {
     x: Math.min(...xs) - pad,
-    y: Math.min(...ys, iso([counter, my, jz + 1.1])[1]) - pad,
+    y: Math.min(...ys) - pad,
     w: 0,
     h: 0,
   };
@@ -299,10 +242,7 @@ function build() {
     pending,
     active,
     crane,
-    counterWeight,
-    cab,
-    load,
-    slings,
+    skyline,
     levels,
     callouts: {
       frame: pct(anchors.frame),
@@ -331,7 +271,14 @@ export function NexusTower({ id, className, labels = true }: NexusTowerProps) {
   const g = (name: string) => `${id}-${name}`;
   const url = (name: string) => `url(#${g(name)})`;
   return (
-    <div aria-hidden="true" className={cn("tower relative select-none", className)}>
+    <div className={cn("tower relative isolate select-none", className)}>
+      {/* Sky: drifting cloud banks and a slow atmospheric light (decorative). */}
+      <div aria-hidden="true" className="tower-sky pointer-events-none absolute inset-0 -z-10">
+        <span className="tower-light absolute top-[2%] left-[30%] size-[70%] rounded-full bg-[radial-gradient(closest-side,rgb(194_241_75/0.16),transparent)]" />
+        <span className="tower-cloud tower-cloud-1 absolute top-[4%] left-[-10%] h-[22%] w-[70%] rounded-full bg-[radial-gradient(closest-side,rgb(200_212_228/0.14),transparent)]" />
+        <span className="tower-cloud tower-cloud-2 absolute top-[18%] left-[35%] h-[16%] w-[60%] rounded-full bg-[radial-gradient(closest-side,rgb(200_212_228/0.11),transparent)]" />
+        <span className="tower-cloud tower-cloud-3 absolute top-[34%] left-[-5%] h-[14%] w-[50%] rounded-full bg-[radial-gradient(closest-side,rgb(200_212_228/0.08),transparent)]" />
+      </div>
       <svg
         className="scene tower-svg relative block h-auto w-full"
         viewBox={`${f(T.box.x)} ${f(T.box.y)} ${f(T.box.w)} ${f(T.box.h)}`}
@@ -382,18 +329,23 @@ export function NexusTower({ id, className, labels = true }: NexusTowerProps) {
           <path d={T.grid.join("")} stroke="#ffffff" strokeOpacity="0.06" strokeWidth="1" />
         </g>
 
-        {/* Crane (behind the building) */}
+        {/* Distant skyline, for depth (drifts slowly with scroll) */}
+        <g className="tower-layer-far" opacity="0.55">
+          {T.skyline.map((block, i) => (
+            <g key={i}>
+              <path d={block.front} fill="#101216" />
+              <path d={block.side} fill="#15181d" />
+              <path d={block.top} fill="#1c2026" />
+            </g>
+          ))}
+        </g>
+
+        {/* Crane mast and laydown stack (static, behind the building) */}
         <g className="tower-layer-crane" stroke="#9aa0a9" strokeOpacity="0.7" strokeWidth="1.1">
-          <path d={T.crane.join("")} strokeLinecap="round" />
-          <path d={T.counterWeight.top} fill="#2b313a" />
-          <path d={T.counterWeight.front} fill="#101216" />
-          <path d={T.counterWeight.side} fill="#1c2026" />
-          <path d={T.cab.front} fill="#c2f14b" fillOpacity="0.85" stroke="none" />
-          <path d={T.cab.side} fill="#86b020" stroke="none" />
-          <path d={T.slings.join("")} strokeOpacity="0.5" />
-          <path d={T.load.top} fill="#c2f14b" stroke="none" />
-          <path d={T.load.front} fill="#86b020" stroke="none" />
-          <path d={T.load.side} fill="#5f7d16" stroke="none" />
+          <path d={T.crane.mast} strokeLinecap="round" />
+          {T.crane.stack.map((face, i) => (
+            <path key={i} d={face.d} fill={face.fill} stroke="none" />
+          ))}
         </g>
 
         {/* Building */}
@@ -465,6 +417,9 @@ export function NexusTower({ id, className, labels = true }: NexusTowerProps) {
           <path d={T.annex.top} fill={url("top")} stroke="#ffffff" strokeOpacity="0.14" />
         </g>
 
+        {/* Slewing jib, trolley, hoist and load: above the building */}
+        <AnimatedCrane />
+
         {/* Level markers */}
         <g className="tower-layer-back" fontFamily="var(--font-plex-mono), monospace" fontSize="12">
           {T.levels.map((level) => (
@@ -483,7 +438,10 @@ export function NexusTower({ id, className, labels = true }: NexusTowerProps) {
       </svg>
 
       {labels ? (
-        <div className="tower-layer-labels pointer-events-none absolute inset-0 hidden sm:block">
+        <div
+          aria-hidden="true"
+          className="tower-layer-labels pointer-events-none absolute inset-0 hidden sm:block"
+        >
           {callouts.map((item) => (
             <span
               key={item.key}
@@ -512,6 +470,7 @@ export function NexusTower({ id, className, labels = true }: NexusTowerProps) {
           </span>
         </div>
       ) : null}
+      <MotionToggle />
     </div>
   );
 }

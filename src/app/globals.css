@@ -384,11 +384,12 @@ html:has(dialog[open]) {
 /*
  * HERO TOWER AND INTERFACE MOCK-UPS
  *
- * The wireframe floors draw themselves once on load; the tower's layers
+ * The wireframe floors draw themselves once on load; the skyline and labels
  * drift a little as the page scrolls (parallax); the mock-up status light
- * pulses three times and stops (WCAG 2.2.2: nothing moves for more than five
- * seconds). All of it is off for reduced motion, and the resting state of
- * every element is its final state.
+ * pulses three times and stops. The crane (AnimatedCrane.tsx), clouds and
+ * light loop, so the hero has a pause button (WCAG 2.2.2), and they only
+ * start once that button has mounted. All of it is off for reduced motion,
+ * and the resting state of every element is its final state.
  */
 @keyframes tower-rise {
   from {
@@ -406,6 +407,26 @@ html:has(dialog[open]) {
 @keyframes parallax-fast {
   to {
     transform: translateY(-64px);
+  }
+}
+
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-6%);
+  }
+  to {
+    transform: translateX(10%);
+  }
+}
+
+@keyframes light-breathe {
+  from {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04);
   }
 }
 
@@ -433,6 +454,12 @@ html:has(dialog[open]) {
   }
 }
 
+/* The pause control works only with JavaScript, so it stays hidden until
+   MotionToggle has mounted and switched the motion on. */
+.tower:not([data-motion="on"]) .motion-toggle {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .tower-draw path {
     stroke-dasharray: 1;
@@ -457,8 +484,8 @@ html:has(dialog[open]) {
   }
 
   @supports (animation-timeline: scroll()) {
-    .tower-layer-crane {
-      animation: parallax-fast linear both;
+    .tower-layer-far {
+      animation: parallax-slow linear both;
       animation-timeline: scroll(root);
       animation-range: 0 100vh;
     }
@@ -467,6 +494,31 @@ html:has(dialog[open]) {
       animation-timeline: scroll(root);
       animation-range: 0 100vh;
     }
+  }
+
+  /* Sky: only once JavaScript has mounted the pause control (data-motion),
+     so motion that loops always comes with a way to stop it. */
+  .tower[data-motion="on"] .tower-cloud-1 {
+    animation: cloud-drift 70s ease-in-out infinite alternate;
+  }
+  .tower[data-motion="on"] .tower-cloud-2 {
+    animation: cloud-drift 95s ease-in-out -30s infinite alternate-reverse;
+  }
+  .tower[data-motion="on"] .tower-cloud-3 {
+    animation: cloud-drift 120s ease-in-out -60s infinite alternate;
+  }
+  .tower[data-motion="on"] .tower-light {
+    animation: light-breathe 9s ease-in-out infinite alternate;
+  }
+  .tower[data-paused] .tower-sky * {
+    animation-play-state: paused;
+  }
+
+  /* Home hero: a slower, staggered entrance for the eyebrow, intro, buttons
+     and fact strip. The h1 is never animated, so it paints at once. */
+  .hero-cinematic [data-enter] {
+    animation-duration: 900ms;
+    animation-delay: calc(120ms + var(--enter-step, 0) * 140ms);
   }
 
   @supports (animation-timeline: view()) {

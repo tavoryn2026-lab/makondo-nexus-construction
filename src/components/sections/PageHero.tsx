@@ -47,7 +47,12 @@ export function PageHero({
   const hasMedia = Boolean(image ?? visual);
   const large = size === "large";
   return (
-    <section className="relative isolate overflow-hidden bg-charcoal-950 nexus-glow text-white">
+    <section
+      className={cn(
+        "relative isolate overflow-hidden bg-charcoal-950 nexus-glow text-white",
+        large && "hero-cinematic",
+      )}
+    >
       {/* Blueprint construction scene behind the hero (decorative). On
           large screens it sits to the right, faded into the text side. */}
       {image || visual ? null : (
@@ -103,9 +108,19 @@ export function PageHero({
           >
             {intro}
           </p>
-          {/* Buttons and preview notices are never animated, so they
-              are visible and usable from the first frame. */}
-          {children ? <div className="mt-10">{children}</div> : null}
+          {/* Buttons and preview notices are not animated on inner pages, so
+              they are usable from the first frame. On the home page (no
+              notices in the hero) the buttons join the timed entrance. */}
+          {children ? (
+            <div
+              className="mt-10"
+              {...(large
+                ? { "data-enter": "", style: { "--enter-step": 2 } as CSSProperties }
+                : {})}
+            >
+              {children}
+            </div>
+          ) : null}
         </div>
         {hasMedia ? (
           <div
@@ -134,7 +149,11 @@ export function PageHero({
         ) : null}
       </Container>
       {footer ? (
-        <div className="relative border-t border-white/10 bg-charcoal-950/60 backdrop-blur-sm">
+        <div
+          data-enter=""
+          style={{ "--enter-step": 4 } as CSSProperties}
+          className="relative border-t border-white/10 bg-charcoal-950/60 backdrop-blur-sm"
+        >
           <Container>{footer}</Container>
         </div>
       ) : null}
