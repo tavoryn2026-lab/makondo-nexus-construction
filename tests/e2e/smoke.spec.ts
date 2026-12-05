@@ -21,6 +21,11 @@ for (const route of routes) {
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
       expect(overflow).toBe(0);
+      // A section that clips its overflow can hide a too-wide column, so also
+      // check that the h1 and intro sit inside the viewport.
+      const width = await page.evaluate(() => document.documentElement.clientWidth);
+      const box = await page.locator("main h1").boundingBox();
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1);
     });
 
     test("has no detectable WCAG 2.2 AA violations", async ({ page }) => {

@@ -110,7 +110,7 @@ export function PageHero({
         {hasMedia ? (
           <div
             className={cn(
-              "relative",
+              "relative min-w-0",
               large
                 ? "-mx-4 sm:mx-0 lg:col-span-6 lg:-mr-24 lg:-ml-4 xl:-mr-32"
                 : "lg:col-span-6 lg:pl-6 xl:pl-10",
