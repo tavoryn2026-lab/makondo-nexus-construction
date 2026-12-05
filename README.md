@@ -45,7 +45,7 @@ pnpm dev          # http://localhost:3000
 public/brand        Logo files (placeholders until real assets arrive)
 public/images       Photography, credited in CREDITS.md
 src/app             Routes, layout, metadata files, global styles and tokens
-src/components      brand, layout, sections, projects, forms, ui
+src/components      brand (logo), layout (header, menu, footer), ui (buttons, sections...)
 src/content         All site copy and data as typed TypeScript
 src/config/brand.ts Logo mode and brand asset paths
 src/lib             Formatting (ZAR, dates), SEO helpers, utilities
@@ -54,7 +54,7 @@ tests/e2e           Playwright tests
 docs                Brand asset guide
 ```
 
-`/styleguide` shows the colour and type tokens and is excluded from search engines.
+`/styleguide` shows the logo, colour and type tokens and every UI component. It is excluded from search engines and the sitemap.
 
 ## Brand assets
 
