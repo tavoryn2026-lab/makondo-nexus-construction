@@ -42,8 +42,9 @@ images.directorPortrait` in `src/content/about.ts` (the profile card is then
    replaced by the photo), or pass `image` to the home `PageHero`.
 4. Add a row to `public/images/CREDITS.md`.
 
-Run `pnpm test:e2e`: the content tests fail if a photograph has no credit or
-alt text. Recommended sizes:
+Run `pnpm test:e2e`: the content tests fail if a photograph's file is missing,
+its alt text is too short or it is still marked as a placeholder. Recommended
+sizes:
 
 | Use                        | Minimum size   | Aspect ratio |
 | -------------------------- | -------------- | ------------ |
