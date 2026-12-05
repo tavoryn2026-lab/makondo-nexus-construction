@@ -176,16 +176,16 @@ test.describe("demonstration enquiry form", () => {
     await expect(page.getByLabel(/^Project province/)).toBeFocused();
   });
 
-  // Kept apart from the test above: in Firefox, running axe in the same page
-  // straight after Playwright's accessible-description query crashes the
-  // browser tab (a test-tool interaction, reproduced in CI; see
-  // docs/QA-REPORT.md). The page state checked here is the same.
+  // Kept apart from the test above, and without a focus assertion: in
+  // Firefox, running axe straight after Playwright's toBeFocused() on a form
+  // field crashes the browser tab (reproduced and narrowed down in CI; see
+  // docs/QA-REPORT.md). The page state is the same, and focus is asserted in
+  // the test above.
   test("the error state has no detectable WCAG 2.2 AA violations", async ({ page }) => {
     await page.getByRole("button", { name: "Check my enquiry" }).click();
     const summary = page.getByRole("main").getByRole("alert");
     await expect(summary).toContainText("There are 9 problems with your enquiry");
     await summary.getByRole("link", { name: /Select the province/ }).click();
-    await expect(page.getByLabel(/^Project province/)).toBeFocused();
     const results = await analyzeAccessibility(page, [
       "wcag2a",
       "wcag2aa",

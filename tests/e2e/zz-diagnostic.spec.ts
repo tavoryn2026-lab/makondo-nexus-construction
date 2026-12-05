@@ -55,8 +55,16 @@ const axeNoContrast: Step = async (page) => {
 test("diagnose Firefox crash in the form error state", async ({ browser, browserName }) => {
   test.skip(browserName !== "firefox", "Firefox only");
   test.setTimeout(900_000);
+  const activeIsProvince: Step = async (page) => {
+    const ok = await page.evaluate(() => document.activeElement?.tagName === "SELECT");
+    if (!ok) throw new Error("province not focused");
+  };
   const variants: [string, Step[], boolean?][] = [
-    ["axe only (no submit)", [axe]],
+    ["submit, link, settle, axe (new test)", [submit, link, settle, axe]],
+    ["submit, link, evaluate focus, settle, axe", [submit, link, activeIsProvince, settle, axe]],
+    ["submit, link, focused, wait, axe", [submit, link, focused, wait, axe]],
+    ["submit, link, focused, axe", [submit, link, focused, axe]],
+
     ["submit, axe", [submit, axe]],
     ["submit, wait, axe", [submit, wait, axe]],
     ["submit, link, axe", [submit, link, axe]],
