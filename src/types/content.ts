@@ -25,8 +25,16 @@ export interface ImageAsset {
   alt: string;
   width: number;
   height: number;
-  /** Key into public/images/CREDITS.md for photographer attribution. */
-  creditId?: string;
+  /** Photographer attribution; every photograph we did not create needs one. */
+  credit?: ImageCredit;
+}
+
+export interface ImageCredit {
+  photographer: string;
+  /** Photographer's profile or the photo page on the source site. */
+  sourceUrl: string;
+  source: "Unsplash";
+  licence: "Unsplash License";
 }
 
 export interface NavItem {
@@ -47,9 +55,13 @@ export interface Service {
   audience: ClientType[];
   inclusions: string[];
   deliverables: string[];
-  icon: string;
+  icon: ServiceIcon;
   image: ImageAsset;
 }
+
+/** lucide-react icon names used for services. */
+export type ServiceIcon =
+  "Home" | "Building2" | "Hammer" | "Construction" | "ClipboardList" | "PencilRuler";
 
 export interface Project {
   slug: string;
@@ -70,6 +82,7 @@ export interface Project {
     /** Fictional budget in rand (whole rands, no cents). */
     budgetZAR: number;
     durationMonths: number;
+    /** Slugs of the services involved. */
     services: string[];
   };
   coverImage: ImageAsset;
@@ -131,4 +144,85 @@ export interface SiteConfig {
     hours: ContactPlaceholder;
   };
   serviceAreas: SouthAfricanProvince[];
+}
+
+export interface PageHeroContent {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  image: ImageAsset;
+}
+
+export interface Principle {
+  title: string;
+  description: string;
+}
+
+export interface AudiencePanel {
+  audience: ClientType;
+  title: string;
+  description: string;
+  points: string[];
+  cta: CallToAction;
+  image: ImageAsset;
+}
+
+export interface CtaBandContent {
+  eyebrow: string;
+  title: string;
+  description: string;
+  primary: CallToAction;
+  secondary?: CallToAction;
+}
+
+export interface HomeContent {
+  hero: PageHeroContent & { primaryCta: CallToAction; secondaryCta: CallToAction };
+  intro: { eyebrow: string; title: string; body: string[]; image: ImageAsset; cta: CallToAction };
+  audiences: AudiencePanel[];
+  services: { eyebrow: string; title: string; intro: string };
+  projects: { eyebrow: string; title: string; intro: string };
+  process: { eyebrow: string; title: string; intro: string };
+  principles: { eyebrow: string; title: string; intro: string; items: Principle[] };
+  cta: CtaBandContent;
+}
+
+export interface AboutContent {
+  hero: PageHeroContent;
+  overview: { eyebrow: string; title: string; body: string[]; image: ImageAsset };
+  mission: { title: string; body: string };
+  vision: { title: string; body: string };
+  values: { eyebrow: string; title: string; intro: string; items: Value[] };
+  commitments: { eyebrow: string; title: string; intro: string; items: Principle[] };
+  areas: { eyebrow: string; title: string; intro: string };
+  cta: CtaBandContent;
+}
+
+export interface ServicesPageContent {
+  hero: PageHeroContent;
+  faq: { eyebrow: string; title: string; items: FaqItem[] };
+  cta: CtaBandContent;
+}
+
+export interface ProjectsPageContent {
+  hero: PageHeroContent;
+  notice: string;
+  cta: CtaBandContent;
+}
+
+export interface ProcessPageContent {
+  hero: PageHeroContent;
+  communication: { eyebrow: string; title: string; intro: string; items: Principle[] };
+  cta: CtaBandContent;
+}
+
+export interface ContactPageContent {
+  hero: PageHeroContent;
+  form: {
+    title: string;
+    intro: string;
+    demoNotice: string;
+    successTitle: string;
+    successBody: string;
+  };
+  consent: string;
 }
