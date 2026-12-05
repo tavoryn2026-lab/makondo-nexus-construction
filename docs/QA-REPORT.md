@@ -17,7 +17,7 @@ R1 (#8), R2 (#9) and R3 (#10).
 
 | Area             | Result                                                                                                                                                    |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Lighthouse       | Performance 98 to 100, best practices 100 on all 7 pages, mobile and desktop (median of up to 3 runs). Accessibility 100 on 6 pages, 96 on 1 (see below). |
+| Lighthouse       | Performance 96 to 100, best practices 100 on all 7 pages, mobile and desktop (median of up to 3 runs). Accessibility 100 on 6 pages, 96 on 1 (see below). |
 | SEO (Lighthouse) | 66 on every page, by design: the only failing SEO audit is "page is blocked from indexing", because the preview is noindex.                               |
 | Layout shift     | CLS 0.000 on every Lighthouse run.                                                                                                                        |
 | Browsers         | All tests pass in Chromium (desktop and Pixel 7) locally and in CI, and in Firefox and WebKit (desktop Safari and iPhone) in CI.                          |
@@ -53,25 +53,25 @@ are in milliseconds.
 
 | Page             | Scores               | LCP | TBT | CLS   | Runs |
 | ---------------- | -------------------- | --- | --- | ----- | ---- |
-| Home             | 100 / 100 / 100 / 66 | 911 | 78  | 0.000 | 3    |
-| Tender pricing   | 100 / 100 / 100 / 66 | 906 | 83  | 0.000 | 3    |
-| Business records | 98 / 96 / 100 / 66   | 757 | 172 | 0.000 | 2    |
-| About            | 98 / 100 / 100 / 66  | 761 | 157 | 0.000 | 3    |
-| Contact          | 100 / 100 / 100 / 66 | 757 | 81  | 0.000 | 3    |
-| Privacy          | 98 / 100 / 100 / 66  | 778 | 151 | 0.000 | 3    |
-| Career Support   | 100 / 100 / 100 / 66 | 755 | 65  | 0.000 | 3    |
+| Home             | 99 / 100 / 100 / 66  | 956 | 149 | 0.000 | 2    |
+| Tender pricing   | 100 / 100 / 100 / 66 | 925 | 283 | 0.000 | 2    |
+| Business records | 99 / 100 / 100 / 66  | 906 | 147 | 0.000 | 3    |
+| About            | 98 / 100 / 100 / 66  | 906 | 218 | 0.000 | 2    |
+| Contact          | 96 / 100 / 100 / 66  | 911 | 227 | 0.000 | 3    |
+| Privacy          | 98 / 100 / 100 / 66  | 909 | 154 | 0.000 | 3    |
+| Career Support   | 99 / 100 / 100 / 66  | 906 | 146 | 0.000 | 3    |
 
 **Desktop**
 
 | Page             | Scores               | LCP | TBT | CLS   | Runs |
 | ---------------- | -------------------- | --- | --- | ----- | ---- |
-| Home             | 100 / 100 / 100 / 66 | 248 | 15  | 0.000 | 3    |
-| Tender pricing   | 100 / 100 / 100 / 66 | 246 | 4   | 0.000 | 3    |
-| Business records | 100 / 96 / 100 / 66  | 208 | 3   | 0.000 | 3    |
-| About            | 100 / 100 / 100 / 66 | 214 | 13  | 0.000 | 3    |
-| Contact          | 100 / 100 / 100 / 66 | 208 | 25  | 0.000 | 2    |
-| Privacy          | 100 / 100 / 100 / 66 | 211 | 6   | 0.000 | 3    |
-| Career Support   | 100 / 100 / 100 / 66 | 208 | 19  | 0.000 | 3    |
+| Home             | 100 / 100 / 100 / 66 | 253 | 36  | 0.000 | 3    |
+| Tender pricing   | 100 / 100 / 100 / 66 | 258 | 8   | 0.000 | 3    |
+| Business records | 100 / 96 / 100 / 66  | 253 | 29  | 0.000 | 3    |
+| About            | 100 / 100 / 100 / 66 | 248 | 24  | 0.000 | 3    |
+| Contact          | 100 / 100 / 100 / 66 | 256 | 29  | 0.000 | 3    |
+| Privacy          | 100 / 100 / 100 / 66 | 245 | 26  | 0.000 | 3    |
+| Career Support   | 100 / 100 / 100 / 66 | 247 | 51  | 0.000 | 2    |
 
 **Business records accessibility 96.** Lighthouse flags low contrast on numbered feature cards that sit at the bottom edge of the first screen. Those cards use the scroll reveal (CSS scroll-driven animation), and Lighthouse measures them while they are part-way through fading in, before any scrolling. The resting colours pass: charcoal-600 on white is 8.5:1 and blue-700 on white is 7.9:1, and axe passes the same page once the animation is complete (the test suite does this on every page). It is a measurement of a mid-animation frame, not a colour problem, so it is left as it is.
 
@@ -179,20 +179,28 @@ have nothing on the site they apply to.
 
 ## Design changes in R4
 
-To lift the preview well beyond the current live site, R4 adds a "nexus"
-visual layer built from the logo's blue and green, with no new dependencies:
+To make the preview read clearly as a construction business, and to lift it
+well beyond the current live site, R4 adds a blueprint visual language built
+from the logo's blue and green, with no new dependencies and no photographs:
 
-- Hero headlines highlight one phrase in a blue-to-green gradient.
-- Dark bands carry the blueprint grid plus a soft blue and green glow.
-- The hero BOQ illustration is a frosted glass panel with a gradient top
-  edge, a live-status dot and a brief "review scan" on load.
-- Cards draw a blue-to-green line across their top on hover or keyboard
-  focus; the primary button gains a soft green glow.
-- A gradient hairline runs under the sticky header.
+- **Blueprint construction scene** (`ConstructionScene`): an isometric
+  structural frame under construction, a tower crane lifting a beam, grid
+  bubbles, level markers and a dimension line. It is drawn in code on the
+  server, sits behind every page hero (under the text on small screens),
+  draws itself once on load where motion is allowed, and is hidden from
+  assistive technology. It shows no real or invented project.
+- **Home page:** a full-bleed hero with drawing-sheet corner marks; a stats
+  band of verified figures under a green site stripe; dark service cards with
+  technical line art and outlined numbers; a dark pricing band that the
+  tender cards overlap; and a dark director section with the profile card.
+- **Throughout:** one phrase in each hero headline in the blue-to-green
+  gradient; a soft glow on dark bands; a faint blueprint grid on light
+  sections; green site stripes above calls to action; card highlight lines on
+  hover or keyboard focus; and a gradient hairline under the header.
 
-All of it is CSS (`globals.css` utilities `nexus-glow`,
-`text-gradient-nexus`, `beam`, `glass-panel` and `.card-beam`), respects
-reduced motion and forced colours, and keeps the Lighthouse scores above.
+All of it is CSS and inline SVG (`globals.css` utilities `nexus-glow`,
+`blueprint-light`, `hazard-stripes`, `text-gradient-nexus`, `beam`, `.card-beam`, `.scene-draw`). It respects reduced motion and
+forced colours, and keeps the Lighthouse scores above.
 
 ## What is still open (needs the owner)
 

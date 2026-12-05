@@ -1,8 +1,11 @@
+import { ConstructionScene } from "@/components/brand/ConstructionScene";
+import { DirectorCard } from "@/components/sections/DirectorCard";
+import { Container } from "@/components/ui/Container";
 import { ProcessSteps } from "@/components/process/ProcessSteps";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { FeatureGrid } from "@/components/sections/FeatureGrid";
 import { PageHero } from "@/components/sections/PageHero";
-import { BoqSheetVisual } from "@/components/services/BoqSheetVisual";
+import { StatsBand } from "@/components/sections/StatsBand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BoqLineCheck } from "@/components/services/BoqLineCheck";
 import { ServiceLineCards } from "@/components/services/ServiceLineCards";
@@ -57,7 +60,6 @@ export default function HomePage() {
         title={hero.title}
         highlight={hero.highlight}
         intro={hero.intro}
-        visual={<BoqSheetVisual />}
         size="large"
       >
         <div className="flex flex-wrap gap-4">
@@ -68,19 +70,14 @@ export default function HomePage() {
             {hero.secondaryCta.label}
           </ButtonLink>
         </div>
-        <dl className="mt-10 grid grid-cols-2 gap-px border border-white/10 bg-white/10 sm:grid-cols-4">
-          {home.keyFacts.map((fact) => (
-            <div key={fact.label} className="bg-charcoal-950/85 p-4 backdrop-blur">
-              <dt className="text-xs text-steel-400">{fact.label}</dt>
-              <dd className="mt-1 font-display font-semibold text-white">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
       </PageHero>
 
-      <Section tone="white" aria-labelledby="services-heading">
+      <StatsBand label="Key facts" stats={home.keyFacts} />
+
+      <Section tone="dark" aria-labelledby="services-heading">
         <SectionHeading
           id="services-heading"
+          tone="dark"
           eyebrow="Services"
           title="Two services, one way of working"
           intro={site.description}
@@ -90,25 +87,39 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section aria-labelledby="tenders-heading">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading id="tenders-heading" {...home.tenders} />
-          <ButtonLink
-            href="/tender-pricing"
-            variant="outline"
-            arrow
-            className="self-start md:self-auto"
-          >
-            Tender pricing in full
-          </ButtonLink>
+      <section aria-labelledby="tenders-heading">
+        <div className="relative isolate overflow-hidden bg-charcoal-950 nexus-glow pt-20 pb-40 text-white sm:pt-28 sm:pb-48">
+          <ConstructionScene
+            id="tenders-scene"
+            className="pointer-events-none absolute top-1/2 right-[-12%] -z-10 hidden w-[60%] max-w-[860px] -translate-y-1/2 opacity-40 lg:block"
+          />
+          <Container>
+            <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+              <SectionHeading id="tenders-heading" tone="dark" {...home.tenders} />
+              <ButtonLink
+                href="/tender-pricing"
+                variant="secondary"
+                arrow
+                className="self-start md:self-auto"
+              >
+                Tender pricing in full
+              </ButtonLink>
+            </div>
+          </Container>
         </div>
-        <div className="mt-12">
-          <TierCards tiers={tenderTiers} />
+        <div className="bg-concrete-50 blueprint-light pb-20 sm:pb-28">
+          <Container>
+            <div className="relative -mt-28 shadow-[0_40px_80px_-40px_rgb(26_27_30/0.5)] sm:-mt-32">
+              <TierCards tiers={tenderTiers} />
+            </div>
+            <p className="mt-6 text-sm text-charcoal-600">
+              Prices are in rand. VAT is not charged.
+            </p>
+          </Container>
         </div>
-        <p className="mt-6 text-sm text-charcoal-600">Prices are in rand. VAT is not charged.</p>
-      </Section>
+      </section>
 
-      <Section tone="white" aria-labelledby="boq-heading">
+      <Section tone="white" aria-labelledby="boq-heading" className="border-t border-concrete-200">
         <div className="grid gap-10 lg:grid-cols-12">
           <SectionHeading
             id="boq-heading"
@@ -155,19 +166,32 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section aria-labelledby="director-heading">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <SectionHeading
-            id="director-heading"
-            eyebrow={home.director.eyebrow}
-            title={home.director.title}
-            className="lg:col-span-5"
-          />
-          <div className="space-y-4 text-lead text-charcoal-600 lg:col-span-7">
-            {home.director.body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-            <ButtonLink href={home.director.cta.href} variant="outline" arrow className="mt-4">
+      <Section tone="dark" aria-labelledby="director-heading">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-5">
+            <DirectorCard
+              name={facts.director.name}
+              role={facts.director.role}
+              roles={facts.director.roles}
+              diploma={{
+                title: facts.director.diploma,
+                detail: `${facts.director.diplomaInstitution}, ${facts.director.diplomaYear}`,
+              }}
+            />
+          </div>
+          <div className="lg:col-span-7">
+            <SectionHeading
+              id="director-heading"
+              tone="dark"
+              eyebrow={home.director.eyebrow}
+              title={home.director.title}
+            />
+            <div className="mt-8 space-y-4 text-lead text-steel-300">
+              {home.director.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <ButtonLink href={home.director.cta.href} variant="secondary" arrow className="mt-8">
               {home.director.cta.label}
             </ButtonLink>
           </div>

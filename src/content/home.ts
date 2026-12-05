@@ -14,15 +14,18 @@ export const home: HomeContent = {
   },
   keyFacts: [
     {
-      label: "Tender Readiness Review",
-      value: `From ${formatZAR(facts.tenderTiers.readinessReview.fromZAR)}`,
+      label: "Tender Readiness Review, starting fee",
+      value: formatZAR(facts.tenderTiers.readinessReview.fromZAR),
     },
     {
-      label: "Business records setup target",
-      value: `${facts.businessRecords.targetBusinessDays} business days`,
+      label: "Published tender pricing scopes",
+      value: String(Object.keys(facts.tenderTiers).length),
     },
-    { label: "How we work", value: "Remote, document-based" },
-    { label: "VAT", value: "Not charged" },
+    {
+      label: "Business records setup target, in business days",
+      value: String(facts.businessRecords.targetBusinessDays),
+    },
+    { label: "Remote, document-based support across South Africa", value: "Nationwide" },
   ],
   tenders: {
     eyebrow: "Tender pricing",

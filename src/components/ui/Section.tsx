@@ -5,7 +5,7 @@ import { Container } from "./Container";
 export type SectionTone = "light" | "white" | "dark";
 
 const toneClasses: Record<SectionTone, string> = {
-  light: "bg-concrete-50 text-charcoal-950",
+  light: "bg-concrete-50 text-charcoal-950 blueprint-light",
   white: "bg-white text-charcoal-950",
   dark: "bg-charcoal-950 text-white nexus-glow",
 };

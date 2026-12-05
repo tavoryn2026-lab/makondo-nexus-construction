@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
+import { ConstructionScene } from "@/components/brand/ConstructionScene";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { cn } from "@/lib/cn";
@@ -41,18 +42,45 @@ export function PageHero({
   size = "default",
 }: PageHeroProps) {
   const hasMedia = Boolean(image ?? visual);
+  const large = size === "large";
   return (
-    <section className="relative overflow-hidden bg-charcoal-950 nexus-glow text-white">
-      <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
-        <div className={hasMedia ? "lg:col-span-6" : "lg:col-span-9"}>
+    <section className="relative isolate overflow-hidden bg-charcoal-950 nexus-glow text-white">
+      {/* Blueprint construction scene behind the hero (decorative). On
+          large screens it sits to the right, faded into the text side. */}
+      {image ? null : (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 hidden md:block"
+        >
+          <ConstructionScene
+            id="hero-scene"
+            className={cn(
+              "absolute top-1/2 -translate-y-1/2",
+              large
+                ? "right-[-4%] w-[64%] max-w-[1000px] opacity-100"
+                : "right-[-10%] w-[62%] max-w-[900px] opacity-55",
+            )}
+          />
+          <div className="absolute inset-0 bg-linear-to-r from-charcoal-950 via-charcoal-950/85 to-charcoal-950/10" />
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-charcoal-950 to-transparent" />
+        </div>
+      )}
+      <HudFrame />
+      <Container
+        className={cn(
+          "grid items-center gap-12 lg:grid-cols-12 lg:gap-10",
+          large ? "py-16 sm:py-24 lg:min-h-[44rem] lg:py-28" : "py-14 sm:py-20 lg:py-28",
+        )}
+      >
+        <div className={hasMedia ? "lg:col-span-7" : "lg:col-span-8"}>
           <Eyebrow tone="dark" data-enter="">
             {eyebrow}
           </Eyebrow>
           <h1
             className={cn(
               "mt-5 font-bold text-balance",
-              size === "large"
-                ? "text-[clamp(1.875rem,1rem+3vw,3.75rem)] leading-[1.02] font-extrabold hyphens-auto uppercase font-stretch-expanded"
+              large
+                ? "text-[clamp(1.625rem,0.6rem+4vw,4.25rem)] leading-[1.0] font-extrabold hyphens-auto uppercase font-stretch-expanded"
                 : "text-h1",
             )}
           >
@@ -70,12 +98,7 @@ export function PageHero({
           {children ? <div className="mt-10">{children}</div> : null}
         </div>
         {hasMedia ? (
-          <div className="relative lg:col-span-6">
-            <div
-              aria-hidden="true"
-              data-enter="corner"
-              className="absolute -top-3 -right-3 h-24 w-24 border-t-4 border-r-4 border-green-500 sm:-top-4 sm:-right-4"
-            />
+          <div className="relative lg:col-span-5 lg:self-end">
             {image ? (
               <Image
                 src={image.src}
@@ -93,7 +116,28 @@ export function PageHero({
           </div>
         ) : null}
       </Container>
+      {/* Small screens: the scene sits under the text instead of behind it. */}
+      {image ? null : (
+        <div aria-hidden="true" className="pointer-events-none -mt-6 px-4 pb-8 md:hidden">
+          <ConstructionScene id="hero-scene-sm" className="w-full opacity-80" />
+        </div>
+      )}
     </section>
+  );
+}
+
+/** Thin technical corner marks around the hero, like a drawing sheet's frame. */
+function HudFrame() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-4 hidden sm:block lg:inset-6"
+    >
+      <span className="absolute top-0 left-0 size-6 border-t border-l border-white/25" />
+      <span className="absolute top-0 right-0 size-6 border-t border-r border-white/25" />
+      <span className="absolute bottom-0 left-0 size-6 border-b border-l border-white/25" />
+      <span className="absolute right-0 bottom-0 size-6 border-r border-b border-green-500/70" />
+    </div>
   );
 }
 

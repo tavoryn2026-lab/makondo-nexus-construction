@@ -11,7 +11,8 @@ export function CtaBand({ content }: { content: CtaBandContent }) {
       aria-labelledby="cta-heading"
       className="relative overflow-hidden bg-charcoal-900 nexus-glow text-white"
     >
-      <Container className="py-16 sm:py-20">
+      <div aria-hidden="true" className="h-2 hazard-stripes" />
+      <Container className="py-16 sm:py-24">
         <Reveal className="grid gap-8 border-l-4 border-green-500 pl-6 sm:pl-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <Eyebrow tone="dark">{content.eyebrow}</Eyebrow>
