@@ -1,4 +1,4 @@
-import { analyzeAccessibility } from "./helpers/axe";
+import { analyzeAccessibility, settleAnimations } from "./helpers/axe";
 import { expect, test, type Page } from "@playwright/test";
 import { projects } from "../../src/content/projects";
 
@@ -274,6 +274,9 @@ test.describe("gallery lightbox", () => {
     await page.keyboard.press("Enter");
     const dialog = page.getByRole("dialog", { name: "Image viewer" });
     await expect(dialog.getByText("Image 2 of 2")).toBeVisible();
+    // Click the empty margin beside the image once the opening transition has
+    // finished, so the layout is the resting one in every browser.
+    await settleAnimations(page);
     await page.mouse.click(5, 300);
     await expect(dialog).toBeHidden();
     await expect(galleryLink).toBeFocused();

@@ -8,7 +8,7 @@ test("diagnose Firefox crash in the form error state", async ({ browser, browser
   test.setTimeout(600_000);
   const ids = (
     await (async () => {
-      const page = await browser.newPage();
+      const page = await (await browser.newContext()).newPage();
       await page.goto("/contact");
       const r = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
       await page.close();
@@ -18,7 +18,7 @@ test("diagnose Firefox crash in the form error state", async ({ browser, browser
   console.log("DIAG rules", ids.length);
   for (const step of ["errors", "errors+link"]) {
     for (const id of ids) {
-      const page = await browser.newPage();
+      const page = await (await browser.newContext()).newPage();
       await page.goto("/contact");
       await page.getByRole("button", { name: "Check my enquiry" }).click();
       if (step === "errors+link") {
