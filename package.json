@@ -10,8 +10,9 @@
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test:unit": "playwright test -c playwright.unit.config.ts",
     "test:e2e": "playwright test",
-    "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm build"
+    "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm test:unit && pnpm build"
   },
   "dependencies": {
     "clsx": "^2.1.1",

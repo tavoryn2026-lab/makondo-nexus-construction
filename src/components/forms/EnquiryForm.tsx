@@ -8,6 +8,8 @@ import { cn } from "@/lib/cn";
 import { formatBudgetBand } from "@/lib/format";
 import {
   enquiryFields,
+  enquiryLimits,
+  serviceFromQuery,
   serviceOptions,
   validateEnquiry,
   type EnquiryErrors,
@@ -65,6 +67,17 @@ export function EnquiryForm({
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [attempted, setAttempted] = useState(false);
   const [succeeded, setSucceeded] = useState(false);
+  const [messageLength, setMessageLength] = useState(0);
+
+  // Pre-select a service from links such as /contact?service=civil-and-structural-works.
+  // The page stays static: the query is read in the browser and only sets the
+  // <select>'s value. Unknown values are ignored.
+  useEffect(() => {
+    const service = serviceFromQuery(window.location.search);
+    const select = document.getElementById(fieldId("service"));
+    if (service && select instanceof HTMLSelectElement) select.value = service;
+  }, []);
+
   /** Set when the visitor starts a new enquiry, so focus returns to the form. */
   const focusFormOnShow = useRef(false);
 
@@ -122,6 +135,7 @@ export function EnquiryForm({
           onClick={() => {
             focusFormOnShow.current = true;
             setErrors({});
+            setMessageLength(0);
             setSucceeded(false);
           }}
         >
@@ -196,6 +210,7 @@ export function EnquiryForm({
             name="name"
             type="text"
             autoComplete="name"
+            maxLength={enquiryLimits.name}
             aria-required="true"
             {...invalidProps("name", errors)}
             className={controlClasses}
@@ -208,6 +223,7 @@ export function EnquiryForm({
             name="email"
             type="email"
             autoComplete="email"
+            maxLength={enquiryLimits.email}
             spellCheck={false}
             aria-required="true"
             {...invalidProps("email", errors)}
@@ -227,6 +243,7 @@ export function EnquiryForm({
             type="tel"
             autoComplete="tel"
             inputMode="tel"
+            maxLength={enquiryLimits.phone}
             {...invalidProps("phone", errors, true)}
             className={controlClasses}
           />
@@ -319,10 +336,13 @@ export function EnquiryForm({
             id={fieldId("message")}
             name="message"
             rows={6}
+            maxLength={enquiryLimits.message}
             aria-required="true"
+            onInput={(event) => setMessageLength(event.currentTarget.value.length)}
             {...invalidProps("message", errors, true)}
             className={cn(controlClasses, "resize-y")}
           />
+          <CharacterCount length={messageLength} limit={enquiryLimits.message} />
         </Field>
 
         <div className="sm:col-span-2">
@@ -366,6 +386,32 @@ function invalidProps(field: EnquiryField, errors: EnquiryErrors, hasHint = fals
     "aria-invalid": errors[field] ? true : undefined,
     "aria-describedby": describedBy || undefined,
   };
+}
+
+/**
+ * Visible "x of 2 000 characters" count. Screen readers are only told about
+ * it near the limit, so typing is not interrupted by constant announcements.
+ */
+function CharacterCount({ length, limit }: { length: number; limit: number }) {
+  const remaining = limit - length;
+  const nearLimit = remaining <= limit / 10;
+  const format = (value: number) => value.toLocaleString("en-ZA");
+  return (
+    <>
+      <p
+        aria-hidden="true"
+        className={cn(
+          "mt-2 text-right font-mono text-xs",
+          nearLimit ? "font-medium text-red-700" : "text-charcoal-600",
+        )}
+      >
+        {format(length)} of {format(limit)} characters
+      </p>
+      <p aria-live="polite" className="sr-only">
+        {nearLimit ? `You have ${format(remaining)} characters remaining` : ""}
+      </p>
+    </>
+  );
 }
 
 function RequiredMark() {

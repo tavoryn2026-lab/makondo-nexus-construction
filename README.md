@@ -37,7 +37,8 @@ pnpm dev          # http://localhost:3000
 | `pnpm typecheck`                    | TypeScript check                                                                                                                      |
 | `pnpm format` / `pnpm format:check` | Prettier                                                                                                                              |
 | `pnpm test:e2e`                     | Playwright smoke and accessibility tests (run `pnpm build` first; install browsers once with `pnpm exec playwright install chromium`) |
-| `pnpm check`                        | Lint, type check, format check and build                                                                                              |
+| `pnpm test:unit`                    | Fast unit tests for form validation (no browser or server needed)                                                                     |
+| `pnpm check`                        | Lint, type check, format check, unit tests and build                                                                                  |
 
 ## Project structure
 
@@ -54,8 +55,9 @@ src/config/brand.ts Logo mode and brand asset paths
 src/lib             Formatting (ZAR, dates), SEO helpers, form validation, utilities
 src/proxy.ts        Returns a real 404 status for unknown project URLs
 src/types           Content model
-tests/e2e           Playwright tests
-docs                Brand asset guide
+tests/e2e           Playwright browser tests
+tests/unit          Unit tests (Playwright runner, no browser)
+docs                Brand asset guide and enquiry form notes
 ```
 
 ## Pages
@@ -72,7 +74,9 @@ docs                Brand asset guide
 
 The enquiry form is validated in the browser only. It has no server action or
 API route, makes no network request, and stores nothing; `method="dialog"`
-means a submit goes nowhere even without JavaScript.
+means a submit goes nowhere even without JavaScript. See
+[docs/ENQUIRY-FORM.md](docs/ENQUIRY-FORM.md) for the data flow, validation rules
+and what a real integration would need.
 
 `/styleguide` shows the logo, colour and type tokens and every UI component. It is excluded from search engines and the sitemap.
 
