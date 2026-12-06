@@ -365,7 +365,7 @@ test.describe("console", () => {
     // origin). Nothing failed on the page, so only that exact message is
     // ignored; every other error still fails the test.
     const cancelledPrefetch =
-      /^(Fetch API cannot load )?(http:)?\/\/?localhost:\d+\/[\w/-]*\?_rsc=[\w-]+ due to access control checks\.$/;
+      /^(Fetch API cannot load )?(http:)?\/\/?localhost:\d+\/[\w/-]*\?([\w=-]+&)*_rsc=[\w-]+ due to access control checks\.$/;
     page.on("console", (message) => {
       if (cancelledPrefetch.test(message.text())) return;
       if (message.type() === "error" || /hydrat/i.test(message.text())) {
