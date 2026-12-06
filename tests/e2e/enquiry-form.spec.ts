@@ -25,7 +25,7 @@ async function fillValid(page: Page) {
 test.describe("service pre-selection", () => {
   test("business records links open the helper with that service chosen", async ({ page }) => {
     await page.goto("/business-records");
-    await page.getByRole("link", { name: "Discuss your record system" }).click();
+    await page.getByRole("link", { name: "Discuss your record system" }).first().click();
     await expect(page).toHaveURL(/\/contact\?service=business-records$/);
     await expect(page.getByLabel(/What do you need help with/)).toHaveValue("business-records");
   });

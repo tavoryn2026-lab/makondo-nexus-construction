@@ -23,7 +23,7 @@ export function Breadcrumbs({
       <ol
         className={cn(
           "flex flex-wrap items-center gap-x-2 gap-y-1 text-sm",
-          tone === "dark" ? "text-steel-300" : "text-charcoal-600",
+          tone === "dark" ? "text-steel-300" : "text-steel-300",
         )}
       >
         {items.map((item, index) => (
@@ -32,15 +32,12 @@ export function Breadcrumbs({
             {item.href ? (
               <Link
                 href={item.href}
-                className="inline-flex min-h-8 items-center underline-offset-4 transition-colors duration-200 hover:text-blue-400 hover:underline focus-visible:text-blue-400 focus-visible:underline"
+                className="inline-flex min-h-8 items-center underline-offset-4 transition-colors duration-200 hover:text-lime-300 hover:underline focus-visible:text-lime-300 focus-visible:underline"
               >
                 {item.label}
               </Link>
             ) : (
-              <span
-                aria-current="page"
-                className={tone === "dark" ? "text-white" : "text-charcoal-950"}
-              >
+              <span aria-current="page" className={tone === "dark" ? "text-white" : "text-white"}>
                 {item.label}
               </span>
             )}

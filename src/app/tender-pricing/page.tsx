@@ -1,9 +1,12 @@
+import { ConstructionScene } from "@/components/brand/ConstructionScene";
+import { WorkbookMock } from "@/components/mockups/WorkbookMock";
 import { ProcessSteps } from "@/components/process/ProcessSteps";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { BoqLineCheck } from "@/components/services/BoqLineCheck";
 import { TierCards } from "@/components/services/TierCards";
 import { Accordion } from "@/components/ui/Accordion";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { processSteps, tenderTiers } from "@/content/services";
@@ -22,7 +25,27 @@ export const metadata = buildMetadata({
 export default function TenderPricingPage() {
   return (
     <main id="main">
-      <PageHero {...content.hero} />
+      <PageHero
+        {...content.hero}
+        visual={
+          <div className="relative">
+            <ConstructionScene
+              id="tender-scene"
+              className="pointer-events-none absolute -top-16 -right-16 w-[130%] max-w-none opacity-35"
+            />
+            <WorkbookMock compact className="relative" />
+          </div>
+        }
+      >
+        <div className="flex flex-wrap gap-4">
+          <ButtonLink href={content.cta.primary.href} size="lg" arrow>
+            {content.cta.primary.label}
+          </ButtonLink>
+          <ButtonLink href="#example-heading" size="lg" variant="secondary">
+            Try the BOQ line check
+          </ButtonLink>
+        </div>
+      </PageHero>
 
       <Section tone="white" aria-labelledby="tiers-heading">
         <SectionHeading
@@ -34,7 +57,7 @@ export default function TenderPricingPage() {
         <div className="mt-12">
           <TierCards tiers={tenderTiers} />
         </div>
-        <p className="mt-6 text-sm text-charcoal-600">{content.tiers.note}</p>
+        <p className="mt-6 text-sm text-steel-300">{content.tiers.note}</p>
       </Section>
 
       <Section aria-labelledby="inputs-heading">
@@ -46,11 +69,19 @@ export default function TenderPricingPage() {
             intro={content.inputs.intro}
             className="lg:col-span-5"
           />
-          <ul className="grid gap-px self-start border border-concrete-200 bg-concrete-200 sm:grid-cols-2 lg:col-span-7">
-            {content.inputs.items.map((item) => (
-              <li key={item} className="flex items-center gap-3 bg-white p-4">
-                <FileText aria-hidden="true" className="size-5 shrink-0 text-blue-700" />
-                {item}
+          <ul className="grid gap-3 self-start sm:grid-cols-2 lg:col-span-7">
+            {content.inputs.items.map((item, index) => (
+              <li
+                key={item}
+                className="flex items-center gap-4 rounded-lg glass p-4 transition-colors duration-300 hover:border-lime-400/30"
+              >
+                <span className="grid size-10 shrink-0 place-items-center rounded-md border border-white/10 bg-charcoal-950 text-lime-400">
+                  <FileText aria-hidden="true" className="size-5" />
+                </span>
+                <span className="flex-1">{item}</span>
+                <span aria-hidden="true" className="font-mono text-[0.625rem] text-steel-500">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
               </li>
             ))}
           </ul>
@@ -95,10 +126,10 @@ export default function TenderPricingPage() {
             <h3 className="mt-10 font-mono text-xs tracking-widest uppercase">
               {content.boundaries.title}
             </h3>
-            <ul className="mt-4 space-y-2 text-sm text-charcoal-600">
+            <ul className="mt-4 space-y-2 text-sm text-steel-300">
               {content.boundaries.items.map((item) => (
                 <li key={item} className="flex gap-3">
-                  <X aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-blue-700" />
+                  <X aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-lime-400" />
                   {item}
                 </li>
               ))}

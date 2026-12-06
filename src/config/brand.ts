@@ -17,11 +17,11 @@ export const brand = {
   },
   wordmark: {
     primary: "Makondo Nexus",
-    secondary: "Tender pricing",
+    secondary: "Pricing · Records",
   },
   /** Default social sharing image (1200 × 630). Generated in code until replaced. */
   ogImage: "/opengraph-image",
-  themeColor: "#1a1b1e",
+  themeColor: "#0a0b0d",
 } as const;
 
 export type BrandConfig = typeof brand;

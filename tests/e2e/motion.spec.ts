@@ -207,3 +207,66 @@ test.describe("page titles and descriptions", () => {
     });
   }
 });
+
+/** The moving parts of the hero scene: crane hoist, jib and the four site workers. */
+const SCENE_PARTS = [
+  ["cable", "d"],
+  ["jib", "d"],
+  // Every worker's arms are always busy: walking, tying, guiding, writing.
+  ["dA-arms", "d"],
+  ["dB-arms", "d"],
+  ["s1-arms", "d"],
+  ["g1-arms", "d"],
+  ["c1-arms", "d"],
+  ["i1-arms", "d"],
+  // And at least the rigger and the carrier visibly cross the site.
+  ["g1", "transform"],
+  ["c1", "transform"],
+] as const;
+
+async function sceneState(page: Page) {
+  return page.evaluate(
+    (parts) =>
+      parts.map(
+        ([key, attribute]) =>
+          document.querySelector(`[data-k="${key}"]`)?.getAttribute(attribute) ?? null,
+      ),
+    SCENE_PARTS,
+  );
+}
+
+test.describe("hero scene", () => {
+  test("the crane and every site worker move continuously, with no pause control", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    // The scene sleeps while off screen (below the hero text on small phones).
+    await page.locator(".tower").scrollIntoViewIfNeeded();
+    const first = await sceneState(page);
+    expect(first.every((value) => value !== null)).toBe(true);
+    // Workers stop now and then to signal or work, and the jib holds still
+    // while a load is set down, so allow up to 12 seconds.
+    const moved = first.map(() => false);
+    for (let i = 0; i < 24 && !moved.every(Boolean); i++) {
+      await page.waitForTimeout(500);
+      const next = await sceneState(page);
+      next.forEach((value, index) => {
+        if (value !== first[index]) moved[index] = true;
+      });
+    }
+    expect(moved).toEqual(first.map(() => true));
+    await expect(page.locator(".tower button")).toHaveCount(0);
+  });
+
+  test.describe("with reduced motion", () => {
+    test.use({ reducedMotion: "reduce" });
+
+    test("the scene is still", async ({ page }) => {
+      await page.goto("/");
+      await page.locator(".tower").scrollIntoViewIfNeeded();
+      const first = await sceneState(page);
+      await page.waitForTimeout(1500);
+      expect(await sceneState(page)).toEqual(first);
+    });
+  });
+});

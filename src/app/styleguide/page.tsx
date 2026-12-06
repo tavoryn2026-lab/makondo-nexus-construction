@@ -20,23 +20,16 @@ export const metadata = buildMetadata({
 });
 
 const swatches = [
-  {
-    name: "charcoal-950",
-    className: "bg-charcoal-950",
-    hex: "#1A1B1E",
-    use: "Dark background, text on light",
-  },
-  { name: "charcoal-800", className: "bg-charcoal-800", hex: "#26282C", use: "Cards on dark" },
-  { name: "concrete-50", className: "bg-concrete-50", hex: "#F7F6F3", use: "Light background" },
-  { name: "steel-400", className: "bg-steel-400", hex: "#A8A9AD", use: "Secondary text on dark" },
-  {
-    name: "green-500",
-    className: "bg-green-500",
-    hex: "#3DBB7E",
-    use: "Buttons, rules and markers",
-  },
-  { name: "blue-400", className: "bg-blue-400", hex: "#6AA6F2", use: "Labels and icons on dark" },
-  { name: "blue-700", className: "bg-blue-700", hex: "#1A4F9E", use: "Labels and links on light" },
+  { name: "charcoal-950", className: "bg-charcoal-950", hex: "#0A0B0D", use: "Page background" },
+  { name: "charcoal-900", className: "bg-charcoal-900", hex: "#101216", use: "Raised band" },
+  { name: "charcoal-800", className: "bg-charcoal-800", hex: "#15181D", use: "Panels and cards" },
+  { name: "charcoal-600", className: "bg-charcoal-600", hex: "#262B33", use: "Hairlines" },
+  { name: "steel-300", className: "bg-steel-300", hex: "#B8BDC5", use: "Body text on graphite" },
+  { name: "steel-500", className: "bg-steel-500", hex: "#7C838D", use: "Supporting labels" },
+  { name: "lime-400", className: "bg-lime-400", hex: "#C2F14B", use: "Primary actions, markers" },
+  { name: "blue-500", className: "bg-blue-500", hex: "#3B82E0", use: "Focus ring" },
+  { name: "amber-400", className: "bg-amber-400", hex: "#F5B84A", use: "Warning state" },
+  { name: "red-400", className: "bg-red-400", hex: "#FF7A6B", use: "Error state" },
 ] as const;
 
 const typeScale = [
@@ -128,7 +121,7 @@ export default function StyleguidePage() {
           <div className="flex min-h-40 items-center justify-center bg-charcoal-950 p-8">
             <Wordmark tone="dark" size="lg" />
           </div>
-          <div className="flex min-h-40 items-center justify-center border border-concrete-200 bg-concrete-50 p-8">
+          <div className="flex min-h-40 items-center justify-center border border-white/10 bg-charcoal-950 p-8">
             <Wordmark tone="light" size="lg" />
           </div>
         </div>
@@ -138,16 +131,11 @@ export default function StyleguidePage() {
         <SectionHeading id="colours" eyebrow="Tokens" title="Colour" />
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {swatches.map((s, i) => (
-            <Reveal
-              as="li"
-              delay={(i % 3) as 0 | 1 | 2}
-              key={s.name}
-              className="border border-concrete-200 bg-white"
-            >
-              <div className={`${s.className} h-24 border-b border-concrete-200`} />
+            <Reveal as="li" delay={(i % 3) as 0 | 1 | 2} key={s.name} className="rounded-xl glass">
+              <div className={`${s.className} h-24 border-b border-white/10`} />
               <div className="p-4">
                 <p className="font-mono text-sm font-medium">{s.name}</p>
-                <p className="font-mono text-sm text-charcoal-600">{s.hex}</p>
+                <p className="font-mono text-sm text-steel-300">{s.hex}</p>
                 <p className="mt-1 text-sm">{s.use}</p>
               </div>
             </Reveal>
@@ -162,18 +150,18 @@ export default function StyleguidePage() {
           title="Typography"
           intro="Archivo (expanded for display), Inter for body text, IBM Plex Mono for labels. Sizes scale fluidly between 360 and 1280 px."
         />
-        <dl className="mt-10 divide-y divide-concrete-200 border-y border-concrete-200">
+        <dl className="mt-10 divide-y divide-white/10 border-y border-white/10">
           {typeScale.map((t) => (
             <div key={t.token} className="grid gap-2 py-6 md:grid-cols-[12rem_1fr]">
-              <dt className="font-mono text-sm text-charcoal-600">{t.token}</dt>
+              <dt className="font-mono text-sm text-steel-300">{t.token}</dt>
               <dd className={t.className}>{t.sample}</dd>
             </div>
           ))}
         </dl>
         <dl className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {spacing.map((s) => (
-            <div key={s.token} className="border-l-2 border-green-500 pl-4">
-              <dt className="font-mono text-xs tracking-widest text-charcoal-600 uppercase">
+            <div key={s.token} className="border-l-2 border-lime-400 pl-4">
+              <dt className="font-mono text-xs tracking-widest text-steel-300 uppercase">
                 {s.token}
               </dt>
               <dd className="mt-1 text-sm">{s.value}</dd>
@@ -245,7 +233,7 @@ export default function StyleguidePage() {
               Ghost link
             </ButtonLink>
           </div>
-          <p className="max-w-xl text-charcoal-600">
+          <p className="max-w-xl text-steel-300">
             Body copy with an <TextLink href="/styleguide#actions-light">inline text link</TextLink>{" "}
             for light backgrounds.
           </p>

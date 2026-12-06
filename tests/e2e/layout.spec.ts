@@ -23,7 +23,7 @@ test.describe("site shell", () => {
   test("logo links home with an accessible name", async ({ page }) => {
     await page.goto("/styleguide");
     await page
-      .getByRole("link", { name: /^Makondo Nexus Tender pricing home page$/ })
+      .getByRole("link", { name: /^Makondo Nexus Pricing · Records home page$/ })
       .first()
       .click();
     await expect(page).toHaveURL(/\/$/);

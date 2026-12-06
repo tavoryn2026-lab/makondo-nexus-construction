@@ -14,7 +14,7 @@ export const home: HomeContent = {
   },
   keyFacts: [
     {
-      label: "Tender Readiness Review, starting fee",
+      label: "Written Tender Readiness Review, starting fee",
       value: formatZAR(facts.tenderTiers.readinessReview.fromZAR),
     },
     {

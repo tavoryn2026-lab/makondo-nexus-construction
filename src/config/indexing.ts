@@ -1,11 +1,31 @@
 /**
- * Keep the site out of search engines while it is a demonstration.
+ * Search-engine indexing, kept separate for previews and production.
  *
- * This one value drives the robots meta tag, robots.txt, the sitemap link and
- * the X-Robots-Tag response header. Setting it to false is a deliberate
- * decision: an indexable production build also needs NEXT_PUBLIC_SITE_URL
- * (see src/lib/site-url.ts), and a unit test fails while it is false.
+ * - Previews (Vercel preview deployments), local builds and any unknown host
+ *   are always noindex, whatever is set below.
+ * - The production deployment is indexed only once the owner has approved
+ *   it: set PRODUCTION_INDEXING_APPROVED to true in a reviewed change, and set
+ *   NEXT_PUBLIC_SITE_URL to the real address (src/lib/site-url.ts stops an
+ *   indexable build without it). A unit test guards the current value.
  *
- * Kept free of imports so next.config.ts can read it.
+ * The result drives the robots meta tag, robots.txt, the sitemap link and the
+ * X-Robots-Tag response header. Kept free of imports so next.config.ts can
+ * read it.
  */
-export const SITE_NO_INDEX = true;
+export const PRODUCTION_INDEXING_APPROVED = false;
+
+export type DeploymentEnv = "production" | "preview" | "development";
+
+/** Where this build runs, from Vercel's system variables; anything else counts as development. */
+export function deploymentEnv(
+  env: Record<string, string | undefined> = process.env,
+): DeploymentEnv {
+  const value = env.VERCEL_ENV ?? env.NEXT_PUBLIC_VERCEL_ENV;
+  return value === "production" || value === "preview" ? value : "development";
+}
+
+export function shouldNoIndex(approved: boolean, env: DeploymentEnv): boolean {
+  return !(approved && env === "production");
+}
+
+export const SITE_NO_INDEX = shouldNoIndex(PRODUCTION_INDEXING_APPROVED, deploymentEnv());

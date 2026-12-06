@@ -8,7 +8,6 @@ interface FeatureItem {
 
 interface FeatureGridProps {
   items: FeatureItem[];
-  tone?: "light" | "dark";
   /** Show 01, 02... numbers above each item. */
   numbered?: boolean;
   columns?: 2 | 3 | 4 | 5;
@@ -23,49 +22,27 @@ const columnClasses = {
 } as const;
 
 /** Grid of short titled statements: principles, values, commitments. */
-export function FeatureGrid({
-  items,
-  tone = "light",
-  numbered = true,
-  columns = 4,
-  className,
-}: FeatureGridProps) {
+export function FeatureGrid({ items, numbered = true, columns = 4, className }: FeatureGridProps) {
   return (
-    <ul
-      className={cn(
-        "grid gap-px",
-        columnClasses[columns],
-        tone === "dark" ? "bg-white/10" : "bg-concrete-200",
-        className,
-      )}
-    >
+    <ul className={cn("grid gap-4", columnClasses[columns], className)}>
       {items.map((item, index) => (
         <Reveal
           as="li"
           key={item.title}
           delay={(index % 4) as 0 | 1 | 2 | 3}
           className={cn(
-            "card-beam relative flex flex-col p-6 sm:p-8",
-            tone === "dark" ? "bg-charcoal-950" : "bg-white",
+            "card-beam relative flex flex-col overflow-hidden rounded-xl glass p-6 transition-[border-color,transform] duration-500 ease-out-expo hover:-translate-y-0.5 hover:border-white/20 sm:p-8",
           )}
         >
           {numbered ? (
-            <span
-              aria-hidden="true"
-              className={cn(
-                "font-mono text-xs tracking-widest",
-                tone === "dark" ? "text-blue-400" : "text-blue-700",
-              )}
-            >
+            <span aria-hidden="true" className="font-mono text-xs tracking-widest text-lime-400">
               {String(index + 1).padStart(2, "0")}
             </span>
           ) : null}
-          <h3 className={cn("mt-4 text-h3 font-semibold", tone === "dark" && "text-white")}>
+          <h3 className={cn("text-h3 font-semibold text-white", numbered && "mt-4")}>
             {item.title}
           </h3>
-          <p className={cn("mt-3", tone === "dark" ? "text-steel-300" : "text-charcoal-600")}>
-            {item.description}
-          </p>
+          <p className="mt-3 text-steel-300">{item.description}</p>
         </Reveal>
       ))}
     </ul>

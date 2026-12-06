@@ -1,4 +1,4 @@
-import { ArrowUp, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUp, Mail, MapPin, MessageSquareText, Phone } from "lucide-react";
 import Link from "next/link";
 import type { ComponentType, SVGProps } from "react";
 import { Logo } from "@/components/brand/Logo";
@@ -6,23 +6,24 @@ import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/content/site";
 import type { ContactChannel } from "@/types/content";
+import { BreakableText } from "@/components/ui/BreakableText";
 
 const contactIcons: Record<keyof typeof site.contact, ComponentType<SVGProps<SVGSVGElement>>> = {
-  whatsapp: MessageCircle,
+  whatsapp: MessageSquareText,
   phone: Phone,
   email: Mail,
   address: MapPin,
 };
 
 const linkClasses =
-  "inline-flex min-h-10 items-center text-sm text-steel-300 transition-colors duration-200 hover:text-blue-400 focus-visible:text-blue-400";
+  "inline-flex min-h-10 items-center text-sm text-steel-300 transition-colors duration-200 hover:text-lime-300 focus-visible:text-lime-300";
 
 function ContactRow({ id, item }: { id: keyof typeof site.contact; item: ContactChannel }) {
   const Icon = contactIcons[id];
   const external = item.href?.startsWith("https://");
   return (
     <li className="flex gap-3">
-      <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-blue-400" />
+      <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-lime-400" />
       <div>
         <p className="font-mono text-xs tracking-widest text-steel-400 uppercase">{item.label}</p>
         {item.href ? (
@@ -31,7 +32,7 @@ function ContactRow({ id, item }: { id: keyof typeof site.contact; item: Contact
             {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className={linkClasses}
           >
-            {item.value}
+            <BreakableText text={item.value} />
             {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
           </a>
         ) : (
@@ -89,7 +90,7 @@ export function Footer() {
             </p>
             <a
               href="#top"
-              className="inline-flex min-h-10 items-center gap-2 self-start text-steel-300 transition-colors duration-200 hover:text-blue-400 focus-visible:text-blue-400 sm:self-auto"
+              className="inline-flex min-h-10 items-center gap-2 self-start text-steel-300 transition-colors duration-200 hover:text-lime-300 focus-visible:text-lime-300 sm:self-auto"
             >
               Back to top
               <ArrowUp aria-hidden="true" className="size-4" />

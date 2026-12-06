@@ -1,4 +1,4 @@
-import { ConstructionScene } from "@/components/brand/ConstructionScene";
+import { NexusTower } from "@/components/brand/NexusTower";
 import { DirectorCard } from "@/components/sections/DirectorCard";
 import { Container } from "@/components/ui/Container";
 import { ProcessSteps } from "@/components/process/ProcessSteps";
@@ -8,7 +8,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { StatsBand } from "@/components/sections/StatsBand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BoqLineCheck } from "@/components/services/BoqLineCheck";
-import { ServiceLineCards } from "@/components/services/ServiceLineCards";
+import { ServiceShowcase } from "@/components/services/ServiceShowcase";
 import { TierCards } from "@/components/services/TierCards";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -20,7 +20,6 @@ import { processSteps, serviceLines, tenderTiers } from "@/content/services";
 import { site } from "@/content/site";
 import { tenderPricing } from "@/content/tender-pricing";
 import { buildMetadata } from "@/lib/seo";
-import { Check } from "lucide-react";
 
 export const metadata = buildMetadata({ path: "/" });
 
@@ -61,6 +60,22 @@ export default function HomePage() {
         highlight={hero.highlight}
         intro={hero.intro}
         size="large"
+        visual={<NexusTower id="home-tower" className="w-full" />}
+        footer={
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-2 py-4 font-mono text-[0.6875rem] tracking-[0.16em] text-steel-400 uppercase lg:flex lg:justify-between">
+            {[
+              "Tender pricing",
+              "BOQ reviews",
+              "Business records",
+              "Brits · Remote, nationwide",
+            ].map((item) => (
+              <li key={item} className="flex items-center gap-2">
+                <span aria-hidden="true" className="size-1 bg-lime-400" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        }
       >
         <div className="flex flex-wrap gap-4">
           <ButtonLink href={hero.primaryCta.href} size="lg" arrow>
@@ -82,16 +97,16 @@ export default function HomePage() {
           title="Two services, one way of working"
           intro={site.description}
         />
-        <div className="mt-12">
-          <ServiceLineCards lines={serviceLines} />
+        <div className="mt-14">
+          <ServiceShowcase lines={serviceLines} />
         </div>
       </Section>
 
       <section aria-labelledby="tenders-heading">
         <div className="relative isolate overflow-hidden bg-charcoal-950 nexus-glow pt-20 pb-40 text-white sm:pt-28 sm:pb-48">
-          <ConstructionScene
-            id="tenders-scene"
-            className="pointer-events-none absolute top-1/2 right-[-12%] -z-10 hidden w-[60%] max-w-[860px] -translate-y-1/2 opacity-40 lg:block"
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 arch-grid [mask-image:linear-gradient(to_bottom,#000,transparent)]"
           />
           <Container>
             <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
@@ -107,19 +122,17 @@ export default function HomePage() {
             </div>
           </Container>
         </div>
-        <div className="bg-concrete-50 blueprint-light pb-20 sm:pb-28">
+        <div className="bg-charcoal-950 pb-20 sm:pb-28">
           <Container>
-            <div className="relative -mt-28 shadow-[0_40px_80px_-40px_rgb(26_27_30/0.5)] sm:-mt-32">
+            <div className="relative -mt-28 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.8)] sm:-mt-32">
               <TierCards tiers={tenderTiers} />
             </div>
-            <p className="mt-6 text-sm text-charcoal-600">
-              Prices are in rand. VAT is not charged.
-            </p>
+            <p className="mt-6 text-sm text-steel-300">Prices are in rand. VAT is not charged.</p>
           </Container>
         </div>
       </section>
 
-      <Section tone="white" aria-labelledby="boq-heading" className="border-t border-concrete-200">
+      <Section tone="white" aria-labelledby="boq-heading" className="border-t border-white/10">
         <div className="grid gap-10 lg:grid-cols-12">
           <SectionHeading
             id="boq-heading"
@@ -138,31 +151,6 @@ export default function HomePage() {
         <SectionHeading id="process-heading" tone="dark" {...home.process} />
         <div className="mt-12">
           <ProcessSteps steps={processSteps} />
-        </div>
-      </Section>
-
-      <Section tone="white" aria-labelledby="records-heading">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <SectionHeading
-            id="records-heading"
-            eyebrow={home.records.eyebrow}
-            title={home.records.title}
-            intro={home.records.intro}
-            className="lg:col-span-6"
-          />
-          <div className="lg:col-span-6">
-            <ul className="space-y-3">
-              {home.records.points.map((point) => (
-                <li key={point} className="flex gap-3">
-                  <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-blue-700" />
-                  {point}
-                </li>
-              ))}
-            </ul>
-            <ButtonLink href="/business-records" variant="outline" arrow className="mt-8">
-              Business records in full
-            </ButtonLink>
-          </div>
         </div>
       </Section>
 
@@ -205,8 +193,8 @@ export default function HomePage() {
           title={home.boundaries.title}
           intro={home.boundaries.intro}
         />
-        <FeatureGrid items={home.boundaries.items} className="mt-12 border border-concrete-200" />
-        <p className="mt-8 flex flex-wrap items-center gap-3 text-sm text-charcoal-600">
+        <FeatureGrid items={home.boundaries.items} className="mt-12" />
+        <p className="mt-8 flex flex-wrap items-center gap-3 text-sm text-steel-300">
           <Badge variant="preview" />
           {site.previewNotice}
         </p>

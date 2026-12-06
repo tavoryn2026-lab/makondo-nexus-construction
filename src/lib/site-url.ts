@@ -8,20 +8,41 @@ interface ResolveSiteUrlInput {
   noIndex: boolean;
   /** True for `next build` and `next start` (NODE_ENV === "production"). */
   isProduction: boolean;
+  /**
+   * The host Vercel gives this deployment (VERCEL_PROJECT_PRODUCTION_URL in
+   * production, VERCEL_BRANCH_URL or VERCEL_URL in previews), without a scheme.
+   */
+  deploymentHost?: string;
+}
+
+/** The deployment's own host on Vercel, if this build runs there. */
+export function vercelHost(env: Record<string, string | undefined> = process.env) {
+  const host =
+    env.VERCEL_ENV === "production"
+      ? (env.VERCEL_PROJECT_PRODUCTION_URL ?? env.VERCEL_URL)
+      : (env.VERCEL_BRANCH_URL ?? env.VERCEL_URL);
+  return host?.trim() || undefined;
 }
 
 /**
  * Work out the site's absolute address, used for canonical links, the
  * sitemap, Open Graph tags and structured data.
  *
- * While the site is noindex, falling back to localhost is harmless: nothing
- * is meant to be crawled. An indexable production build without a real
- * address would publish localhost links, so that case stops the build.
+ * Order: NEXT_PUBLIC_SITE_URL, then the deployment's own Vercel address (so
+ * previews never publish localhost links), then localhost for local work.
+ * An indexable production build without NEXT_PUBLIC_SITE_URL stops the build:
+ * the real address must be chosen deliberately.
  */
-export function resolveSiteUrl({ envUrl, noIndex, isProduction }: ResolveSiteUrlInput): string {
+export function resolveSiteUrl({
+  envUrl,
+  noIndex,
+  isProduction,
+  deploymentHost,
+}: ResolveSiteUrlInput): string {
   const value = envUrl?.trim();
 
   if (!value) {
+    if (noIndex && deploymentHost) return `https://${deploymentHost.replace(/^https?:\/\//, "")}`;
     if (!noIndex && isProduction) {
       throw new Error(
         "NEXT_PUBLIC_SITE_URL must be set for an indexable production build. " +

@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 
 /**
- * Read-only demo of a Business Records workbook, for external design review.
+ * Read-only demo of a business records workbook, for external design review.
  *
  * - Every record shown is FICTIONAL SAMPLE DATA from src/content/demo-records.ts.
  * - Static: no form, input, storage, request or script of its own.
@@ -29,12 +29,12 @@ function sum(rows: DemoRow[], statuses: DemoRow["status"][]) {
 }
 
 const statusStyles: Record<DemoRow["status"], string> = {
-  Paid: "border-green-600/40 bg-green-500/10 text-green-800",
-  Received: "border-green-600/40 bg-green-500/10 text-green-800",
-  Done: "border-green-600/40 bg-green-500/10 text-green-800",
-  Due: "border-blue-700/30 bg-blue-500/10 text-blue-700",
-  Open: "border-blue-700/30 bg-blue-500/10 text-blue-700",
-  Overdue: "border-red-700/40 bg-red-50 text-red-800",
+  Paid: "border-lime-500/40 bg-lime-400/10 text-lime-300",
+  Received: "border-lime-500/40 bg-lime-400/10 text-lime-300",
+  Done: "border-lime-500/40 bg-lime-400/10 text-lime-300",
+  Due: "border-lime-400/30 bg-white/[0.04] text-lime-400",
+  Open: "border-lime-400/30 bg-white/[0.04] text-lime-400",
+  Overdue: "border-red-400/40 bg-red-400/10 text-red-400",
 };
 
 export default function BusinessRecordsDemoPage() {
@@ -63,7 +63,7 @@ export default function BusinessRecordsDemoPage() {
         <div className="flex flex-wrap items-center gap-4">
           <Badge variant="preview">{demoLabel}</Badge>
           <ButtonLink href="/business-records" variant="secondary" arrow>
-            About the Business Records service
+            About the business records service
           </ButtonLink>
         </div>
       </PageHero>
@@ -71,7 +71,7 @@ export default function BusinessRecordsDemoPage() {
       <div
         role="note"
         aria-label="Demo notice"
-        className="border-y border-blue-700/20 bg-blue-500/10 text-charcoal-950"
+        className="border-y border-white/10 bg-white/[0.04] text-white"
       >
         <p className="mx-auto max-w-site px-5 py-4 text-sm sm:px-8 lg:px-10">
           <strong>{demoLabel}.</strong> {demoBusiness.name} is a fictional sample business. Every
@@ -89,10 +89,10 @@ export default function BusinessRecordsDemoPage() {
             intro={`${demoBusiness.descriptor} · ${demoBusiness.period} · Maintained by: ${demoBusiness.maintainedBy}`}
           />
         </div>
-        <dl className="mt-10 grid gap-px border border-concrete-200 bg-concrete-200 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-10 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
           {overview.map((item) => (
-            <div key={item.label} className="card-beam relative bg-white p-6">
-              <dt className="text-sm text-charcoal-600">{item.label}</dt>
+            <div key={item.label} className="card-beam relative bg-charcoal-800 p-6">
+              <dt className="text-sm text-steel-300">{item.label}</dt>
               <dd className="mt-2 font-display text-h2 font-bold">{item.value}</dd>
             </div>
           ))}
@@ -104,7 +104,7 @@ export default function BusinessRecordsDemoPage() {
               <li key={tracker.slug}>
                 <a
                   href={`#${tracker.slug}`}
-                  className="inline-flex min-h-11 items-center border border-charcoal-950/20 bg-white px-4 text-sm font-semibold hover:border-charcoal-950 hover:bg-charcoal-950 hover:text-white"
+                  className="inline-flex min-h-11 items-center border border-white/15 bg-charcoal-800 px-4 text-sm font-semibold hover:border-white/60 hover:bg-charcoal-950 hover:text-white"
                 >
                   {tracker.title}
                 </a>
@@ -122,13 +122,13 @@ export default function BusinessRecordsDemoPage() {
                 <h2 id={`${tracker.slug}-title`} className="text-h3 font-semibold">
                   {tracker.title}
                 </h2>
-                <p className="text-sm text-charcoal-600">{tracker.purpose}</p>
+                <p className="text-sm text-steel-300">{tracker.purpose}</p>
               </div>
               <div
                 role="region"
                 aria-label={`${tracker.title} table (sample data)`}
                 tabIndex={0}
-                className="mt-4 overflow-x-auto border border-concrete-200"
+                className="mt-4 overflow-x-auto border border-white/10"
               >
                 <table className="w-full min-w-[44rem] table-fixed text-left text-sm">
                   <caption className="sr-only">
@@ -164,9 +164,9 @@ export default function BusinessRecordsDemoPage() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-concrete-200">
+                  <tbody className="divide-y divide-white/10">
                     {tracker.rows.map((row) => (
-                      <tr key={row.reference} className="odd:bg-concrete-50/60">
+                      <tr key={row.reference} className="odd:bg-white/[0.02]">
                         <td className="px-4 py-3 whitespace-nowrap">{row.date}</td>
                         <td className="px-4 py-3 font-mono text-xs whitespace-nowrap">
                           {row.reference}
@@ -194,7 +194,7 @@ export default function BusinessRecordsDemoPage() {
             </section>
           ))}
         </div>
-        <p className="mt-12 flex flex-wrap items-center gap-3 text-sm text-charcoal-600">
+        <p className="mt-12 flex flex-wrap items-center gap-3 text-sm text-steel-300">
           <Badge variant="preview">{demoLabel}</Badge>
           Sample layout only. A real setup is built around your own records once scope and secure
           handling are agreed in writing.

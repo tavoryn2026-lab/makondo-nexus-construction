@@ -1,6 +1,6 @@
 import type { SiteConfig } from "@/types/content";
 import { SITE_NO_INDEX } from "@/config/indexing";
-import { resolveSiteUrl } from "@/lib/site-url";
+import { resolveSiteUrl, vercelHost } from "@/lib/site-url";
 import { facts } from "./facts";
 
 const noIndex = SITE_NO_INDEX;
@@ -22,12 +22,14 @@ export const site: SiteConfig = {
   tagline: "Clear scope. Written outputs. Useful next steps.",
   description:
     "Construction tender pricing, BOQ reviews and business records support for South African contractors and small businesses.",
-  // Used for canonical URLs, the sitemap and Open Graph tags. Falls back to
-  // localhost only while the site is noindex.
+  // Used for canonical URLs, the sitemap and Open Graph tags. On Vercel it
+  // falls back to the deployment's own address, and to localhost only for
+  // local work while the site is noindex.
   url: resolveSiteUrl({
     envUrl: process.env.NEXT_PUBLIC_SITE_URL,
     noIndex,
     isProduction: process.env.NODE_ENV === "production",
+    deploymentHost: vercelHost(),
   }),
   locale: "en-ZA",
   noIndex,
@@ -42,7 +44,7 @@ export const site: SiteConfig = {
     { label: "Contact", href: "/contact" },
   ],
   footerNav: [
-    { label: "Career Support (preview)", href: "/career-support" },
+    { label: "Career support (preview)", href: "/career-support" },
     { label: "Privacy", href: "/privacy" },
   ],
   primaryCta: { label: "Talk to Nexus", href: "/contact" },

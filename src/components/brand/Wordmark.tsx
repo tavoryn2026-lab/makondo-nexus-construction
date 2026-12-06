@@ -12,7 +12,7 @@ const sizes = {
   sm: { mark: "size-8", primary: "text-sm", secondary: "text-[0.5625rem]", gap: "gap-2.5" },
   md: {
     mark: "size-10",
-    primary: "text-base sm:text-lg",
+    primary: "text-sm min-[360px]:text-base sm:text-lg",
     secondary: "text-[0.625rem]",
     gap: "gap-3",
   },
@@ -21,7 +21,7 @@ const sizes = {
 
 /**
  * Text-based placeholder logo: mark + "MAKONDO NEXUS" in expanded Archivo,
- * with "CONSTRUCTION" in spaced mono beneath. Replaced by image files when
+ * with the two service lines ("Pricing · Records") in spaced mono beneath. Replaced by image files when
  * brand.logoMode is "image" (see docs/BRAND-ASSETS.md).
  */
 export function Wordmark({ tone = "dark", size = "md", className }: WordmarkProps) {
@@ -33,17 +33,20 @@ export function Wordmark({ tone = "dark", size = "md", className }: WordmarkProp
         <span
           className={cn(
             "font-display font-extrabold tracking-tight uppercase font-stretch-expanded",
+            // The header sizes never wrap; the large styleguide sample may.
+            size !== "lg" && "whitespace-nowrap",
             s.primary,
-            tone === "dark" ? "text-white" : "text-charcoal-950",
+            "text-white",
           )}
         >
           {brand.wordmark.primary}
         </span>{" "}
         <span
           className={cn(
-            "mt-1.5 font-mono font-medium tracking-[0.42em] uppercase",
+            "mt-1.5 font-mono font-medium tracking-[0.3em] uppercase min-[360px]:tracking-[0.42em]",
+            size !== "lg" && "whitespace-nowrap",
             s.secondary,
-            tone === "dark" ? "text-steel-300" : "text-charcoal-600",
+            "text-steel-300",
           )}
         >
           {brand.wordmark.secondary}
